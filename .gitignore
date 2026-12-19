@@ -1,0 +1,31 @@
+# latexmk / TeX output — everything is written to build/.
+# Only the compiled book is tracked; the working copy of the original notes
+# (build/notes_src/) stays local.
+build/*
+!build/main.pdf
+
+# Stray TeX by-products if a tool ignores .latexmkrc
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.run.xml
+*.bcf
+
+# Editor / OS
+.DS_Store
+*.swp
+
+# Original sources (transcripts, slides, original notes): local only
+input/
+
+# Working logs and source map: they quote the transcripts, never committed
+logs/
+index/

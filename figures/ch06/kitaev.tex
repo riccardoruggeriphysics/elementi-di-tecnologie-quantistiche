@@ -1,0 +1,19 @@
+% Kitaev chain: each fermion site j contains two Majorana operators A, B.
+% Trivial phase: A and B of the same site paired. Topological phase: B_j
+% paired with A_{j+1}; gamma_1^A and gamma_N^B are left unpaired (zero mode).
+% Lezione3_PH.pdf, slide 52.
+\begin{tikzpicture}
+  \foreach \row/\lab in {0/{banale},1/{topologica}}{
+    \node[annot, anchor=east] at (-0.5,-\row*1.3) {\lab};
+    \foreach \j in {0,...,5}{
+      \draw[plotblue!50, fill=plotblue!12] (\j*1.2,-\row*1.3) circle (0.45);
+      \fill[plotblue] (\j*1.2-0.2,-\row*1.3) circle (0.09);
+      \fill[plotblue] (\j*1.2+0.2,-\row*1.3) circle (0.09);
+    }
+  }
+  \foreach \j in {0,...,5} \draw[thick, plotgreen] (\j*1.2-0.2,0) -- (\j*1.2+0.2,0);
+  \foreach \j in {0,...,4} \draw[thick, plotgreen] (\j*1.2+0.2,-1.3) -- (\j*1.2+1.0,-1.3);
+  \fill[plotred] (-0.2,-1.3) circle (0.11); \fill[plotred] (6.2,-1.3) circle (0.11);
+  \node[annot, plotred, anchor=north] at (-0.2,-1.8) {$\gamma_1^A$};
+  \node[annot, plotred, anchor=north] at (6.2,-1.8) {$\gamma_N^B$};
+\end{tikzpicture}

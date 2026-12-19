@@ -1,0 +1,73 @@
+% ============================================================
+%  environments.tex — environments of the original notes, plus the names
+%  used in the chapter files mapped onto them.
+% ============================================================
+
+% Ambienti teoremi (article: numerati per sezione)
+\theoremstyle{definition}
+\newtheorem{definizione}{Definizione}[section]
+\newtheorem{esempio}{Esempio}[section]
+\newtheorem{defn}{Definizione}[section]
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{proposizione}{Proposizione}[section]
+\newtheorem{prop}{Proposizione}[section]
+
+\theoremstyle{remark}
+\newtheorem{osservazione}{Osservazione}[section]
+\newtheorem*{remark}{Osservazione}
+
+% Box colorati
+\newtcolorbox{notabene}[1][]{
+    colback=blue!5!white,
+    colframe=accentblue,
+    fonttitle=\bfseries,
+    title={Nota Bene},
+    breakable,
+    #1
+}
+\newtcolorbox{attenzione}[1][]{
+    colback=red!5!white,
+    colframe=accentred,
+    fonttitle=\bfseries,
+    title={Attenzione},
+    breakable,
+    #1
+}
+\newtcolorbox{codebox}[1][]{
+    colback=backcolour,
+    colframe=gray!50,
+    fonttitle=\bfseries\ttfamily,
+    breakable,
+    #1
+}
+
+% ---------- Names used in the chapter files ----------
+% No coloured boxes (2026-12-19): key results, caveats and examples are set
+% off only by a thin grey rule on the left, without title or background.
+\tcbset{leftrule/.style={blanker, breakable,
+  borderline west={0.8pt}{0pt}{black!35},
+  left=10pt, top=2pt, bottom=2pt,
+  before skip=10pt, after skip=10pt}}
+\newtcolorbox{keyresult}[1][]{leftrule, #1}
+\newtcolorbox{keyresultnamed}[2][]{leftrule,
+  before upper={\textbf{#2}\par\smallskip}, #1}
+\newtcolorbox{caveat}[1][]{leftrule, #1}
+\newtcolorbox{example}[1][]{leftrule, #1}
+% Open points: no box, a bold run-in heading.
+\newcounter{tocheck}[section]
+\renewcommand{\thetocheck}{\thesection.\arabic{tocheck}}
+\newtcolorbox{tocheck}[1][]{blanker, breakable,
+  before skip=10pt, after skip=10pt,
+  before upper={\refstepcounter{tocheck}\textbf{Da verificare (\thetocheck).}\ }, #1}
+
+% Material NOT said in class, only on request; the argument names the source.
+\newtcolorbox{supplement}[2][]{leftrule, fontupper=\small,
+  before upper={\textbf{Supplemento} (\emph{#2}).\ }, #1}
+
+\crefname{defn}{definizione}{definizioni}
+\Crefname{defn}{Definizione}{Definizioni}
+\crefname{prop}{proposizione}{proposizioni}
+\Crefname{prop}{Proposizione}{Proposizioni}
+\crefname{tocheck}{punto da verificare}{punti da verificare}

@@ -1,0 +1,17 @@
+% Two emission lines at distance Delta E: resolved when narrow (left),
+% not resolved when the linewidth Gamma exceeds Delta E (right).
+% Lezione3_PH.pdf, slide 28 (Lorentzians, qualitative).
+\begin{tikzpicture}
+\begin{axis}[notesplot, width=0.45\linewidth, height=3.8cm, name=a,
+  xmin=0, xmax=3, ymin=0, ymax=1.2, samples=400, xtick=\empty, ytick=\empty,
+  xlabel={$E$}, title={\footnotesize $\Gamma < \Delta E$: distinguibili}]
+  \addplot[plotblue, domain=0:3] {0.05^2/((x-1.2)^2+0.05^2)};
+  \addplot[plotblue, domain=0:3] {0.05^2/((x-1.8)^2+0.05^2)};
+\end{axis}
+\begin{axis}[notesplot, width=0.45\linewidth, height=3.8cm, at={(a.east)}, anchor=west, xshift=1cm,
+  xmin=0, xmax=3, ymin=0, ymax=1.2, samples=400, xtick=\empty, ytick=\empty,
+  xlabel={$E$}, title={\footnotesize $\Gamma > \Delta E$: indistinguibili}]
+  \addplot[plotred, domain=0:3] {0.6^2/((x-1.2)^2+0.6^2)};
+  \addplot[plotred, domain=0:3] {0.6^2/((x-1.8)^2+0.6^2)};
+\end{axis}
+\end{tikzpicture}

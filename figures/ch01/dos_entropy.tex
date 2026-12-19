@@ -1,0 +1,30 @@
+% Left: free-electron density of states, filled up to E_F (RempimentoStati.png
+% of the original notes; Lezione2_SC_fenom.pdf, slide 10).
+% Right: entropy weight -[f ln f + (1-f) ln(1-f)] vs E/E_F (FermiDirac.png;
+% slide 10). k_B T / E_F = 0.03 is exaggerated so that the width is visible.
+\begin{tikzpicture}
+\begin{axis}[notesplot, width=0.47\linewidth, height=4.6cm, name=dos,
+  xmin=0, xmax=1.6, ymin=0, ymax=1.5, xtick={1}, xticklabels={$E_F$},
+  ytick=\empty, xlabel={$E$}, ylabel={$g(E)$},
+  every axis x label/.style={at={(ticklabel* cs:1)}, anchor=north west},
+  every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south east}]
+  \addplot[black, fill=plotblue!20, draw=none, domain=0:1] {sqrt(x)} \closedcycle;
+  \addplot[black, domain=0:1.55] {sqrt(x)};
+  \draw[plotred, thick] (axis cs:1,0) -- (axis cs:1,1);
+  \node[annot] at (axis cs:0.62,0.35) {occupati};
+  \node[annot] at (axis cs:1.32,0.5) {vuoti};
+  \node[annot, anchor=south] at (axis cs:1.3,1.15) {$\propto\sqrt{E}$};
+\end{axis}
+\begin{axis}[notesplot, width=0.47\linewidth, height=4.6cm,
+  at={(dos.east)}, anchor=west, xshift=1.2cm,
+  xmin=0, xmax=1.6, ymin=0, ymax=0.85, xtick={0,0.5,1,1.5},
+  ytick={0,0.693}, yticklabels={$0$,$\ln 2$},
+  xlabel={$E/E_F$}, ylabel={$-[f\ln f+(1-f)\ln(1-f)]$},
+  every axis x label/.style={at={(ticklabel* cs:1)}, anchor=north west},
+  every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south west},
+  samples=400]
+  \addplot[plotred, domain=0.02:1.58]
+    {-( (1/(exp((x-1)/0.03)+1))*ln(1/(exp((x-1)/0.03)+1) + 1e-12)
+      + (1-1/(exp((x-1)/0.03)+1))*ln(1-1/(exp((x-1)/0.03)+1) + 1e-12) )};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+% Charge sensing with a quantum point contact. (a) Gates A, B, P (plunger),
+% C, Q; the dot exchanges electrons with the reservoir by tunnelling, the QPC
+% between C and Q carries the current I_qpc. (b) QPC conductance in units of
+% 2e^2/h vs gate voltage, with the working point on a steep step.
+% Redrawn schematically from Lezione3_PH.pdf, slide 43 (steps qualitative).
+\begin{tikzpicture}[>={Stealth[length=4pt]}]
+  \begin{scope}
+    \fill[plotgrey!20] (0,0) rectangle (4,3);
+    \fill[orange!70!black!60] (1.2,1.9) rectangle (1.6,3); \node[annot] at (1.4,2.75) {A};
+    \fill[orange!70!black!60] (1.1,0) rectangle (1.4,1.1); \node[annot] at (1.25,0.2) {B};
+    \fill[orange!70!black!60] (1.6,0) rectangle (1.9,0.9); \node[annot] at (1.75,0.2) {P};
+    \fill[orange!70!black!60] (2.1,0) rectangle (2.4,2.1); \node[annot] at (2.25,0.2) {C};
+    \fill[orange!70!black!60] (3.0,1.3) rectangle (4,1.7); \node[annot] at (3.75,1.5) {Q};
+    \node[circle, fill=plotblue, inner sep=1.8pt] at (1.75,1.4) {};
+    \draw[<->, thick, plotred] (0.8,1.4) -- (1.5,1.4); \node[annot, anchor=east] at (0.8,1.4) {tunnel};
+    \draw[->, thick, plotgreen] (2.7,0.7) -- (2.7,2.3); \node[annot, plotgreen, anchor=east] at (2.65,2.2) {$I_{\text{qpc}}$};
+    \node[annot] at (0.5,0.75) {reservoir}; \node[annot] at (3.4,2.7) {drain}; \node[annot] at (3.4,0.3) {source};
+    \node[panel] at (2,-0.35) {(a)};
+  \end{scope}
+  \begin{axis}[notesplot, at={(5.2cm,0)}, width=0.45\linewidth, height=4.2cm,
+    xmin=-1.1, xmax=-0.9, ymin=0, ymax=3.6, samples=300,
+    xtick={-1.1,-1.0,-0.9}, xticklabels={$-1.1$,$-1.0$,$-0.9$}, ytick={0,1,2,3},
+    xlabel={tensione di gate (V)}, ylabel={$G$ ($2e^2/h$)}]
+    \addplot[orange!80!black, domain=-1.1:-0.9] {1/(1+exp(-(x+1.065)/0.006))+1/(1+exp(-(x+1.0)/0.006))+1/(1+exp(-(x+0.935)/0.006))};
+    \fill[plotred] (axis cs:-1.065,0.5) circle (2pt);
+    \node[annot, anchor=west] at (axis cs:-1.06,0.35) {punto di lavoro};
+  \end{axis}
+  \node[panel] at (8.1,-1.35) {(b)};
+\end{tikzpicture}

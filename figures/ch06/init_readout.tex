@@ -1,0 +1,20 @@
+% Initialization and read-out of a spin in a quantum dot: (a) voltage pulse
+% on the dot (empty, inject and wait, read-out spin, empty); (b) change of
+% the QPC current: step when the dot is filled, short dip-and-recovery if a
+% spin-down electron tunnels out and the dot is refilled, step when emptied.
+% Redrawn schematically from Lezione3_PH.pdf, slide 44.
+\begin{tikzpicture}[>={Stealth[length=4pt]}]
+  \draw[->] (0,2.70) -- (10,2.70) node[annot, right] {$t$}; \draw[->] (0,2.70) -- (0,4.00) node[annot, above] {$V_{\text{pulse}}$};
+  \draw[thick, plotblue] (0,2.90) -- (2,2.90) -- (2,3.70) -- (4.5,3.70) -- (4.5,3.30) -- (8,3.30) -- (8,2.90) -- (9.8,2.90);
+  \node[annot, anchor=south] at (1,2.95) {dot vuoto}; \node[annot, anchor=south] at (3.25,3.75) {iniezione e attesa};
+  \node[annot, anchor=south] at (6.25,3.35) {lettura dello spin}; \node[annot, anchor=south] at (8.9,2.95) {dot vuoto};
+  \node[panel] at (-0.6,3.30) {(a)};
+  \draw[->] (0,0) -- (10,0) node[annot, right] {$t$}; \draw[->] (0,0) -- (0,1.5) node[annot, above] {$\Delta I_{\text{qpc}}$};
+  \draw[thick, plotred] (0,0.3) -- (2,0.3) -- (2,1.2) -- (2.25,1.2) -- (2.25,1.0) -- (4.5,1.0) -- (4.5,0.8) -- (5.6,0.8);
+  \draw[thick, plotred, densely dashed] (5.6,0.8) -- (5.6,0.95) -- (6.0,0.95) -- (6.0,0.8);
+  \draw[thick, plotred] (6.0,0.8) -- (8,0.8) -- (8,0.1) -- (8.25,0.1) -- (8.25,0.3) -- (9.8,0.3);
+  \node[annot, anchor=south, align=center] at (2.3,1.2) {dot riempito};
+  \node[annot, anchor=south, align=center] at (5.8,1.0) {uscita di un elettrone\\con spin giù e riempimento};
+  \node[annot, anchor=south] at (9.0,0.35) {dot svuotato};
+  \node[panel] at (-0.6,0.7) {(b)};
+\end{tikzpicture}

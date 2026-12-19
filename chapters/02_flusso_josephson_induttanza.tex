@@ -1,0 +1,324 @@
+% ============================================================
+%  Lezione 2 — Quantizzazione del flusso, effetto Josephson e induttanza cinetica
+%  Fonti: input/transcripts/File-Lez2-QT.txt (ll. 1-1139, letta per intero);
+%  input/slides/Lezione2_SC_fenom.pdf, slide 11;
+%  appunti originali (input/notes/Materiali_Quantistici.zip, main.tex
+%  ll. 378-621: dalla densità di corrente con q = -2e fino alla fine di
+%  \subsubsection{Induttanza cinetica}).
+% ============================================================
+\lecturestart{2}{Quantizzazione del flusso, effetto Josephson e induttanza cinetica}{chap:lecture02}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez2-QT.txt ll. 1-83; appunti main.tex ll. 378-399 (\subsubsection{Corrente superconduttiva delle Coppie di Cooper})
+\subsection{Corrente superconduttiva e potenziale vettore}
+\label{sec:l02-corrente}
+
+La densità di corrente superconduttiva (\cref{sec:l01-corrente}) è
+\begin{equation}
+  \vJ = q\,\abs{\psi}^2\,\frac{\hbar}{m}\Bigl(\nabla\varphi - \frac{q}{\hbar c}\,\vA\Bigr),
+  \qquad
+  \psi = \sqrt{n_s}\,e^{i\varphi},
+  \label{eq:l02-J}
+\end{equation}
+con $q=-2e$, perché i portatori sono coppie di Cooper. Il parametro d'ordine è nullo nel metallo normale e diverso da zero nel superconduttore; a differenza dei parametri d'ordine reali delle transizioni alla Landau è complesso, e la sua evoluzione è dettata da un'hamiltoniana. Qui $\abs{\psi}^2 = n_s$ è la densità dei portatori superconduttivi.
+
+Nella \cref{sec:l01-parametro-ordine} si era scritto $\psi = \sqrt{n_s/2}\,e^{i\varphi}$, contando gli elettroni invece delle coppie. Basta riferire $q$, $\abs{\psi}^2$ e $m$ allo stesso portatore: per le coppie ($-2e$, $n_s/2$, $2m_e$) la combinazione $nq^2/m = n_se^2/m_e$ è la stessa degli elettroni, quindi $\lambda$ non cambia.
+
+\paragraph{Equazione di London per il potenziale vettore.}
+Con campo elettrico costante, $\nabla\times\vB = 4\pi\vJ/c$. Scegliendo la gauge in cui $\nabla\varphi = 0$ (\eqref{eq:l01-gauge}), la \eqref{eq:l02-J} diventa $\vJ = -\frac{n_sq^2}{mc}\vA$. Poiché $\vB = \nabla\times\vA$ e $\nabla\times(\nabla\times\vA) = \nabla(\nabla\cdot\vA) - \nabla^2\vA = -\nabla^2\vA$ (in questa gauge $\nabla\cdot\vA = 0$ segue da $\nabla\cdot\vJ = 0$),
+\begin{equation}
+  \nabla^2\vA = \frac{1}{\lambda^2}\,\vA ,
+  \qquad
+  \lambda^2 = \frac{m c^2}{4\pi n_s q^2},
+  \label{eq:l02-london-A}
+\end{equation}
+con la stessa $\lambda$ della \eqref{eq:l01-lambda}. Le soluzioni decadono esponenzialmente su una lunghezza $\lambda$: un parametro d'ordine della forma \eqref{eq:l02-J} dà l'effetto Meissner.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez2-QT.txt ll. 85-175; Lezione2_SC_fenom.pdf slide 11; appunti main.tex ll. 400-432 (\subsubsection{Superconduttori di tipo II})
+\subsection{Superconduttori di tipo II}
+\label{sec:l02-tipoII}
+
+La magnetizzazione è dovuta alle correnti superconduttive, che circolano solo alla superficie: il campo all'interno è schermato, e le correnti, che generano campo, sono confinate nello strato superficiale. Nel tipo I $-M$ cresce linearmente con $H$ e a $H_c$ crolla a zero (\cref{sec:l01-tipoI}). Nel tipo II (\cref{fig:l02-tipoII}) ci sono due campi critici: fino a $H_{c1}(T)$ l'effetto Meissner è completo; oltre, la magnetizzazione scende lentamente e si annulla a $H_{c2}(T)$, dove il materiale diventa normale. Tra i due c'è uno \emph{stato misto}: il campo non può attraversare una regione superconduttiva, quindi dove passa il materiale è diventato normale.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch02/typeII}
+  \caption{Superconduttore di tipo II (andamento qualitativo): diagramma di fase nel piano $(T,H)$ e magnetizzazione.}
+  \label{fig:l02-tipoII}
+\end{figure}
+
+In uno slab nello stato misto il campo penetra sotto forma di \emph{filamenti} di metallo normale. Attorno a ciascuno il superconduttore genera correnti che schermano il campo nel resto del materiale: si formano \emph{vortici} di supercorrente (\cref{fig:l02-vortici}). I filamenti si respingono e si dispongono in un reticolo triangolare.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch02/vortici}
+  \caption{Stato misto: filamento di campo con la supercorrente attorno; filamenti in uno slab, visti dall'alto, in reticolo triangolare.}
+  \label{fig:l02-vortici}
+\end{figure}
+
+Ogni filamento porta un numero intero di quanti di flusso
+\begin{equation}
+  \Phi_0 = \frac{hc}{2e}
+  \label{eq:l02-quanto}
+\end{equation}
+(indicato con $\Phi_s$ sulla slide). Che il quanto sia uno solo si dimostra con un calcolo che non è stato svolto: l'energia di un filamento è quadratica nel flusso, quindi due quanti nello stesso filamento costano quattro volte l'energia di uno, in due filamenti separati solo il doppio.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez2-QT.txt ll. 177-283; appunti main.tex ll. 433-467 (\subsubsection{Superconduttori di tipo II})
+\subsection{Quantizzazione del flusso}
+\label{sec:l02-quantizzazione}
+
+Si consideri un cilindro cavo di superconduttore con un campo magnetico nel foro (\cref{fig:l02-cilindro}). Le correnti di schermo stanno in uno strato di spessore $\lambda$: lungo un circuito $C$ interno al superconduttore e lontano dai bordi la corrente è nulla punto per punto. Poiché $\abs{\psi}^2 \neq 0$, dalla \eqref{eq:l02-J}
+\begin{equation}
+  \nabla\varphi = \frac{q}{\hbar c}\,\vA \quad\text{su } C .
+  \label{eq:l02-gradfase}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch02/cilindro}
+  \caption{Cilindro cavo di superconduttore con un flusso nel foro; il circuito $C$ corre all'interno del superconduttore, dove la corrente è nulla.}
+  \label{fig:l02-cilindro}
+\end{figure}
+
+Dopo un giro attorno al foro la fase deve dare interferenza costruttiva, altrimenti il parametro d'ordine si annullerebbe:
+\begin{equation}
+  \oint_C \nabla\varphi\cdot d\vec{l} = 2\pi l ,
+  \qquad l \in \Z .
+  \label{eq:l02-circuitazione}
+\end{equation}
+Per la \eqref{eq:l02-gradfase} e il teorema di Stokes,
+\begin{equation}
+  2\pi l = \frac{q}{\hbar c}\oint_C \vA\cdot d\vec{l}
+  = \frac{q}{\hbar c}\int_S (\nabla\times\vA)\cdot d\vec{S}
+  = \frac{q}{\hbar c}\,\Phi(\vB)
+  \quad\Longrightarrow\quad
+  \abs{\Phi(\vB)} = \abs{l}\,\frac{hc}{2e} = \abs{l}\,\Phi_0 .
+  \label{eq:l02-quantizzazione}
+\end{equation}
+
+\begin{keyresult}
+Il flusso attraverso un anello superconduttivo è quantizzato in multipli di $\Phi_0 = hc/2e$, perché il parametro d'ordine ha una fase che dopo un giro deve tornare uguale a sé stessa a meno di multipli di $2\pi$.
+\end{keyresult}
+
+È un effetto topologico: per andare da un punto al punto opposto del cilindro senza rompere lo stato superconduttivo bisogna girare attorno al foro, altrimenti si attraversa una transizione di fase. Il foro cambia la topologia, nello spazio reale, dello spazio in cui è definita la funzione d'onda.
+
+\begin{remark}
+London postulò la sua equazione empiricamente, per ottenere l'effetto Meissner; poi fu ricavata minimizzando l'energia libera. La sua origine è che il parametro d'ordine si comporta come una funzione d'onda con una fase ben definita: ne discendono la corrente \eqref{eq:l02-J}, l'equazione di London, la quantizzazione del flusso e le proprietà della giunzione Josephson.
+\end{remark}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez2-QT.txt ll. 343-435; appunti main.tex ll. 469-494 (\subsubsection{Giunzione Josephson})
+\subsection{Effetto tunnel e giunzione Josephson}
+\label{sec:l02-josephson}
+
+Una \emph{giunzione} è formata da due materiali separati da una barriera (un ossido, il vuoto, un altro materiale) che si oppone al passaggio dei portatori.
+
+\paragraph{Metalli normali.}
+Un elettrone può attraversare la barriera solo se c'è uno stato occupato da una parte e uno vuoto alla stessa energia dall'altra (principio di Pauli). Con lo stesso livello di Fermi dai due lati non passa nulla; una tensione $V$ sposta i livelli di Fermi e accende una corrente che cresce da zero con $V$ (\cref{fig:l02-bande,fig:l02-IV}).
+
+\paragraph{Superconduttori.}
+Con lo stesso superconduttore dai due lati, le coppie di Cooper stanno nello stato fondamentale; sopra il gap ci sono stati di singolo elettrone vuoti (\cref{fig:l02-bande}). Per far passare elettroni bisognerebbe portarli oltre il gap: ci si aspetta corrente nulla finché $eV$ non raggiunge l'ampiezza del gap, $2\Delta$ con la convenzione della \cref{sec:l01-cooper}. Josephson osservò invece una corrente anche a \emph{tensione nulla}: è il tunnel tra gli stati fondamentali delle coppie dei due lati. Si trasportano coppie, che sono bosoni e non sono soggette al principio di Pauli.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch02/tunnel_bande}
+  \caption{Schemi energetici di una giunzione a effetto tunnel (barriera tratteggiata): metalli normali a $V=0$ e $V\neq0$; superconduttori uguali, con le coppie al bordo inferiore del gap (in rosso) e gli stati di singolo elettrone vuoti sopra il gap.}
+  \label{fig:l02-bande}
+\end{figure}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez2-QT.txt ll. 437-549; appunti main.tex ll. 495-535 (\subsubsection{Giunzione Josephson})
+\subsubsection{Effetto Josephson stazionario}
+\label{subsec:l02-dc}
+
+I due superconduttori hanno parametri d'ordine $\psi_1 = \sqrt{n_1}\,e^{i\varphi_1}$ e $\psi_2 = \sqrt{n_2}\,e^{i\varphi_2}$, con densità e soprattutto fasi che possono essere diverse. Una tensione $V$ alza l'energia di un lato di $qV/2$ e abbassa l'altro di $qV/2$; il tunnel è descritto da un accoppiamento $K$ (permeabilità della barriera):
+\begin{equation}
+  \hat{H} =
+  \begin{pmatrix}
+    qV/2 & K \\
+    K & -qV/2
+  \end{pmatrix}
+  \quad\Longrightarrow\quad
+  \begin{cases}
+    i\hbar\,\partial_t\psi_1 = \frac{qV}{2}\,\psi_1 + K\psi_2 ,\\[0.5ex]
+    i\hbar\,\partial_t\psi_2 = -\frac{qV}{2}\,\psi_2 + K\psi_1 .
+  \end{cases}
+  \label{eq:l02-hamiltoniana}
+\end{equation}
+Inserendo $\psi_j = \sqrt{n_j}\,e^{i\varphi_j}$ e separando parte reale e immaginaria si ottengono due coppie di equazioni. Con $\delta \equiv \varphi_1 - \varphi_2$, la prima è
+\begin{equation}
+  \frac{\partial\abs{\psi_1}^2}{\partial t} = -\frac{\partial\abs{\psi_2}^2}{\partial t}
+  = -\frac{2K}{\hbar}\,\sqrt{n_1 n_2}\,\sin\delta :
+  \label{eq:l02-ndot}
+\end{equation}
+la carica si conserva, e la corrente attraverso la giunzione dipende dal seno della differenza di fase.
+
+\begin{keyresultnamed}{Effetto Josephson stazionario}
+\begin{equation}
+  I = I_0 \sin\delta ,
+  \qquad \delta = \varphi_1 - \varphi_2 .
+  \label{eq:l02-dc}
+\end{equation}
+\end{keyresultnamed}
+
+$I_0$ è la corrente massima della giunzione, molto minore della corrente critica dei superconduttori. La tensione non compare nella \eqref{eq:l02-ndot}: il suo effetto è far evolvere $\delta$ (\cref{subsec:l02-ac}).
+
+Le equazioni si ricavano moltiplicando la prima delle \eqref{eq:l02-hamiltoniana} per $e^{-i\varphi_1}$: $i\hbar\frac{\dot n_1}{2\sqrt{n_1}} - \hbar\sqrt{n_1}\,\dot\varphi_1 = \frac{qV}{2}\sqrt{n_1} + K\sqrt{n_2}\,(\cos\delta - i\sin\delta)$. La parte immaginaria dà $\dot n_1 = -\tfrac{2K}{\hbar}\sqrt{n_1n_2}\sin\delta$, la reale $\dot\varphi_1 = -\tfrac{K}{\hbar}\sqrt{n_2/n_1}\cos\delta - \tfrac{qV}{2\hbar}$; la seconda equazione dà analogamente $\dot n_2 = -\dot n_1$ e $\dot\varphi_2$ della \eqref{eq:l02-fasi}. Il segno di $I_0$ dipende da quello di $K$ e dal verso scelto per la corrente.
+
+\paragraph{SQUID.}
+Uno SQUID è un anello di due superconduttori collegati da due giunzioni Josephson in parallelo (\cref{fig:l02-squid}). Un flusso magnetico attraverso l'anello modifica la fase del parametro d'ordine in modo diverso nei due rami (\cref{sec:l02-quantizzazione}): la corrente totale dipende dal flusso. Il calcolo non è stato svolto.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch02/squid}
+  \caption{SQUID: due giunzioni Josephson in parallelo; il flusso $\Phi$ modifica le differenze di fase ai capi delle giunzioni e quindi la corrente $I$.}
+  \label{fig:l02-squid}
+\end{figure}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez2-QT.txt ll. 553-611; appunti main.tex ll. 475-492 (figure "Giunzione superconduttiva", "Corrente superconduttiva")
+\subsubsection{Caratteristica corrente--tensione}
+\label{subsec:l02-IV}
+
+Accendendo l'interazione elettrone--fonone, gli stati in una fascia di larghezza $\sim\hbar\omega_D$ attorno a $E_F$ collassano per metà in un unico stato bosonico, occupato dalle coppie, al bordo inferiore del gap, e per metà vanno sopra il gap (\cref{sec:l01-cooper}). Con una tensione elevata gli stati delle coppie dei due lati si disallineano e il tunnel di coppie si interrompe. Poiché questi stati hanno una larghezza finita, la corrente di coppie esiste in un intervallo stretto attorno a $V = 0$; poi la corrente è nulla finché la tensione non supera il gap, e sopra c'è una corrente normale di elettroni (\cref{fig:l02-IV}). La corrente di coppie dipende molto rapidamente dalla tensione: la giunzione si usa per misurare tensioni molto piccole e come standard di tensione.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch02/iv_josephson}
+  \caption{Caratteristica corrente--tensione (schema qualitativo). Tratteggiata: metalli normali. Superconduttori uguali: corrente di coppie attorno a $V=0$, corrente nulla nel gap, corrente di elettroni sopra $eV = 2\Delta$.}
+  \label{fig:l02-IV}
+\end{figure}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez2-QT.txt ll. 615-663; appunti main.tex ll. 536-551 (\subsubsection{Giunzione Josephson})
+\subsubsection{Effetto Josephson non stazionario}
+\label{subsec:l02-ac}
+
+La seconda coppia di equazioni dà l'evoluzione delle fasi:
+\begin{equation}
+  \frac{\partial\varphi_1}{\partial t} = -\frac{K}{\hbar}\sqrt{\frac{n_2}{n_1}}\,\cos\delta - \frac{qV}{2\hbar},
+  \qquad
+  \frac{\partial\varphi_2}{\partial t} = -\frac{K}{\hbar}\sqrt{\frac{n_1}{n_2}}\,\cos\delta + \frac{qV}{2\hbar}.
+  \label{eq:l02-fasi}
+\end{equation}
+All'equilibrio, $n_1 = n_2$, i termini in $K$ si cancellano nella differenza:
+\begin{equation}
+  \frac{\partial\delta}{\partial t} = -\frac{qV}{\hbar} = \frac{2e}{\hbar}\,V .
+  \label{eq:l02-ac}
+\end{equation}
+Con $V$ costante, $\delta = \delta_0 + 2eVt/\hbar$ e la corrente oscilla con frequenza proporzionale alla tensione. Il fattore $2e/\hbar \simeq \SI{3e15}{s^{-1}.V^{-1}}$ è enorme: anche tensioni bassissime producono una variazione apprezzabile della fase.
+
+\begin{keyresultnamed}{Equazioni della giunzione Josephson}
+\begin{equation*}
+  I = I_0 \sin\delta ,
+  \qquad
+  \frac{\partial\delta}{\partial t} = \frac{2e}{\hbar}\,V .
+\end{equation*}
+La corrente dipende dalla differenza di fase tra i due superconduttori; una tensione fa evolvere la fase linearmente nel tempo.
+\end{keyresultnamed}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez2-QT.txt ll. 665-677; appunti main.tex ll. 553-559 (\subsubsection{Induttanza cinetica})
+\subsection{Induttanza cinetica}
+\label{sec:l02-induttanza}
+
+L'\emph{induttanza cinetica} è l'induttanza legata all'energia cinetica dei portatori (accanto a quella magnetica). Si considerano quella di un superconduttore e quella di una giunzione Josephson.
+
+% SOURCE: File-Lez2-QT.txt ll. 679-863; appunti main.tex ll. 560-592 (\subsubsection{Induttanza cinetica})
+\subsubsection{Induttanza cinetica di un superconduttore}
+\label{subsec:l02-LK}
+
+In unità CGS l'energia cinetica dei portatori si scrive come
+\begin{equation}
+  E_K = \int_V \frac{1}{2}\,n_s m v^2\,dV = \frac{1}{2c^2}\,L_K I^2 .
+  \label{eq:l02-EK}
+\end{equation}
+Con $\vJ_s = n_s q\,\vv_s$, cioè $v_s = J_s/(n_sq)$, l'integrando diventa $mJ_s^2/(2n_sq^2)$ e
+\begin{equation}
+  L_K = c^2\,\Lambda \int_V \frac{J_s^2}{I^2}\,dV ,
+  \qquad
+  \Lambda = \frac{m}{n_s q^2} = \frac{4\pi\lambda^2}{c^2}.
+  \label{eq:l02-LK}
+\end{equation}
+Basta quindi sapere dove scorre la supercorrente. In un superconduttore la corrente è pellicolare: se scorresse all'interno genererebbe un campo, che invece è nullo. Scorre in uno strato di spessore $\lambda$, e l'integrale è diverso da zero solo lì (\cref{fig:l02-geometrie}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch02/geometrie_LK}
+  \caption{Zona in cui scorre la supercorrente (in rosso): (a) filo di raggio $R\gg\lambda$, (b) superconduttore spesso, (c) film di spessore $d\ll\lambda$.}
+  \label{fig:l02-geometrie}
+\end{figure}
+
+\paragraph{Filo e superconduttore spesso.}
+In un filo di raggio $R\gg\lambda$, con densità di corrente $J_0$ nella corona, $I = 2\pi R\lambda J_0$. Nel superconduttore spesso la corrente scorre ancora solo alla superficie, e l'induttanza cinetica per quadrato (vedi sotto) è
+\begin{equation}
+  L_{K,\square} = 4\pi\lambda .
+  \label{eq:l02-LK-bulk}
+\end{equation}
+In un conduttore spesso $L_K$ dipende solo dalla lunghezza di penetrazione, quindi solo dal materiale.
+
+Infatti, per un tratto di filo lungo $\ell$, $\int J_s^2\,dV = J_0^2\,2\pi R\lambda\,\ell$ e $L_K = 4\pi\lambda^2\,\frac{2\pi R\lambda\,\ell}{(2\pi R\lambda)^2} = 4\pi\lambda\,\frac{\ell}{2\pi R}$: un tratto lungo quanto la circonferenza ha induttanza $4\pi\lambda$, come la \eqref{eq:l02-LK-bulk}.
+
+\begin{tocheck}
+A lezione e negli appunti per il filo si indica ``$L_K = 2\pi\lambda$'', con un fattore 2 di differenza rispetto al superconduttore spesso ($4\pi\lambda$). Con corrente uniforme nello strato $\lambda$ il calcolo dà $4\pi\lambda$ per quadrato in entrambi i casi; con profilo esponenziale $J_s\propto e^{-x/\lambda}$ dà $2\pi\lambda$. Il fattore 2 dipende dal modello del profilo di corrente.
+\end{tocheck}
+
+\paragraph{Film sottile.}
+Nei circuiti serve spesso un'induttanza cinetica più alta. Si ottiene con un film più sottile di $\lambda$: il campo penetra in tutto lo spessore e la corrente si distribuisce su tutto il film. Per le geometrie planari si usa l'\emph{induttanza per quadrato} $L_{K,\square}$: un tratto lungo $\ell$ e largo $w$ ha induttanza $L_{K,\square}\,\ell/w$, quindi un quadrato ha la stessa induttanza qualunque sia il lato. Per un film di spessore $d\ll\lambda$,
+\begin{equation}
+  L_{K,\square} = \frac{4\pi\lambda^2}{d} = 4\pi\lambda\cdot\frac{\lambda}{d} :
+  \label{eq:l02-LK-film}
+\end{equation}
+rispetto al superconduttore spesso compare il fattore $\lambda/d$, e con $d = \lambda/10$ l'induttanza aumenta di dieci volte.
+
+Infatti, con $I = J_s\,wd$ e $\int J_s^2\,dV = J_s^2\,wd\ell$, $L_K = 4\pi\lambda^2\,\frac{wd\ell}{(wd)^2} = \frac{4\pi\lambda^2}{d}\,\frac{\ell}{w}$.
+
+Il film resta superconduttivo, perché lo stato superconduttivo si distrugge solo superando la corrente critica: l'effetto Meissner è parziale, perché le correnti non bastano a schermare il campo. (Anche nel superconduttore massivo il campo penetra in superficie; è nullo a distanze di almeno $2\lambda$ dalla superficie.)
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez2-QT.txt ll. 899-1125; appunti main.tex ll. 593-621 (\subsubsection{Induttanza cinetica})
+\subsubsection{Induttanza cinetica di una giunzione Josephson}
+\label{subsec:l02-LJ}
+
+Una giunzione Josephson dà un'induttanza elevata e \emph{non lineare}, cioè dipendente dalla corrente. Per aumentarla si mettono più giunzioni in serie, e le induttanze si sommano: le giunzioni si fabbricano per nanolitografia, oppure si usa l'\emph{alluminio granulare}, depositato in atmosfera di ossigeno a bassa temperatura, che forma piccoli grani di alluminio ricoperti di ossido. Sotto la temperatura critica la rete di grani è una serie di giunzioni Josephson, \num{100000}--\num{200000} in un millimetro; il metodo è meno controllabile, ma una ricetta di deposizione riuscita si riproduce.
+
+Dalla definizione di induttanza, $V = (L/c^2)\,dI/dt$ in CGS (coerente con la \eqref{eq:l02-EK}), con $I = I_0\sin\delta$ e la \eqref{eq:l02-ac}, $V = \frac{L}{c^2}\,I_0\cos\delta\,\frac{2e}{\hbar}V$. Eliminando $V$ e usando $\hbar c/2e = \Phi_0/2\pi$ e $\sin\delta = I/I_0$:
+\begin{equation}
+  L_J = \frac{\hbar c^2}{2e\,I_0\cos\delta}
+  = \frac{c\,\Phi_0}{2\pi I_0}\,\frac{1}{\sqrt{1-(I/I_0)^2}} .
+  \label{eq:l02-LJ}
+\end{equation}
+In unità SI ($V = L\,dI/dt$, $\Phi_0 = h/2e$) è $L_J = \frac{\Phi_0}{2\pi I_0}\,[1-(I/I_0)^2]^{-1/2}$, la forma scritta a lezione (con $\abs{\delta}<\pi/2$).
+
+L'induttanza dipende dalla corrente e diverge per $I\to I_0$ (\cref{fig:l02-rsj}): vicino alla corrente massima è molto elevata e regolabile con la corrente.
+
+\paragraph{Correnti maggiori di $I_0$.}
+Oltre $I_0$ una parte della corrente non è portata dalle coppie ma da elettroni normali, per i quali la barriera è una resistenza $R$ in parallelo alla giunzione:
+\begin{equation}
+  I = I_0\sin\delta(t) + \frac{V(t)}{R},
+  \label{eq:l02-rsj}
+\end{equation}
+con $\delta(t)$ data dalla \eqref{eq:l02-ac}. La soluzione è
+\begin{equation}
+  V(t) = R\,\frac{I^2 - I_0^2}{I + I_0\cos\omega t},
+  \qquad
+  \omega = \frac{2e}{\hbar}\,R\sqrt{I^2 - I_0^2} ,
+  \label{eq:l02-rsj-sol}
+\end{equation}
+anch'essa non lineare nella corrente.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch02/rsj}
+  \caption{A sinistra: induttanza della giunzione in funzione della corrente, \eqref{eq:l02-LJ}. A destra: giunzione con resistenza in parallelo, per $I > I_0$.}
+  \label{fig:l02-rsj}
+\end{figure}
+
+\begin{keyresultnamed}{Come ottenere un'induttanza cinetica elevata}
+\begin{itemize}
+  \item \emph{Elevata}: un film sottile, $d\ll\lambda$, che aumenta $L_K$ di $\lambda/d$ senza cambiare materiale; variare $\lambda$, cioè la densità dei portatori, è più difficile.
+  \item \emph{Elevata e non lineare}: giunzioni Josephson vicino a $I_0$, eventualmente in serie.
+\end{itemize}
+\end{keyresultnamed}

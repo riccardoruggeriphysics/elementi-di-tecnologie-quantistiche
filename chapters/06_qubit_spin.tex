@@ -1,0 +1,150 @@
+% ============================================================
+%  Lezione 6 (prima parte) — Qubit di spin in quantum dot
+%  Fonti: input/transcripts/File-Lez6-QT.txt ll. 1-887 (lezione letta per
+%  intero); input/slides/Lezione3_PH.pdf, slide 42-48; appunti originali
+%  (input/notes/Materiali_Quantistici.zip, main.tex ll. 1182-1244:
+%  \subsection{Spin come Qubit}).
+% ============================================================
+\lecturestart{6}{Qubit di spin e qubit topologici}{chap:lecture06}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez6-QT.txt ll. 1-133; Lezione3_PH.pdf slide 42; appunti main.tex ll. 1184-1200 (\subsubsection{Il Qubit di Spin in un Quantum Dot})
+\subsection{Quantum dot definiti elettricamente}
+\label{sec:l06-piattaforma}
+
+Lo spin di un elettrone è un sistema a due livelli naturale: spin su, spin giù e le loro sovrapposizioni. Il problema è controllare, manipolare e leggere un singolo elettrone.
+
+La piattaforma è un gas bidimensionale di elettroni (2DEG) in un'eterostruttura, sul quale elettrodi di superficie definiscono i quantum dot (\cref{fig:l06-dispositivo}). Il confinamento verticale è dato dall'eterostruttura, quello laterale dal campo elettrico degli elettrodi. L'eterostruttura classica è GaAs/AlGaAs, due materiali con lo stesso passo reticolare, che crescono uno sull'altro senza difetti; oggi si usano anche Si/SiGe e il 2DEG all'interfaccia semiconduttore--ossido di un MOSFET. Il motivo è la decoerenza: gli spin nucleari del gallio e dell'arsenico sono non nulli, mentre il silicio si può purificare isotopicamente in un isotopo a spin nucleare zero.
+
+Nell'eterostruttura un sottile strato di GaAs tra due strati di AlGaAs (più alluminio c'è, più è alto il gap) forma una buca per gli elettroni (e per le lacune, che qui non servono). Il drogaggio si fa fuori dalla buca, con donori nell'AlGaAs: gli elettroni scendono nello strato di GaAs, a energia più bassa. Se lo strato è abbastanza sottile i livelli sono quantizzati, e a \SI{200}{mK} l'energia termica non basta a eccitare gli elettroni: stanno tutti nello stato fondamentale, fissato da spessore e composizione della buca.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch06/dispositivo_spin}
+  \caption{Qubit di spin in un quantum dot definito elettricamente: sezione (elettrodi su un'eterostruttura AlGaAs/GaAs con il 2DEG all'interfaccia, campi $B_z$ e $B_{ac}$) e vista dall'alto degli elettrodi B, P, C che definiscono il dot.}
+  \label{fig:l06-dispositivo}
+\end{figure}
+
+Gli elettrodi, carichi negativamente, creano un potenziale repulsivo che confina l'elettrone lateralmente. Alcuni (a forma di ``stadio'') fissano il confinamento; un altro, il \emph{plunger gate} (P), sposta in su e in giù l'energia degli stati del dot.
+
+Un campo magnetico statico $B_z$ separa per effetto Zeeman gli stati di spin:
+\begin{equation}
+  \Delta E = g\mu_B B_z ,
+  \label{eq:l06-zeeman}
+\end{equation}
+con $g$ fattore giromagnetico e $\mu_B$ magnetone di Bohr. In GaAs, dove $g<0$, lo stato fondamentale ha lo spin parallelo al campo (spin su, $\ket{0}$); nel silicio, dove $g>0$, antiparallelo. Un secondo campo, oscillante nel piano $xy$, serve a manipolare il qubit (\cref{sec:l06-esr}). Ai lati del dot ci sono le regioni di \emph{source} e \emph{drain}, con i loro livelli di Fermi, da cui gli elettroni possono entrare nel dot.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez6-QT.txt ll. 209-373; Lezione3_PH.pdf slide 43; appunti main.tex ll. 1214-1216 (\subsubsection{Inizializzazione e Lettura})
+\subsection{Lettura della carica: quantum point contact}
+\label{sec:l06-qpc}
+
+Il campo magnetico prodotto da uno spin è troppo piccolo per essere misurato: si legge invece la \emph{carica} nel dot, con una sensibilità di un elettrone. Tra due elettrodi (C e Q nella \cref{fig:l06-qpc}) si crea una strozzatura tra source e drain, un \emph{quantum point contact} (QPC). Se è abbastanza stretta il trasporto è quantistico e la conduttanza, in funzione della tensione di gate, cresce a gradini di
+\begin{equation}
+  G_0 = \frac{2e^2}{h} .
+\end{equation}
+Il gate controlla la corrente tra source e drain, come in un transistor, dove la tensione di gate regola l'altezza della barriera di potenziale e quindi, esponenzialmente, la corrente. Si fissa il punto di lavoro sul fianco ripido di un gradino: se un elettrone entra nel dot, cambia il potenziale visto dal QPC e la conduttanza, quindi la corrente, cambia molto. Si misura la carica, non lo spin; lo spin si deduce, perché a bassa temperatura un singolo elettrone nel dot è quasi certamente nello stato fondamentale fissato da $B_z$.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch06/qpc}
+  \caption{(a) Quantum dot con il quantum point contact usato come sensore di carica (elettrodi A, B, P, C, Q). (b) Conduttanza del QPC in unità di $2e^2/h$ in funzione della tensione di gate, con il punto di lavoro (gradini qualitativi).}
+  \label{fig:l06-qpc}
+\end{figure}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez6-QT.txt ll. 375-477; Lezione3_PH.pdf slide 44; appunti main.tex ll. 1202-1219 (\subsubsection{Inizializzazione e Lettura})
+\subsection{Inizializzazione e lettura}
+\label{sec:l06-init}
+
+\paragraph{Inizializzazione.}
+Con il plunger si porta il dot sopra il livello di Fermi del reservoir: eventuali elettroni escono e il dot si svuota. Poi si abbassano i due livelli (spin su e spin giù, lo stesso stato orbitale separato dall'effetto Zeeman) sotto il livello di Fermi: un elettrone entra, nello stato fondamentale o in quello eccitato. Si aspetta: se è nello stato eccitato decade dopo un tempo dell'ordine di $T_1$, il tempo di rilassamento dallo stato eccitato al fondamentale. La probabilità di trovare il dot con lo spin giù dopo un'attesa $t_{\text{wait}}$ è
+\begin{equation}
+  p^{\downarrow} = \alpha + C\,e^{-t_{\text{wait}}/T_1} .
+\end{equation}
+Il QPC garantisce che nel dot ci sia un solo elettrone.
+
+\paragraph{Lettura.}
+La sequenza (\cref{fig:l06-init}) è: dot vuoto; iniezione e attesa (la corrente del QPC cambia quando entra l'elettrone); lettura; svuotamento. Nella fase di lettura i livelli sono disposti in modo che un elettrone con lo spin giù possa uscire nel reservoir, mentre uno con lo spin su resta nel dot. Se lo spin è giù l'elettrone esce e ne rientra uno con lo spin su: la corrente del QPC mostra un breve gradino. Se lo spin è su non succede nulla.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch06/init_readout}
+  \caption{Inizializzazione e lettura: (a) tensione applicata al dot; (b) variazione della corrente del QPC, con il breve segnale dovuto all'uscita di un elettrone con spin giù e al nuovo riempimento del dot.}
+  \label{fig:l06-init}
+\end{figure}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez6-QT.txt ll. 479-563; Lezione3_PH.pdf slide 45; appunti main.tex ll. 1221-1236 (\subsubsection{Manipolazione dello Spin: Risonanza Elettronica di Spin})
+\subsection{Manipolazione: risonanza di spin elettronico}
+\label{sec:l06-esr}
+
+Lo spin si manipola con le oscillazioni di Rabi (\cref{sec:l05-rabi}), il metodo usato per tutti i qubit: un campo magnetico $B_0$ che ruota nel piano $xy$ con frequenza uguale a quella della separazione Zeeman,
+\begin{equation}
+  \hbar\omega_p = g\mu_B B_z ,
+  \qquad
+  \Omega = \frac{\beta B_0}{\hbar} ,\quad \beta = s\,g\mu_B ,\quad s = \tfrac12 ,
+\end{equation}
+fa evolvere lo stato come
+\begin{equation}
+  \phi(t) = \begin{pmatrix} \cos(\Omega t)\,e^{-i\omega_p t/2} \\ -i\sin(\Omega t)\,e^{i\omega_p t/2} \end{pmatrix} ,
+\end{equation}
+e le componenti dello spin sono
+\begin{equation}
+  \avg{s_z} = \frac{\hbar}{2}\cos(2\Omega t) ,
+  \qquad
+  \avg{s_x} = \frac{\hbar}{2}\sin(2\Omega t)\sin(\omega_p t) ,
+  \qquad
+  \avg{s_y} = -\frac{\hbar}{2}\sin(2\Omega t)\cos(\omega_p t) .
+  \label{eq:l06-spin}
+\end{equation}
+Lo spin precede nel piano $xy$ alla frequenza $\omega_p$, come farebbe anche senza campo oscillante, per il momento torcente del campo $B_z$; il campo rotante lo porta da $\ket{\uparrow}$ verso $\ket{\downarrow}$ con frequenza legata a $B_0$. La traiettoria è una spirale sulla sfera di Bloch (\cref{fig:l06-esr}): fermando il campo al momento giusto si ottiene per esempio $(\ket{\uparrow}+\ket{\downarrow})/\sqrt2$.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch06/esr_traiettoria}
+  \caption{Traiettoria dello spin sulla sfera di Bloch durante la risonanza di spin, dalla \eqref{eq:l06-spin}, da $\ket{\uparrow}$ fino all'equatore ($\omega_p = 12\,\Omega$, rapporto illustrativo).}
+  \label{fig:l06-esr}
+\end{figure}
+
+Infatti $\avg{s_z} = \frac{\hbar}{2}(\cos^2\Omega t - \sin^2\Omega t)$; per $\avg{s_x}$ e $\avg{s_y}$, $\phi_1^*\phi_2 = -i\cos\Omega t\,\sin\Omega t\,e^{i\omega_pt}$, e $\avg{s_x} = \hbar\,\mathrm{Re}(\phi_1^*\phi_2)$, $\avg{s_y} = \hbar\,\mathrm{Im}(\phi_1^*\phi_2)$. Con questa convenzione $\avg{s_z}$ oscilla a $2\Omega$.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez6-QT.txt ll. 565-797; Lezione3_PH.pdf slide 46-48; appunti main.tex ll. 1238-1244 (\subsubsection{Controllo in un Sistema a Doppio Dot: Blocco di Pauli})
+\subsection{Doppio quantum dot e blocco di Pauli}
+\label{sec:l06-doppio}
+
+Per i gate a due qubit servono due spin che interagiscono: un doppio quantum dot, in cui la corrente passa dal source al dot 1, dal dot 1 al dot 2 e dal dot 2 al drain, con un plunger per ciascun dot ($V_L$, $V_R$). La lettura usa il \emph{blocco di Pauli} (\cref{fig:l06-pauli}). Nel dot 2 c'è già un elettrone con lo spin su; un elettrone nel dot 1 può passare nel dot 2 solo nello stato di singoletto $\ket{S(0,2)}$, cioè se ha lo spin opposto. Se ha lo stesso spin dovrebbe andare in uno stato di tripletto $\ket{T(0,2)}$, che ha energia molto più alta (la funzione d'onda totale dev'essere antisimmetrica, e nel tripletto la parte spaziale antisimmetrica richiede un orbitale eccitato): il passaggio è bloccato e la corrente è nulla. Il passaggio di corrente dice quindi se lo spin nel dot 1 è giù o su. Il blocco di Pauli è quantistico; il blocco di Coulomb è l'analogo classico, dovuto alla repulsione elettrostatica tra elettroni.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch06/pauli_blockade}
+  \caption{Blocco di Pauli in un doppio quantum dot: (a) spin antiparalleli, il secondo elettrone passa nel singoletto $\ket{S(0,2)}$; (b) spin paralleli, il tripletto $\ket{T(0,2)}$ è troppo alto e il passaggio è bloccato.}
+  \label{fig:l06-pauli}
+\end{figure}
+
+Con un elettrone per dot (stato $(1,1)$), se i due spin formano il singoletto $\ket{S(1,1)}$ l'elettrone passa subito e la corrente scorre. Se sono nel tripletto:
+\begin{itemize}
+  \item da $\ket{T_0(1,1)}$ si esce solo aspettando che l'interazione con l'ambiente, cioè con gli spin nucleari (campo $B_{\text{nucl}}$), mescoli $T_0$ e $S$: $\ket{\uparrow\downarrow} = \bigl(\ket{S(1,1)} + \ket{T_0(1,1)}\bigr)/\sqrt2$;
+  \item da $\ket{T_\pm(1,1)}$ si esce ruotando uno spin con la risonanza di spin (ESR) e poi la corrente scorre.
+\end{itemize}
+Il campo oscillante si genera con una linea percorsa da corrente sul chip (\emph{coplanar stripline}). La sequenza sperimentale (\cref{fig:l06-sequenza}) è: blocco di spin (inizializzazione), blocco di Coulomb, manipolazione dello spin con un impulso a radiofrequenza, proiezione e lettura con il QPC.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch06/sequenza_spin}
+  \caption{Sequenza per la manipolazione coerente dello spin in un doppio dot: tensione del plunger $V_p$ e impulso a radiofrequenza in funzione del tempo.}
+  \label{fig:l06-sequenza}
+\end{figure}
+
+% SOURCE: File-Lez6-QT.txt ll. 797-885
+\begin{keyresultnamed}{Ingredienti di un qubit di spin}
+\begin{itemize}
+  \item Un quantum dot definito elettricamente: eterostruttura in verticale, campi elettrici degli elettrodi in orizzontale, un plunger per regolare l'energia dello stato fondamentale e zone di tunnel per far entrare e uscire gli elettroni.
+  \item Un campo $B_z$ che crea il sistema a due livelli per effetto Zeeman.
+  \item Un campo rotante nel piano, alla frequenza della separazione Zeeman, per le oscillazioni di Rabi.
+  \item Una lettura della carica (QPC): le misure di spin sono misure di carica, interpretate con un modello dei livelli.
+\end{itemize}
+\end{keyresultnamed}
+
+Gli elettroni non vanno generati, a differenza dei fotoni: la difficoltà è il controllo del dot. I dot hanno dimensioni laterali dell'ordine di \SI{100}{nm} e si realizzano per litografia a fascio elettronico, che arriva a 5--\SI{6}{nm} di risoluzione.

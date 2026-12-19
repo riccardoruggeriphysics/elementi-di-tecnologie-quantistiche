@@ -1,0 +1,12 @@
+% Semiconductor heterostructure: a thin low-gap layer (GaAs) between
+% high-gap barriers (AlGaAs) gives quantum wells for electrons and holes,
+% with discrete levels. Lezione3_PH.pdf, slide 16; Eterostruttura.png of
+% the original notes. Schematic.
+\begin{tikzpicture}
+  \draw[thick] (0,2.8) -- (2,2.8) -- (2,2.0) -- (3,2.0) -- (3,2.8) -- (5,2.8);
+  \draw[thick] (0,0) -- (2,0) -- (2,0.8) -- (3,0.8) -- (3,0) -- (5,0);
+  \draw[level, plotblue] (2.1,2.2) -- (2.9,2.2); \draw[level, plotblue] (2.1,2.55) -- (2.9,2.55);
+  \draw[level, plotred] (2.1,0.6) -- (2.9,0.6); \draw[level, plotred] (2.1,0.3) -- (2.9,0.3);
+  \node[annot] at (1,1.4) {AlGaAs}; \node[annot] at (2.5,1.4) {GaAs}; \node[annot] at (4,1.4) {AlGaAs};
+  \node[annot, anchor=west] at (5.05,2.8) {$E_c$}; \node[annot, anchor=west] at (5.05,0) {$E_v$};
+\end{tikzpicture}

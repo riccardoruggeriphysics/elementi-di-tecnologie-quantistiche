@@ -1,0 +1,75 @@
+{
+  // ---------- LaTeX Workshop ----------
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.recipe.default": "lastUsed",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-pdf",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "pdflatex",
+      "command": "pdflatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-output-directory=%OUTDIR%",
+        "%DOC%"
+      ],
+      "env": {}
+    }
+  ],
+
+  "latex-workshop.latex.recipes": [
+    { "name": "latexmk (default)", "tools": ["latexmk"] },
+    { "name": "pdflatex x2", "tools": ["pdflatex", "pdflatex"] }
+  ],
+
+  // Always build the root document, never the chapter file that happens to be open.
+  "latex-workshop.latex.rootFile.doNotPrompt": true,
+  "latex-workshop.latex.search.rootFiles.include": ["main.tex"],
+
+  // Keep the workspace tidy; build/ holds everything anyway.
+  "latex-workshop.latex.autoClean.run": "never",
+  "latex-workshop.message.badbox.show": false,
+
+  // ---------- Viewer ----------
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.synctex.afterBuild.enabled": true,
+
+  // ---------- Editing ----------
+  "latex-workshop.formatting.latex": "latexindent",
+  "[latex]": {
+    "editor.wordWrap": "on",
+    "editor.wordWrapColumn": 100,
+    "editor.rulers": [100],
+    "editor.tabSize": 2,
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+    "editor.formatOnSave": false
+  },
+
+  // ---------- Spell / grammar ----------
+  "ltex.language": "it",
+  "ltex.enabled": ["latex", "tex", "bibtex"],
+  "cSpell.language": "en,it",
+
+  // ---------- Explorer noise reduction ----------
+  "files.exclude": {
+    "**/build": false
+  },
+  "search.exclude": {
+    "build/**": true
+  }
+}

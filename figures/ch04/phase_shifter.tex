@@ -1,0 +1,9 @@
+% Phase shifter on the dual-rail qubit: a phase Delta on one rail only.
+% Lezione3_PH.pdf, slides 31-32.
+\begin{tikzpicture}
+  \draw[thick] (0,0.6) -- (1.2,0.6); \draw[thick] (1.8,0.6) -- (3,0.6);
+  \draw[thick] (1.2,0.3) rectangle (1.8,0.9); \node at (1.5,0.6) {$\Delta$};
+  \draw[thick] (0,0) -- (3,0);
+  \node[annot, anchor=east] at (-0.1,0.6) {$\ket{1_L}=\ket{10}$};
+  \node[annot, anchor=east] at (-0.1,0) {$\ket{0_L}=\ket{01}$};
+\end{tikzpicture}

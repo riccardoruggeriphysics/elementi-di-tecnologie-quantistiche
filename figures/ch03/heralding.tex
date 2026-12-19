@@ -1,0 +1,17 @@
+% Heralded single photons: the idler of each SPDC pair is detected and an
+% FPGA drives a switch (with a delay loop) on the signal path, so that the
+% output is a regular train of single photons. Simplified from
+% Lezione3_PH.pdf, slide 13 (panel b); FPG.png of the original notes.
+\begin{tikzpicture}[>={Stealth[length=4pt]}, box/.style={draw, thick, minimum height=0.7cm, align=center, font=\footnotesize}]
+  \node[box] (las) at (0,0) {laser\\ impulsato};
+  \node[box, fill=plotblue!15] (src) at (2.4,0) {sorgente\\ SPDC};
+  \node[box] (fp) at (5.0,1.3) {FPGA};
+  \node[draw, fill=black, minimum size=6pt, inner sep=0pt] (det) at (3.8,1.3) {};
+  \node[box, minimum width=2.2cm] (sw) at (5.6,0) {switch e\\ linea di ritardo};
+  \draw[->, thick, plotblue] (las) -- (src);
+  \draw[->, thick, plotgreen] (src.east) -- ++(0.3,0) |- (det) node[annot, pos=0.75, above] {idler};
+  \draw[->, thick, plotred] (src.east) -- (sw.west) node[annot, pos=0.45, below] {signal};
+  \draw[->, thick, orange!80!black] (det) -- (fp);
+  \draw[->, thick, orange!80!black] (fp) -- (fp |- sw.north);
+  \draw[->, thick, plotred] (sw.east) -- ++(1.0,0) node[annot, right, align=left] {fotoni singoli\\ regolari};
+\end{tikzpicture}

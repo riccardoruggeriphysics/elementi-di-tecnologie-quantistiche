@@ -1,0 +1,31 @@
+% Superconducting nanowire detector. Left: detection cycle in the hotspot
+% model, (i)-(vi). Right: voltage pulse, fast rise and return to zero in
+% about 20 ns (signal 750 mV). Redrawn schematically from Lezione3_PH.pdf,
+% slide 29 (model pulse, not the measured trace).
+\begin{tikzpicture}[>={Stealth[length=4pt]}]
+  \def\wire#1#2#3#4{%
+    \begin{scope}[shift={(#1,#2)}]
+      \fill[plotgrey!25] (0,0) rectangle (1.6,0.42);
+      \foreach \yy in {0.08,0.21,0.34} \draw[->, thin] (0.05,\yy) -- (1.55,\yy);
+      \ifdim #3pt>0pt \fill[plotred!80] (0.8,0.21) circle (#3); \fi
+      \node[font=\scriptsize, align=center, anchor=north] at (0.8,-0.05) {#4};
+    \end{scope}}
+  \wire{0}{2.3}{0}{(i) $I<I_c$}
+  \wire{2.5}{2.3}{0.05}{(ii) assorbimento}
+  \wire{5.0}{2.3}{0.12}{(iii) hotspot}
+  \wire{5.0}{0.6}{0.19}{(iv) l'hotspot\\si allarga}
+  \wire{2.5}{0.6}{0.24}{(v) barriera\\resistiva}
+  \wire{0}{0.6}{0}{(vi) ritorno\\superconduttivo}
+  \draw[photon, ->] (3.3,3.5) -- (3.3,2.8);
+  \draw[->, thick, plotgrey] (1.7,2.5) -- (2.4,2.5); \draw[->, thick, plotgrey] (4.2,2.5) -- (4.9,2.5);
+  \draw[->, thick, plotgrey] (5.8,1.85) -- (5.8,1.1); \draw[->, thick, plotgrey] (4.9,0.8) -- (4.2,0.8);
+  \draw[->, thick, plotgrey] (2.4,0.8) -- (1.7,0.8); \draw[->, thick, plotgrey] (0.8,1.1) -- (0.8,1.85);
+  \begin{axis}[notesplot, at={(8.3cm,0.1cm)}, width=0.4\linewidth, height=4.0cm,
+    xmin=-5, xmax=100, ymin=-0.05, ymax=0.85, samples=300,
+    xlabel={tempo (ns)}, ylabel={ampiezza (V)}, ytick={0,0.2,0.4,0.6,0.8},
+    ylabel style={yshift=-4pt}]
+    \addplot[plotred, domain=-5:100] {x<0 ? 0 : (x<2 ? 0.375*x : 0.75*exp(-(x-2)/6))};
+    \draw[guide] (axis cs:20,-0.05) -- (axis cs:20,0.6);
+    \node[annot, anchor=west] at (axis cs:25,0.6) {segnale \SI{750}{mV}};
+  \end{axis}
+\end{tikzpicture}

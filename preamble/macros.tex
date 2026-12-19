@@ -1,0 +1,51 @@
+% ============================================================
+%  macros.tex — notation shorthands
+% ============================================================
+
+% ---------- Number sets ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+% ---------- Vectors ----------
+% Bold-roman vectors throughout. Greek letters are not bolded by \mathbf, so
+% the vector of Pauli matrices has its own macro built on \bm.
+\renewcommand{\vec}[1]{\mathbf{#1}}
+\newcommand{\uvec}[1]{\hat{\mathbf{#1}}}
+\newcommand{\vsigma}{\bm{\sigma}}
+
+% ---------- Fractions ----------
+\newcommand{\half}{\tfrac{1}{2}}
+\newcommand{\eps}{\varepsilon}
+
+% ---------- Quantum mechanics ----------
+% Bra-ket notation, \abs, \norm, \expval, \dyad, \comm and \Tr come from the
+% physics package (packages.tex) — do not redeclare them here.
+\newcommand{\Hil}{\mathcal{H}}                  % Hilbert space
+\newcommand{\Id}{\mathbb{I}}                    % identity operator
+
+% ---------- Superconductivity ----------
+% Notation of the slides and of the original notes (CGS units, as in class).
+\newcommand{\vA}{\mathbf{A}}   % vector potential
+\newcommand{\vB}{\mathbf{B}}   % magnetic field
+\newcommand{\vH}{\mathbf{H}}   % applied field
+\newcommand{\vJ}{\mathbf{J}}   % current density
+\newcommand{\vE}{\mathbf{E}}   % electric field
+\newcommand{\vr}{\mathbf{r}}   % position
+\newcommand{\vk}{\mathbf{k}}   % wave vector
+\newcommand{\vK}{\mathbf{K}}   % reciprocal-lattice vector
+% newtxmath defines \vv as an arrow-accent vector; here \vv is the bold
+% velocity, so it is overridden (the arrow form is not used).
+\providecommand{\vv}{}\renewcommand{\vv}{\mathbf{v}} % velocity
+\newcommand{\Pz}{\Phi_0}       % flux quantum
+\newcommand{\ns}{n_s}          % density of superconducting carriers
+\newcommand{\kB}{k_B}          % Boltzmann constant
+\newcommand{\EF}{E_F}          % Fermi energy
+\newcommand{\Tc}{T_c}          % critical temperature
+\newcommand{\Hc}{H_c}          % critical field
+\newcommand{\avg}[1]{\langle #1\rangle}  % thermal / ensemble average
+
+% ---------- Operators ----------
+% \Tr already comes from physics — do not redeclare it.
+\DeclareMathOperator{\sgn}{sgn}

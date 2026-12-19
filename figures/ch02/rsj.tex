@@ -1,0 +1,21 @@
+% Left: Josephson inductance vs current, L_J(I)/L_J(0) = 1/sqrt(1-(I/I_0)^2)
+% (formula of File-Lez2-QT.txt ll. 989-999). Right: junction with a resistance
+% in parallel, for I > I_0 (File-Lez2-QT.txt ll. 1027-1047).
+\begin{tikzpicture}
+\begin{axis}[notesplot, width=0.48\linewidth, height=4.6cm, name=lj,
+  xmin=0, xmax=1.12, ymin=0, ymax=5, xtick={1}, xticklabels={$I_0$},
+  ytick={1}, yticklabels={$L_J(0)$}, xlabel={$I$}, ylabel={$L_J$},
+  every axis x label/.style={at={(ticklabel* cs:1)}, anchor=north west},
+  every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south east}]
+  \addplot[black, domain=0:0.979, samples=200] {1/sqrt(1-x^2)};
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,5);
+  \draw[guide] (axis cs:0,1) -- (axis cs:1.1,1);
+\end{axis}
+\begin{scope}[shift={($(lj.east)+(1.6cm,-1.1cm)$)}]
+  \draw (0,0) to[barrier, l=$I_0\sin\delta$] (0,2.2);
+  \draw (0,2.2) -- (1.6,2.2) to[R, l_=$R$] (1.6,0) -- (0,0);
+  \draw (0.8,2.2) to[short, i<=$I$] (0.8,3.0);
+  \draw (0.8,0) -- (0.8,-0.5);
+  \fill (0.8,2.2) circle (1.2pt); \fill (0.8,0) circle (1.2pt);
+\end{scope}
+\end{tikzpicture}

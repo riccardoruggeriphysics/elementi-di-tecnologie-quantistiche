@@ -1,0 +1,28 @@
+% Photonic crystal: triangular lattice of holes (pitch a), hexagonal
+% Brillouin zone with Gamma, M, K, and schematic bands along
+% Gamma-M-K-Gamma with a TE gap (frequency in units of c/a). Redrawn
+% schematically from Lezione3_PH.pdf, slide 11 (band shapes qualitative).
+\begin{tikzpicture}
+  \begin{scope}
+    \fill[plotgreen!35] (-0.2,-0.2) rectangle (3.2,2.6);
+    \foreach \r in {0,...,4} \foreach \c in {0,...,4} {
+      \pgfmathsetmacro{\xx}{0.2+0.62*\c+mod(\r,2)*0.31}
+      \pgfmathsetmacro{\yy}{0.15+0.54*\r}
+      \ifdim\xx pt<3.1pt \fill[white] (\xx,\yy) circle (0.21); \draw (\xx,\yy) circle (0.21); \fi}
+    \draw[<->] (1.13,1.23) -- node[annot, above] {$a$} (1.75,1.23);
+  \end{scope}
+  \begin{scope}[xshift=4.3cm, yshift=1.2cm]
+    \draw[thick] (0:0.8) \foreach \t in {60,120,...,360} {-- (\t:0.8)};
+    \fill[plotblue!40] (0,0) -- (0:0.693) -- (30:0.8) -- cycle;
+    \node[annot, anchor=north] at (0,0) {$\Gamma$}; \node[annot, anchor=west] at (0:0.7) {$M$}; \node[annot, anchor=south west] at (30:0.8) {$K$};
+  \end{scope}
+  \begin{axis}[notesplot, at={(7.0cm,-0.3cm)}, width=0.42\linewidth, height=4.2cm,
+    xmin=0, xmax=3, ymin=0, ymax=0.5, xtick={0,1,2,3}, xticklabels={$\Gamma$,$M$,$K$,$\Gamma$},
+    ytick={0,0.1,0.2,0.3,0.4,0.5}, ylabel={$\omega a/2\pi c$}, samples=60, axis x line=bottom]
+    \fill[plotred!20] (axis cs:0,0.21) rectangle (axis cs:3,0.27);
+    \node[annot] at (axis cs:1.5,0.24) {gap TE};
+    \addplot[plotred, domain=0:1] {0.2*x}; \addplot[plotred, domain=1:2] {0.2+0.008*(x-1)}; \addplot[plotred, domain=2:3] {0.208*(3-x)};
+    \addplot[plotred, domain=0:1] {0.42-0.12*x}; \addplot[plotred, domain=1:2] {0.30-0.02*(x-1)}; \addplot[plotred, domain=2:3] {0.28+0.14*(x-2)};
+    \addplot[plotred, domain=0:1] {0.42+0.05*x}; \addplot[plotred, domain=1:2] {0.47-0.04*(x-1)}; \addplot[plotred, domain=2:3] {0.43-0.01*(x-2)};
+  \end{axis}
+\end{tikzpicture}

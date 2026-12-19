@@ -1,0 +1,64 @@
+% ============================================================
+%  packages.tex — the packages of the original notes (article class),
+%  plus those the revised content needs (physics, siunitx, TikZ, ...).
+% ============================================================
+
+% ---------- Packages of the original notes ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{amsmath, amssymb}
+\usepackage{amsthm}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage[most, breakable]{tcolorbox}
+
+% Colours of the original notes
+\definecolor{accentblue}{RGB}{0, 70, 150}
+\definecolor{accentred}{RGB}{180, 0, 0}
+\definecolor{backcolour}{RGB}{245, 245, 245}
+% Greys for the "Lezione N" markers
+\definecolor{accentsoft}{HTML}{666666}
+\definecolor{rulegrey}{HTML}{B0B0B0}
+
+% ---------- Needed by the revised content ----------
+\usepackage{etoolbox}
+\usepackage{csquotes}
+\usepackage{bm}
+\usepackage{hyphenat}
+\usepackage{mathtools}
+% siunitx before physics (both define \qty; the physics one is used)
+\usepackage{siunitx}
+\sisetup{separate-uncertainty=true,per-mode=symbol}
+\usepackage{physics}
+\let\cancel\relax
+\usepackage[makeroom]{cancel}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage[font=small,labelfont=bf,margin=1em]{caption}
+\graphicspath{{figures/}}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{
+  patterns, arrows.meta, positioning, calc,
+  decorations.pathmorphing, decorations.markings,
+  intersections, backgrounds, fit, shapes.geometric,
+  babel
+}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz-3dplot}
+\usepackage[american]{circuitikz}
+
+% ---------- Cross-references ----------
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\usepackage[capitalise,nameinlink,italian]{cleveref}
+\usetikzlibrary{quantikz}   % after cleveref

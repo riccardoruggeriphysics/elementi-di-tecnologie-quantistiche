@@ -1,0 +1,21 @@
+% Dual-rail encoding: the photon in one of two waveguides (paths) or in one of
+% two orthogonal polarizations. Lezione3_PH.pdf, slide 3; Tworail.png and
+% Twopolariztion.png of the original notes.
+\begin{tikzpicture}[>={Stealth[length=4pt]}]
+  \begin{scope}
+    \draw[thick] (0,1.6) -- (2.4,1.6); \draw[thick] (0,1.1) -- (2.4,1.1);
+    \node[bdot, plotblue, minimum size=6pt] at (1.2,1.1) {};
+    \node[annot, anchor=west] at (2.55,1.35) {$\ket{01}$};
+    \draw[thick] (0,0.4) -- (2.4,0.4); \draw[thick] (0,-0.1) -- (2.4,-0.1);
+    \node[bdot, plotblue, minimum size=6pt] at (1.2,0.4) {};
+    \node[annot, anchor=west] at (2.55,0.15) {$\ket{10}$};
+    \node[panel] at (1.2,-0.6) {due cammini (guide d'onda)};
+  \end{scope}
+  \begin{scope}[xshift=6.6cm, yshift=0.6cm]
+    \draw[plotblue, very thick, <->] (-0.9,0) -- (0.9,0);
+    \draw[plotred, very thick, <->] (0,-0.9) -- (0,0.9);
+    \node[annot, plotblue, anchor=west] at (1.0,0) {H: $\ket{01}$};
+    \node[annot, plotred, anchor=south] at (0,0.95) {V: $\ket{10}$};
+    \node[panel] at (0.3,-1.2) {due polarizzazioni ortogonali};
+  \end{scope}
+\end{tikzpicture}

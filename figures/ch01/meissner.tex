@@ -1,0 +1,60 @@
+% Superconductor vs perfect conductor (normal metal with rho = 0) under
+% different histories. Reconstruction of Meissner_Effect.png of the original
+% notes and of Lezione2_SC_fenom.pdf, slide 5; File-Lez1-QT.txt ll. 229-313.
+\begin{tikzpicture}[
+  samp/.style={draw, line width=0.8pt, circle, minimum size=1.0cm, inner sep=0pt, font=\scriptsize},
+  fl/.style={plotblue, line width=0.55pt},
+  arrstep/.style={-{Stealth[length=4pt]}, thin},
+  lab/.style={font=\scriptsize, plotred, fill=white, inner sep=1pt},
+  x=1cm, y=1cm]
+% --- field configurations around a sample of radius 0.5 centred at #1 ---
+\newcommand{\expelled}[1]{%
+  \begin{scope}[shift={#1}]
+  \foreach \s in {-1,1}{\foreach \a in {0.12,0.3,0.45}{%
+    \draw[fl] (\s*\a,-0.85) .. controls (\s*\a,-0.7) and (\s*0.58+\s*0.25*\a,-0.45) ..
+      (\s*0.58+\s*0.25*\a,0) .. controls (\s*0.58+\s*0.25*\a,0.45) and (\s*\a,0.7) .. (\s*\a,0.85);}
+   \foreach \a in {0.82}{\draw[fl] (\s*\a,-0.85) -- (\s*\a,0.85);}}
+  \end{scope}}
+\newcommand{\through}[1]{%
+  \begin{scope}[shift={#1}]
+  \foreach \a in {-0.82,-0.45,-0.3,-0.12,0.12,0.3,0.45,0.82}{\draw[fl] (\a,-0.85) -- (\a,0.85);}
+  \end{scope}}
+\newcommand{\trapped}[1]{%
+  \begin{scope}[shift={#1}]
+  \foreach \s in {-1,1}{\foreach \a/\b in {0.12/0.62,0.3/0.75}{%
+    \draw[fl] (\s*\a,-0.55) -- (\s*\a,0.55) .. controls (\s*\a,1.0) and (\s*\b,0.85) .. (\s*\b,0)
+      .. controls (\s*\b,-0.85) and (\s*\a,-1.0) .. (\s*\a,-0.55);}}
+  \end{scope}}
+% ---------------- superconductor ----------------
+\node[font=\small\bfseries, anchor=east] at (-0.9,0) {SC};
+\node[samp] (a0) at (0,0) {};
+\node[samp] (a1) at (3.0,1.1) {SC};
+\expelled{(6.0,1.1)} \node[samp, fill=white] (a2) at (6.0,1.1) {SC};
+\node[samp] (a3) at (9.0,1.1) {SC};
+\through{(3.0,-1.1)} \node[samp, fill=none] (b1) at (3.0,-1.1) {};
+\expelled{(6.0,-1.1)} \node[samp, fill=white] (b2) at (6.0,-1.1) {SC};
+\node[samp] (b3) at (9.0,-1.1) {SC};
+\draw[arrstep] (a0) -- node[lab, above left]{$T<T_c$} (a1);
+\draw[arrstep] (a1) -- node[lab, above=1pt, pos=0.45]{$H$} (a2);
+\draw[arrstep] (a2) -- node[lab, above=1pt, pos=0.45]{$H=0$} (a3);
+\draw[arrstep] (a0) -- node[lab, below left]{$H$} (b1);
+\draw[arrstep] (b1) -- node[lab, above=1pt, pos=0.45]{$T<T_c$} (b2);
+\draw[arrstep] (b2) -- node[lab, above=1pt, pos=0.45]{$H=0$} (b3);
+% ---------------- perfect conductor ----------------
+\begin{scope}[yshift=-4.3cm]
+\node[font=\small\bfseries, anchor=east, align=right] at (-0.9,0) {metallo\\ $\rho=0$};
+\node[samp] (c0) at (0,0) {};
+\node[samp] (c1) at (3.0,1.1) {$\rho=0$};
+\expelled{(6.0,1.1)} \node[samp, fill=white] (c2) at (6.0,1.1) {$\rho=0$};
+\node[samp] (c3) at (9.0,1.1) {$\rho=0$};
+\through{(3.0,-1.1)} \node[samp, fill=none] (d1) at (3.0,-1.1) {};
+\through{(6.0,-1.1)} \node[samp, fill=none] (d2) at (6.0,-1.1) {};
+\trapped{(9.0,-1.1)} \node[samp, fill=none] (d3) at (9.0,-1.1) {};
+\draw[arrstep] (c0) -- node[lab, above left]{$T<T_c$} (c1);
+\draw[arrstep] (c1) -- node[lab, above=1pt, pos=0.45]{$H$} (c2);
+\draw[arrstep] (c2) -- node[lab, above=1pt, pos=0.45]{$H=0$} (c3);
+\draw[arrstep] (c0) -- node[lab, below left]{$H$} (d1);
+\draw[arrstep] (d1) -- node[lab, above=1pt, pos=0.45]{$T<T_c$} (d2);
+\draw[arrstep] (d2) -- node[lab, above=1pt, pos=0.45]{$H=0$} (d3);
+\end{scope}
+\end{tikzpicture}

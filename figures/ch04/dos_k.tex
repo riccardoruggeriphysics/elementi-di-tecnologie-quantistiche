@@ -1,0 +1,13 @@
+% Allowed wave vectors with Born-von Karman conditions (grid of spacing
+% 2 pi / L) and the spherical shell between k and k + dk.
+% Lezione3_PH.pdf, slide 25; Grigliadeik.png of the original notes.
+\begin{tikzpicture}[>={Stealth[length=4pt]}]
+  \foreach \i in {-4,...,4} \foreach \j in {-4,...,4} \fill (\i*0.32,\j*0.32) circle (0.9pt);
+  \draw[->] (-1.6,0) -- (1.7,0) node[annot, right] {$k_x$};
+  \draw[->] (0,-1.6) -- (0,1.7) node[annot, above] {$k_y$};
+  \draw[plotblue, thick] (0,0) circle (0.95); \draw[plotblue, thick] (0,0) circle (1.1);
+  \fill[plotgrey!60] (0.64,-0.64) rectangle (0.96,-0.32);
+  \draw[->] (0,0) -- (0.67,0.67) node[annot, pos=0.6, left] {$k$};
+  \draw[<->, plotblue] (-0.95,0) ++(135:0) -- ++(-0.15,0) node[annot, above left] {$dk$};
+  \node[annot, anchor=west] at (1.15,-0.75) {$(2\pi/L)^2$};
+\end{tikzpicture}

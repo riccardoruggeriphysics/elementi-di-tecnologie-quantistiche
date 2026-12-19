@@ -1,0 +1,23 @@
+% Pauli blockade in a double quantum dot (energy vs position): source,
+% dot 1, dot 2 (one spin-up electron), drain. (a) Antiparallel spins: the
+% electron passes into the singlet S(0,2). (b) Parallel spins: the triplet
+% T(0,2) is much higher, transport is blocked. Redrawn from
+% Lezione3_PH.pdf, slide 46.
+\begin{tikzpicture}[>={Stealth[length=4pt]}]
+  \foreach \xs/\lab/\ok in {0/(a)/1,5.2/(b)/0}{
+    \begin{scope}[xshift=\xs cm]
+      \fill[plotblue!35] (0,0.9) rectangle (0.8,1.6); \fill[plotblue!35] (3.4,0) rectangle (4.2,0.7);
+      \draw[thick] (0.8,2.4) -- (0.8,0.6) -- (1.8,0.6) -- (1.8,2.4); \draw[thick] (2.2,2.4) -- (2.2,0) -- (3.4,0) -- (3.4,2.4);
+      \draw[level] (0.9,1.2) -- (1.7,1.2);
+      \draw[level, plotred] (2.3,1.0) -- (3.3,1.0); \node[font=\scriptsize, plotred, anchor=south] at (2.8,1.0) {$S(0,2)$};
+      \draw[level, plotred, densely dashed] (2.3,1.9) -- (3.3,1.9); \node[font=\scriptsize, plotred, anchor=south] at (2.8,1.9) {$T(0,2)$};
+      \draw[level] (2.3,0.35) -- (3.3,0.35);
+      \node[circle, fill=plotblue, inner sep=1.6pt] at (2.8,0.35) {}; \draw[->, thick] (2.8,0.27) -- (2.8,0.6);
+      \node[circle, fill=plotblue, inner sep=1.6pt] at (1.3,1.2) {};
+      \ifnum\ok=1 \draw[->, thick] (1.3,1.35) -- (1.3,1.05); \draw[->, thick, plotgreen] (1.45,1.35) to[out=40, in=150] (2.4,1.05);
+      \else \draw[->, thick] (1.3,1.05) -- (1.3,1.38); \draw[->, thick, plotgrey] (1.45,1.35) to[out=50, in=180] (2.4,1.9); \node[plotred, font=\Large\bfseries] at (2.0,1.72) {$\times$}; \fi
+      \node[annot] at (0.4,0.6) {source}; \node[annot] at (3.8,-0.2) {drain};
+      \node[annot] at (1.3,2.6) {dot 1}; \node[annot] at (2.8,2.6) {dot 2};
+      \node[panel] at (2.1,-0.4) {\lab};
+    \end{scope}}
+\end{tikzpicture}

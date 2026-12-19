@@ -1,0 +1,13 @@
+% Electron-electron interaction through the exchange of a phonon of wave
+% vector q (ScatteringFononi.png of the original notes; Lezione2_SC_fenom.pdf,
+% slide 14, panel (b); File-Lez1-QT.txt ll. 723-733).
+\begin{tikzpicture}[el/.style={line width=0.9pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}}]
+  \coordinate (v1) at (0,0); \coordinate (v2) at (2.4,0);
+  \draw[el] (-1.0,-1.5) -- node[left, annot]{$\vk$} (v1);
+  \draw[el] (v1) -- node[left, annot]{$\vk-\vec{q}$} (-1.0,1.5);
+  \draw[el] (3.4,-1.5) -- node[right, annot]{$\vk'$} (v2);
+  \draw[el] (v2) -- node[right, annot]{$\vk'+\vec{q}$} (3.4,1.5);
+  \draw[photon, plotgreen] (v1) -- node[above, annot, black, yshift=2pt]{fonone $\vec{q}$} (v2);
+  \fill (v1) circle (1.3pt); \fill (v2) circle (1.3pt);
+\end{tikzpicture}

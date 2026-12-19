@@ -1,0 +1,18 @@
+% Photon density of states: free space, g ~ omega^2 (dashed), and a single
+% cavity mode, Lorentzian of width Delta omega_c (qualitative scales).
+% Lezione3_PH.pdf, slides 25-26.
+\begin{tikzpicture}
+\begin{axis}[notesplot, width=0.6\linewidth, height=4.4cm,
+  xmin=0, xmax=2.1, ymin=0, ymax=2.3, samples=400,
+  xtick={1.2}, xticklabels={$\omega_c$}, ytick=\empty,
+  xlabel={$\omega$}, ylabel={$g(\omega)$},
+  every axis x label/.style={at={(ticklabel* cs:1)}, anchor=north west},
+  every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south east}]
+  \addplot[plotgrey, dashed, domain=0:2.05] {0.25*x^2};
+  \addplot[black, domain=0:2.05] {2*0.06^2/(4*(x-1.2)^2+0.06^2)};
+  \draw[<->] (axis cs:1.17,1.0) -- (axis cs:1.23,1.0);
+  \node[annot, anchor=west] at (axis cs:1.25,1.0) {$\Delta\omega_c$};
+  \node[annot, anchor=west] at (axis cs:1.55,0.35) {spazio libero};
+  \node[annot, anchor=west] at (axis cs:1.27,1.9) {cavità};
+\end{axis}
+\end{tikzpicture}

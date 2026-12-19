@@ -1,0 +1,129 @@
+% ============================================================
+%  Lezione 6 (seconda parte) — Qubit topologici e fermioni di Majorana
+%  Fonti: input/transcripts/File-Lez6-QT.txt ll. 889-1433; input/slides/
+%  Lezione3_PH.pdf, slide 49-54; Lezione1_Intro.pdf, slide 19-20 (topologia);
+%  appunti originali (input/notes/Materiali_Quantistici.zip, main.tex
+%  ll. 1246-1313: \subsection{Qubit Topologici e Fermioni di Majorana}).
+% ============================================================
+\lecturecontinued{6}{Qubit di spin e qubit topologici}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez6-QT.txt ll. 889-949; Lezione3_PH.pdf slide 49; appunti main.tex ll. 1248-1252 (\subsubsection{Motivazione})
+\subsection{Decoerenza e protezione topologica}
+\label{sec:l06-motivazione}
+
+Per gli spin la decoerenza viene dall'interazione con i fononi, eliminata a temperature bassissime, e soprattutto con gli spin nucleari. Con silicio isotopicamente purificato (spin nucleare nullo) si ottengono tempi di rilassamento dell'ordine del microsecondo. Tutte le operazioni devono stare entro il tempo di coerenza; con un'elettronica che non supera il GHz, in un microsecondo si fanno circa mille operazioni (un milione se si arriva al millisecondo, come riportato di recente).
+
+L'idea dei qubit topologici, sostenuta e finanziata soprattutto da Microsoft, è un sistema intrinsecamente protetto dalla decoerenza: il qubit è associato a due stati localizzati in regioni distanti micrometri. Per distruggere la coerenza la perturbazione deve agire su entrambe le regioni nello stesso momento, cosa praticamente impossibile; una perturbazione su una sola non basta. Questi stati sono coppie di \emph{fermioni di Majorana}: in fisica delle particelle, un fermione di Majorana è un fermione che coincide con la propria antiparticella.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez6-QT.txt ll. 951-1017; Lezione1_Intro.pdf slide 19-20
+\subsection{Topologia delle bande e stati di bordo}
+\label{sec:l06-topologia}
+
+Qui la topologia è quella dello spazio degli autostati dell'hamiltoniana elettronica in funzione di un parametro, tipicamente il vettore d'onda $\vk$. Nella maggior parte dei materiali (detti \emph{banali}) questo spazio è semplicemente connesso; per alcune hamiltoniane non lo è, ``ha un buco''. Un esempio è l'inversione delle bande: nei semiconduttori la banda di valenza deriva da stati di tipo $p$ e quella di conduzione da stati di tipo $s$, ma in alcuni materiali l'ordine è invertito (stati $s$ sotto, $p$ sopra). Le due situazioni sono topologicamente diverse.
+
+All'interfaccia tra un materiale banale e uno con le bande invertite si deve passare per una regione metallica: il gap si chiude e il livello di Fermi attraversa stati senza gap (\cref{fig:l06-inversione}). Il vuoto è equivalente a un isolante banale: un \emph{isolante topologico} ha quindi stati metallici localizzati in superficie. Questi stati non subiscono scattering all'indietro: la conduzione su una faccia avviene in una direzione e sull'altra faccia nella direzione opposta, e per invertire il moto l'elettrone dovrebbe passare sull'altra faccia. In un sistema unidimensionale, un filo, gli stati ``di superficie'' sono agli estremi.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch06/inversione_bande}
+  \caption{Interfaccia tra un isolante topologico (bande invertite) e un isolante banale o il vuoto: il gap si chiude all'interfaccia, dove compaiono stati metallici (schema).}
+  \label{fig:l06-inversione}
+\end{figure}
+
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez6-QT.txt ll. 1019-1151; Lezione3_PH.pdf slide 50, 53; appunti main.tex ll. 1256-1270 (\subsubsection{Quasiparticelle di Bogoliubov e Superconduttore Topologico})
+\subsection{Superconduttività di tripletto indotta}
+\label{sec:l06-tripletto}
+
+Nell'esperimento di Microsoft un nanofilo di alluminio sta sopra una quantum well di arseniuro di indio. L'alluminio è un superconduttore BCS ordinario, di tipo $s$, con coppie di Cooper in singoletto: è topologicamente banale e non può ospitare fermioni di Majorana. Servirebbe un superconduttore con pairing di \emph{tripletto}, tra fermioni con lo stesso spin (\emph{spinless}), che in natura non si trova. Lo si ottiene con la superconduttività \emph{indotta} (slide 50):
+\begin{itemize}
+  \item un semiconduttore con forte interazione spin--orbita (forti campi elettrici interni, come nei composti dell'indio);
+  \item un superconduttore di tipo $s$ in contatto, le cui coppie di Cooper penetrano nel semiconduttore (effetto di prossimità);
+  \item un campo magnetico esterno che allinea gli spin.
+\end{itemize}
+All'interfaccia tra il superconduttore ordinario e quello indotto, non banale, si formano stati localizzati; in un filo, ai due estremi.
+
+\paragraph{Quasiparticelle di Bogoliubov.}
+Le coppie di Cooper sono formate da elettroni vicini all'energia di Fermi con vettori d'onda opposti. Se si aggiunge un elettrone nello stato $\vk$, lo stato $-\vk$ non può essere occupato, altrimenti si avrebbe una coppia e non un'eccitazione: l'eccitazione elementare del superconduttore, la \emph{quasiparticella di Bogoliubov}, non è né un elettrone né una lacuna, ma una loro sovrapposizione coerente (slide 50). Rompendo una coppia di Cooper si creano due quasiparticelle di Bogoliubov, alle energie $\pm\Delta$ rispetto all'energia di Fermi. Per avere un fermione di Majorana le quasiparticelle devono avere tutte lo stesso spin, che allora non conta più, e la quasiparticella deve avere le stesse caratteristiche della sua antiparticella.
+
+
+\begin{remark}
+Le particelle di Majorana dello stato solido sono quasiparticelle, eccitazioni del sistema elettronico, come lo sono l'elettrone in un semiconduttore (con la carica dell'elettrone ma un'altra massa, anche negativa) e la lacuna.
+\end{remark}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez6-QT.txt ll. 1151-1295; Lezione3_PH.pdf slide 51-52; appunti main.tex ll. 1272-1303 (\subsubsection{Catena di Kitaev})
+\subsection{Catena di Kitaev}
+\label{sec:l06-kitaev}
+
+Il modello di Kitaev mostra come si formano due stati di Majorana agli estremi di un filo. Le eccitazioni sono una catena di $N$ fermioni (senza spin) con hamiltoniana
+\begin{equation}
+  H = -\mu\sum_{j=1}^{N}\Bigl(c_j^\dagger c_j - \frac12\Bigr)
+  + \sum_{j=1}^{N-1}\Bigl[-t\bigl(c_{j+1}^\dagger c_j + c_j^\dagger c_{j+1}\bigr) + \abs{\Delta}\bigl(c_{j+1}^\dagger c_j^\dagger + c_jc_{j+1}\bigr)\Bigr] ,
+  \label{eq:l06-kitaev}
+\end{equation}
+con $\mu$ potenziale chimico, $t$ ampiezza di hopping e $\abs{\Delta}$ gap di pairing indotto. Senza l'ultimo termine è una catena \emph{tight binding} (energia sul sito e hopping); l'ultimo termine crea o distrugge coppie su siti vicini: sono le coppie di Cooper del superconduttore. Ogni operatore fermionico si scrive con due \emph{operatori di Majorana}, la sua ``parte reale'' e la sua ``parte immaginaria'':
+\begin{equation}
+  \gamma_j^A = c_j^\dagger + c_j ,
+  \qquad
+  \gamma_j^B = i\bigl(c_j^\dagger - c_j\bigr) ,
+  \qquad
+  c_j = \frac12\bigl(\gamma_j^A + i\gamma_j^B\bigr) .
+\end{equation}
+Con questi l'hamiltoniana diventa
+\begin{equation}
+  H = -\frac{i\mu}{2}\sum_{j=1}^{N}\gamma_j^B\gamma_j^A
+  + \frac{i}{2}\sum_{j=1}^{N-1}\bigl(\omega_+\,\gamma_j^B\gamma_{j+1}^A + \omega_-\,\gamma_{j+1}^B\gamma_j^A\bigr) ,
+  \qquad
+  \omega_\pm = \abs{\Delta} \pm t .
+  \label{eq:l06-kitaev-majorana}
+\end{equation}
+
+\paragraph{Fase banale} ($t = \abs{\Delta}\to0$): $H = -\frac{i\mu}{2}\sum_j\gamma_j^B\gamma_j^A$. I due Majorana dello stesso sito sono accoppiati: è la descrizione ordinaria di $N$ fermioni (\cref{fig:l06-kitaev}).
+
+\paragraph{Fase topologica} ($\mu\to0$, $\abs{\Delta}\to t$): $\omega_-\to0$ e resta
+\begin{equation}
+  H_M = it\sum_{j=1}^{N-1}\gamma_j^B\gamma_{j+1}^A
+  = 2t\sum_{j=1}^{N-1}\Bigl(\tilde c_j^\dagger\tilde c_j - \frac12\Bigr) ,
+  \qquad
+  \tilde c_j = \frac12\bigl(\gamma_j^B + i\gamma_{j+1}^A\bigr) .
+\end{equation}
+Il Majorana $B$ del sito $j$ si accoppia al Majorana $A$ del sito $j+1$, formando nuovi fermioni $\tilde c_j$: sono $N-1$, mentre i siti sono $N$. Restano liberi $\gamma_1^A$ e $\gamma_N^B$, che formano il modo
+\begin{equation}
+  \tilde c_M = \frac12\bigl(\gamma_N^B + i\gamma_1^A\bigr) ,
+\end{equation}
+assente dall'hamiltoniana, quindi a energia zero, delocalizzato tra i due estremi della catena e doppiamente degenere. I due fermioni di Majorana ai due capi sono una particella e la sua antiparticella.
+
+L'ultima uguaglianza segue da $\tilde c_j^\dagger\tilde c_j = \frac14\bigl(\gamma_j^B - i\gamma_{j+1}^A\bigr)\bigl(\gamma_j^B + i\gamma_{j+1}^A\bigr) = \frac12\bigl(1 + i\gamma_j^B\gamma_{j+1}^A\bigr)$, usando $(\gamma^\alpha_j)^2 = 1$ e l'anticommutazione, si ha $it\,\gamma_j^B\gamma_{j+1}^A = 2t\bigl(\tilde c_j^\dagger\tilde c_j - \tfrac12\bigr)$.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch06/kitaev}
+  \caption{Catena di Kitaev: ogni sito contiene due operatori di Majorana. Fase banale: accoppiati sullo stesso sito. Fase topologica: accoppiati tra siti vicini; $\gamma_1^A$ e $\gamma_N^B$ restano liberi.}
+  \label{fig:l06-kitaev}
+\end{figure}
+
+\begin{keyresult}
+I fermioni di Majorana separati topologicamente richiedono un materiale in cui il termine sul sito ($\mu$) sia trascurabile e domini l'accoppiamento tra siti, con $\Delta\neq0$: si deve stare in un superconduttore. Allora si forma un fermione a energia zero composto da due Majorana ai due estremi della catena.
+\end{keyresult}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez6-QT.txt ll. 1297-1421; Lezione3_PH.pdf slide 53-54; appunti main.tex ll. 1305-1313 (\subsubsection{Esperimento di Majorana (Microsoft)})
+\subsection{L'esperimento di Microsoft}
+\label{sec:l06-microsoft}
+
+Per realizzare il superconduttore di tripletto unidimensionale (1DTS) servono un'interfaccia superconduttore--semiconduttore, una forte interazione spin--orbita (di Rashba) nel semiconduttore e un piccolo campo magnetico $B_\parallel$ che orienti gli spin delle quasiparticelle iniettate (\cref{fig:l06-microsoft}). Nel dispositivo il filo di alluminio sta sopra l'InAs; dalle zone di iniezione gli elettroni formano quasiparticelle di Bogoliubov nell'alluminio, che penetrano nel semiconduttore e permettono la formazione dei due stati di Majorana ai capi.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch06/microsoft_dispositivo}
+  \caption{Esperimento di Microsoft (schema): superconduttore topologico unidimensionale (1DTS) in campo $B_\parallel$, con i modi di Majorana agli estremi, accoppiato a un quantum dot in un anello attraversato dal flusso $\Phi$, con lettura a radiofrequenza. Adattata da \emph{Nature} \textbf{638}, 651 (2025).}
+  \label{fig:l06-microsoft}
+\end{figure}
+
+La lettura si basa sullo spettro di rumore capacitivo: la presenza dei Majorana dà una bistabilità che l'analisi spettrale del rumore può rivelare, con una teoria complessa. Non è ancora stabilito che l'effetto sia reale.
+
+Una prova precedente usava la spettroscopia a effetto tunnel: le quasiparticelle di Bogoliubov stanno a $\pm\Delta$, un Majorana a energia zero, quindi un picco di corrente a tensione nulla sarebbe la sua firma. Ma molti altri fenomeni danno un picco a tensione zero: vederlo non è una prova inconfutabile. Quel lavoro è stato ritirato, dopo che gli autori hanno ammesso di aver selezionato le misure in cui il picco compariva.

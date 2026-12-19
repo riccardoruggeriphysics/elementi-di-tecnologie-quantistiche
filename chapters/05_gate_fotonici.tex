@@ -1,0 +1,236 @@
+% ============================================================
+%  Lezione 5 — Quantum dot, effetto Hong-Ou-Mandel e gate fotonici
+%  Fonti: input/transcripts/File-Lez5-QT.txt (ll. 1-1105, letta per intero;
+%  manca la parte iniziale della lezione); input/slides/Lezione3_PH.pdf,
+%  slide 16-21, 34-41; appunti originali (input/notes/Materiali_Quantistici.zip,
+%  main.tex ll. 1018-1180: da \subsubsection{Eterostrutture e Quantum Dot}
+%  a \subsubsection{Gate di Fredkin} inclusa).
+% ============================================================
+\lecturestart{5}{Quantum dot, effetto Hong--Ou--Mandel e gate fotonici}{chap:lecture05}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez5-QT.txt ll. 69-195; Lezione3_PH.pdf slide 16-17; appunti main.tex ll. 1018-1040 (\subsubsection{Eterostrutture e Quantum Dot})
+\subsection{Eterostrutture e quantum dot}
+\label{sec:l05-qd}
+
+Per confinare elettroni e lacune in una regione limitata si usa la struttura a bande di un'\emph{eterostruttura}, formata da due semiconduttori con gap diversi. Uno strato sottile di GaAs ($E_g\simeq\SI{1.4}{eV}$) tra due strati di AlGaAs (gap maggiore, circa \SI{1.9}{eV}) forma una buca di potenziale sia per gli elettroni sia per le lacune, con livelli discreti (\cref{fig:l05-eterostruttura}). Uno strato confinato in una sola direzione è un \emph{quantum well}, che servirà per i qubit di spin; per la fotonica serve una scatola confinata nelle tre direzioni, un \emph{quantum dot}. La simmetria della scatola determina quella delle funzioni d'onda.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch05/eterostruttura}
+  \caption{Eterostruttura GaAs/AlGaAs: buche di potenziale per elettroni (banda di conduzione) e lacune (banda di valenza), con livelli discreti (schema).}
+  \label{fig:l05-eterostruttura}
+\end{figure}
+
+Nella \cref{fig:l05-qd} il quantum dot è un'inclusione di GaAs di circa \SI{20}{nm} in una barriera di AlGaAs, di forma conica (triangolare in sezione). Si cresce la barriera, si cambia materiale e si formano le isole, poi si ricopre. La topografia si misura con il microscopio a forza atomica: una punta su una leva scorre sulla superficie, mossa da un attuatore piezoelettrico, e un laser riflesso dalla leva ne misura la deflessione (modo a contatto; esistono modi con la punta oscillante). Ad alta risoluzione le isole sono esagonali, quindi le funzioni d'onda confinate sono molto simmetriche.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch05/qd_gaas}
+  \caption{Quantum dot di GaAs in AlGaAs: sezione (inclusione di circa \SI{20}{nm}), spettro di emissione di un singolo dot con le righe X, XX e T (posizioni approssimate) e cascata bieccitone--eccitone.}
+  \label{fig:l05-qd}
+\end{figure}
+
+Eccitando un singolo dot al microscopio e raccogliendone l'emissione si vedono due righe principali: X, con un elettrone e una lacuna nel dot (\emph{eccitone}), e XX, con due elettroni e due lacune (\emph{bieccitone}); la riga T è dovuta a un effetto di carica. Per la repulsione coulombiana e la correlazione tra i portatori le due righe hanno energie diverse. Eccitando con un laser risonante il bieccitone, si ha la cascata $\ket{XX}\to\ket{X}\to\ket{0}$ con emissione di due fotoni. I tempi di decadimento sono di circa \SI{230}{ps}; la curva di decadimento si ottiene ripetendo molte volte la misura su un fotone.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez5-QT.txt ll. 197-273; Lezione3_PH.pdf slide 18; appunti main.tex ll. 1042-1061 (\subsubsection{Oscillazioni di Rabi})
+\subsection{Oscillazioni di Rabi}
+\label{sec:l05-rabi}
+
+Un sistema a due livelli eccitato in risonanza evolve da $\ket{0}$ a $\ket{1}$ e di nuovo a $\ket{0}$: sono le \emph{oscillazioni di Rabi}. Nell'approssimazione di onda rotante (slide 18)
+\begin{equation}
+  H_{\text{RWA}} = \frac{\hbar\Delta}{2}\,\sigma_z + \frac{\hbar\Omega}{2}\,(\cos\phi\,\sigma_x + \sin\phi\,\sigma_y) ,
+  \qquad
+  \ket{\psi(t)} = \cos\Bigl(\frac{\Omega t}{2}\Bigr)\ket{0} - i\sin\Bigl(\frac{\Omega t}{2}\Bigr)\ket{1} ,
+  \label{eq:l05-rabi}
+\end{equation}
+con $\Delta$ disaccordo dalla risonanza (qui $\Delta=0$, $\phi=0$) e $\Omega$ frequenza di Rabi. Lo stato ruota sulla sfera di Bloch: con $\Omega t = \pi$ il sistema è tutto nello stato eccitato, con $2\pi$ torna nel fondamentale; con $\pi/2$ è al \SI{50}{\percent} in ciascuno.
+
+\begin{tocheck}
+Sulla slide 18 il termine di accoppiamento è $\hbar\Omega(\cos\phi\,\sigma_x + \sin\phi\,\sigma_y)$, senza il fattore $1/2$. Con quella hamiltoniana lo stato evolverebbe come $\cos(\Omega t)\ket{0} - i\sin(\Omega t)\ket{1}$; perché valga lo stato \eqref{eq:l05-rabi} della stessa slide serve il fattore $1/2$, inserito qui.
+\end{tocheck}
+
+Nel quantum dot lo stato $\ket{0}$ ha tutti gli elettroni in banda di valenza; lo stato eccitato ha un elettrone in banda di conduzione e una lacuna in banda di valenza. Con impulsi laser di pochi picosecondi l'area dell'impulso è proporzionale a $\Omega t$, e si varia l'intensità (\cref{fig:l05-rabi}). All'aumentare della potenza l'emissione cresce fino a un massimo per $\Omega t = \pi$; poi diminuisce, perché il sistema viene riportato verso lo stato fondamentale, con un minimo a $2\pi$, e cresce di nuovo fino a $3\pi$. Il minimo non arriva a zero e i massimi successivi calano: il sistema perde coerenza (\emph{dephasing}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch05/rabi_misura}
+  \caption{Oscillazioni di Rabi in un quantum dot: intensità di fotoluminescenza in funzione dell'area dell'impulso, proporzionale a $\Omega t$, con massimi a $\pi$ e $3\pi$ e smorzamento (andamento qualitativo).}
+  \label{fig:l05-rabi}
+\end{figure}
+
+Un impulso $\pi$ prepara il sistema con certezza nello stato eccitato, che poi emette un fotone: per questo i quantum dot sono buone sorgenti di singolo fotone.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez5-QT.txt ll. 275-399; Lezione3_PH.pdf slide 19-20; appunti main.tex ll. 1063-1110 (\subsubsection{Hong Ou Mandel effect})
+\subsection{Effetto Hong--Ou--Mandel}
+\label{sec:l05-hom}
+
+Due fotoni singoli \emph{indistinguibili} arrivano da direzioni diverse su un beam splitter 50:50 (\cref{fig:l05-hom-bs}). Ogni fotone ha probabilità $1/2$ di essere trasmesso e $1/2$ di essere riflesso, quindi classicamente ci sono quattro possibilità ugualmente probabili: un fotone per uscita (entrambi trasmessi o entrambi riflessi) oppure entrambi nella stessa uscita.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch05/hom_bs}
+  \caption{Beam splitter con modi di ingresso $a$, $b$ e di uscita $c$, $d$.}
+  \label{fig:l05-hom-bs}
+\end{figure}
+
+Con gli operatori di creazione, lo stato di ingresso è $\ket{1,1}_{ab} = \hat a^\dagger\hat b^\dagger\ket{0,0}_{ab}$ e il beam splitter trasforma
+\begin{equation}
+  \hat a^\dagger \to \frac{\hat c^\dagger + \hat d^\dagger}{\sqrt2} ,
+  \qquad
+  \hat b^\dagger \to \frac{\hat c^\dagger - \hat d^\dagger}{\sqrt2} ,
+  \qquad
+  \begin{pmatrix}\hat a\\ \hat b\end{pmatrix} \to \frac{1}{\sqrt2}\begin{pmatrix}1 & 1\\ 1 & -1\end{pmatrix}\begin{pmatrix}\hat c\\ \hat d\end{pmatrix} ,
+\end{equation}
+cioè un fotone in $a$ esce in $c$ o in $d$ con uguale probabilità. Allora
+\begin{equation}
+  \ket{1,1}_{ab} \to \frac12\bigl(\hat c^\dagger + \hat d^\dagger\bigr)\bigl(\hat c^\dagger - \hat d^\dagger\bigr)\ket{0,0}_{cd}
+  = \frac12\bigl(\hat c^{\dagger2} - \hat d^{\dagger2}\bigr)\ket{0,0}_{cd}
+  = \frac{\ket{2,0}_{cd} - \ket{0,2}_{cd}}{\sqrt2} ,
+  \label{eq:l05-hom}
+\end{equation}
+perché i termini misti si cancellano: $[\hat c^\dagger, \hat d^\dagger] = 0$, dato che agiscono su modi diversi, e $\hat c^{\dagger2}\ket{0,0} = \sqrt2\,\ket{2,0}$.
+
+\begin{keyresult}
+Due fotoni identici che entrano in un beam splitter 50:50 escono sempre insieme dalla stessa uscita, scelta a caso: i casi con un fotone per uscita interferiscono distruttivamente. Il risultato è non classico e richiede che i fotoni siano indistinguibili.
+\end{keyresult}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez5-QT.txt ll. 401-597; Lezione3_PH.pdf slide 19, 21
+\subsubsection{Esperimento con un quantum dot}
+\label{subsec:l05-hom-esperimento}
+
+Nel primo esperimento di questo tipo con quantum dot (Santori et al., \emph{Nature} \textbf{419}, 2002) la sorgente è un quantum dot in un micropilastro, che limita lateralmente il modo ottico e, con uno specchio, raccoglie l'emissione in verticale (\cref{fig:l05-hom-esperimento}). Si verifica prima che $g^{(2)}(0)\simeq0$, cioè che i fotoni sono singoli. Per avere fotoni indistinguibili si usa lo stesso emettitore: si eccita il dot due volte, a \SI{2}{ns} di distanza, e i due fotoni entrano in un interferometro in cui uno percorre un ritardo di \SI{2}{ns}, così che arrivano insieme al beam splitter. I rivelatori contano solo se arrivano fotoni (come un contatore Geiger): se c'è effetto Hong--Ou--Mandel non possono scattare insieme, perché i due fotoni vanno nella stessa uscita. Nell'istogramma delle coincidenze il picco a ritardo zero (3) è molto ridotto rispetto ai picchi vicini (2 e 4), che corrispondono a fotoni arrivati in momenti diversi; i picchi lontani vengono da altri impulsi. Nelle sorgenti attuali il picco centrale va a zero.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch05/hom_esperimento}
+  \caption{Esperimento di Hong--Ou--Mandel con fotoni da un quantum dot: (a) apparato, con il ritardo di \SI{2}{ns} tra i due fotoni; (b) istogramma delle coincidenze in funzione del ritardo, con il picco centrale (3) ridotto (andamento qualitativo). Adattata da C.~Santori et al., \emph{Nature} \textbf{419}, 594 (2002).}
+  \label{fig:l05-hom-esperimento}
+\end{figure}
+
+Nell'apparato in fibra della slide 19 i fotoni prodotti per SPDC sono separati da un beam splitter polarizzatore (trasmette la polarizzazione verticale, riflette l'orizzontale); due fotoni con polarizzazioni diverse non sono identici, quindi una lamina a mezz'onda ruota la polarizzazione di uno dei due prima del beam splitter. I rivelatori sono fotodiodi a valanga a singolo fotone (SPAD): giunzioni p--n polarizzate in inversa ad alto campo, in cui l'elettrone fotogenerato, accelerato, crea altre coppie per urto, con una moltiplicazione a valanga simile a quella dei dinodi di un fotomoltiplicatore, ma a costi molto minori.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez5-QT.txt ll. 603-651; Lezione3_PH.pdf slide 31-32
+\subsection{Gate a singolo qubit}
+\label{sec:l05-singolo}
+
+Per il calcolo bisogna ruotare il qubit attorno agli assi $x$, $y$, $z$ della sfera di Bloch. La rotazione attorno a $z$ è il phase shifter (\cref{sec:l04-phase-shifter}); l'altro elemento fondamentale è il beam splitter.
+
+% SOURCE: File-Lez5-QT.txt ll. 653-727; Lezione3_PH.pdf slide 34-36; appunti main.tex ll. 1112-1126 (\subsubsection{Beam Splitter})
+\subsubsection{Beam splitter}
+\label{subsec:l05-bs}
+
+Il beam splitter mescola i due modi $a$ e $b$, dando in uscita combinazioni lineari dei due. È descritto da
+\begin{gather}
+  H_{bs} = i\theta\,\bigl(ab^\dagger - a^\dagger b\bigr) ,
+  \qquad
+  B = \exp\bigl[\theta\,(a^\dagger b - ab^\dagger)\bigr] ,
+  \notag\\
+  BaB^\dagger = a\cos\theta + b\sin\theta ,
+  \qquad
+  BbB^\dagger = -a\sin\theta + b\cos\theta ,
+  \label{eq:l05-bs}
+\end{gather}
+dove $\theta$ fissa la trasparenza: $\theta = \pi/4$ dà il 50:50, $\theta = \pi/2$ manda tutto in un braccio, $\theta = 0$ tutto nell'altro. Sul vuoto non fa nulla, $B\ket{00} = \ket{00}$; sugli stati dual rail
+\begin{align}
+  B\ket{01} &= Ba^\dagger B^\dagger B\ket{00} = \bigl(a^\dagger\cos\theta + b^\dagger\sin\theta\bigr)\ket{00} = \cos\theta\ket{01} + \sin\theta\ket{10} ,
+  \notag\\
+  B\ket{10} &= \cos\theta\ket{10} - \sin\theta\ket{01} ,
+\end{align}
+cioè, nella base $(\ket{01},\ket{10})$,
+\begin{equation}
+  B = \begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix} :
+\end{equation}
+il beam splitter è una rotazione attorno all'asse $y$ della sfera di Bloch.
+
+% SOURCE: File-Lez5-QT.txt ll. 729-765; Lezione3_PH.pdf slide 37
+\subsubsection{Gate di Hadamard}
+\label{subsec:l05-hadamard}
+
+Il gate di Hadamard porta gli stati di base in $\ket{\pm} = (\ket{0}\pm\ket{1})/\sqrt2$. Si ottiene con un beam splitter 50:50 seguito da un phase shifter $\pi$ su un braccio (\cref{fig:l05-hadamard}): il beam splitter mescola gli stati, il phase shifter cambia il segno di uno dei due termini. La matrice del gate è il prodotto delle matrici dei componenti, con a destra quello che agisce per primo: $P(\pi)\,B(\pi/4)$.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch05/hadamard}
+  \caption{Gate di Hadamard: beam splitter 50:50 seguito da un phase shifter $\pi$.}
+  \label{fig:l05-hadamard}
+\end{figure}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez5-QT.txt ll. 767-865; Lezione3_PH.pdf slide 38-39; appunti main.tex ll. 1128-1166 (\subsubsection{Optical Kerr Effect}, \subsubsection{Cross Phase Modulation})
+\subsection{Gate a due qubit}
+\label{sec:l05-due-qubit}
+
+Beam splitter e phase shifter bastano per gran parte delle operazioni, ma un gate a due qubit, come il CNOT, richiede un elemento \emph{non lineare}: una proprietà del fotone di un qubit deve cambiare se c'è un fotone nella linea dell'altro qubit.
+
+\paragraph{Effetto Kerr ottico.}
+Nel niobato di litio (\cref{subsec:l03-niobato}) il secondo ordine dà la parametric down-conversion e il terzo il four-wave mixing e l'effetto Kerr. Per l'effetto Kerr (slide 38)
+\begin{gather}
+  \chi = \chi_{\text{LIN}} + \chi_{\text{NL}} = \chi^{(1)} + \frac{3\chi^{(3)}}{4}\abs{\vE_\omega}^2 ,
+  \notag\\
+  n = (1+\chi)^{1/2} \simeq n_0\Bigl(1 + \frac{\chi_{\text{NL}}}{2n_0^2}\Bigr)
+  = n_0 + \frac{3\chi^{(3)}}{8n_0}\abs{\vE_\omega}^2 = n_0 + n_2 I ,
+  \label{eq:l05-kerr}
+\end{gather}
+con $n_0 = (1+\chi_{\text{LIN}})^{1/2}$ e $\chi_{\text{NL}}\ll n_0^2$: l'indice di rifrazione dipende dal quadrato del campo. Con un secondo fascio a un'altra lunghezza d'onda si ottiene un phase shifter regolabile.
+
+\paragraph{Cross phase modulation.}
+Per il gate a due qubit il campo che cambia l'indice di rifrazione è il fotone dell'altro qubit: se nell'altro qubit c'è un fotone, il primo acquista una fase; altrimenti passa indisturbato. In un mezzo Kerr di lunghezza $L$
+\begin{equation}
+  H_{xpm} = -\chi\,a^\dagger a\,b^\dagger b ,
+  \qquad
+  K = e^{i\chi L\,a^\dagger a\,b^\dagger b} ,
+  \label{eq:l05-xpm}
+\end{equation}
+nulla se uno dei due modi è vuoto:
+\begin{equation}
+  K\ket{00} = \ket{00} ,\quad K\ket{01} = \ket{01} ,\quad K\ket{10} = \ket{10} ,\quad K\ket{11} = e^{i\chi L}\ket{11} .
+\end{equation}
+Con $\chi L = \pi$, $K\ket{11} = -\ket{11}$: è un gate di fase controllata.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez5-QT.txt ll. 869-1009; Lezione3_PH.pdf slide 40-41; appunti main.tex ll. 1168-1180 (\subsubsection{Gate di Fredkin (Controlled-SWAP)})
+\subsubsection{Gate di Fredkin}
+\label{subsec:l05-fredkin}
+
+Il gate di Fredkin (\emph{controlled-SWAP}) è un gate universale con tre ingressi e tre uscite: trasmette invariato il canale di controllo $c$ e scambia gli altri due se e solo se in $c$ c'è un fotone. Non cancella informazione (i fotoni in ingresso si ritrovano in uscita), quindi è reversibile e non dissipa calore.
+
+Si realizza con due beam splitter 50:50 e un mezzo Kerr tra il braccio $b$ e il controllo $c$ (\cref{fig:l05-fredkin}). Il mezzo Kerr introduce una fase sul braccio $b$ solo se in $c$ c'è un fotone, e questo cambia l'interferenza al secondo beam splitter. La trasformazione si ottiene moltiplicando quelle dei componenti, sui tre canali:
+\begin{equation}
+  U = B^\dagger K B ,
+  \qquad
+  K = e^{i\xi\,b^\dagger b\,c^\dagger c} ,
+  \qquad
+  U = \exp\Bigl[i\xi\,c^\dagger c\,\frac{b^\dagger - a^\dagger}{\sqrt2}\,\frac{b - a}{\sqrt2}\Bigr] ,
+  \qquad
+  \xi = \chi L ,
+  \label{eq:l05-fredkin}
+\end{equation}
+che, a meno di fasi legate alla convenzione del beam splitter, la slide 41 scrive come
+\begin{equation}
+  F(\xi) = \exp\Bigl[\frac{\xi}{2}\,c^\dagger c\,\bigl(a^\dagger b - b^\dagger a\bigr)\Bigr] .
+\end{equation}
+Con $\xi = \pi$: senza fotoni in $c$, $a' = a$ e $b' = b$; con un fotone in $c$, $a' = b$ e $b' = a$.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch05/fredkin}
+  \caption{Gate di Fredkin: due beam splitter 50:50 sui modi $a$, $b$ e un mezzo Kerr che accoppia il braccio $b$ al controllo $c$.}
+  \label{fig:l05-fredkin}
+\end{figure}
+
+Il canale $c$ è una sola linea, non un qubit dual rail; un CNOT tra due qubit dual rail richiede quattro linee, ma si basa sullo stesso effetto non lineare. Il problema è che nessun materiale ha ancora un effetto Kerr misurabile con un solo fotone: serve un $\chi^{(3)}$ così elevato che il campo di un singolo fotone cambi sensibilmente l'indice di rifrazione, ed è un tema di ricerca. Si usano allora gate \emph{probabilistici}, fatti solo di beam splitter e phase shifter, con fotoni ausiliari (\emph{ancilla}) che vengono misurati: se la misura dà il risultato atteso il gate ha funzionato e si lascia passare il fotone, altrimenti si scarta il calcolo. Con una probabilità di successo per esempio del \SI{25}{\percent}, molti gate in serie rendono infinitesima la probabilità di arrivare in fondo: per un computer fotonico efficiente serve un gate non lineare deterministico.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez5-QT.txt ll. 1011-1083
+\subsection{Composizione dei gate e boson sampling}
+\label{sec:l05-composizione}
+
+Ogni gate è una matrice unitaria: $2\times2$ per un qubit, $4\times4$ per due, con dimensione $2^n\times2^n$ per $n$ qubit. Per ogni sezione del circuito si costruisce la matrice complessiva (il blocco del beam splitter o del phase shifter sulle linee su cui agisce, l'identità sulle altre) e si moltiplicano le matrici: si ottiene la trasformazione dall'ingresso all'uscita. I tre elementi necessari per un computer quantistico universale sono il beam splitter, che mescola i modi, il phase shifter, che aggiunge una fase su una linea, e l'elemento Kerr, con cui un qubit influenza l'evoluzione di un altro.
+
+I sistemi fotonici usati oggi sono soprattutto simulatori bosonici (\emph{boson sampling}): si inviano bosoni nei canali di ingresso di una rete di beam splitter e phase shifter e si misura la distribuzione in uscita, un problema intrattabile per un computer classico ma risolto dal sistema fisico in pochi passaggi. Non è però un computer universale.
+

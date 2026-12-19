@@ -1,0 +1,45 @@
+% Integrated photonic quantum circuit (simplified block scheme): pump
+% splitting, photon-pair generation by spontaneous four-wave mixing (SFWM),
+% signal/idler separation and routing with crossers, qudit operations with
+% beam splitters and phase shifters, grating couplers to the detectors.
+% Redrawn (schematic) from Lezione3_PH.pdf, slide 5.
+\begin{tikzpicture}[>={Stealth[length=4pt]}, blk/.style={draw, thick, rounded corners=2pt, minimum height=3.2cm, minimum width=2.3cm, align=center, font=\footnotesize, anchor=south west}]
+  \node[blk, fill=plotgrey!10] (a) at (0,0) {};
+  \node[blk, fill=plotgreen!10] (b) at (2.7,0) {};
+  \node[blk, fill=plotblue!8] (c) at (5.4,0) {};
+  \node[blk, fill=plotred!8] (d) at (8.1,0) {};
+  \node[font=\footnotesize, align=center, anchor=south] at (1.15,3.25) {divisione\\della pompa};
+  \node[font=\footnotesize, align=center, anchor=south] at (3.85,3.25) {generazione\\di coppie (SFWM)};
+  \node[font=\footnotesize, align=center, anchor=south] at (6.55,3.25) {separazione e\\instradamento};
+  \node[font=\footnotesize, align=center, anchor=south] at (9.25,3.25) {operazioni\\sui qudit};
+  % pump tree
+  \draw[thick, plotgrey!70!black] (0.2,1.6) -- (0.6,1.6);
+  \draw[thick, plotgrey!70!black] (0.6,1.6) -- (1.2,2.4) -- (2.3,2.4); \draw[thick, plotgrey!70!black] (0.6,1.6) -- (1.2,0.8) -- (2.3,0.8);
+  \draw[thick, plotgrey!70!black] (1.6,2.4) -- (2.0,2.8) -- (2.3,2.8); \draw[thick, plotgrey!70!black] (1.6,0.8) -- (2.0,0.4) -- (2.3,0.4);
+  \fill[plotgrey!70!black] (0.25,1.6) circle (2pt);
+  % SFWM rings
+  \foreach \y in {0.4,0.8,2.4,2.8} {\draw[thick] (2.7,\y) -- (5.0,\y); \draw[plotgreen, thick] (3.85,\y+0.13) circle (0.12);}
+  % crossers
+  \foreach \y in {0.4,2.4} {\draw[thick, plotred] (5.4,\y) -- (6.3,\y) -- (6.9,\y+0.4) -- (7.7,\y+0.4); \draw[thick, plotblue] (5.4,\y+0.4) -- (6.3,\y+0.4) -- (6.9,\y) -- (7.7,\y);}
+  \draw[thick, plotred] (5.4,1.6) -- (7.7,1.6);
+  % qudit ops: beam splitters and phase shifters
+  \foreach \y in {0.4,2.4} {
+    \draw[thick] (8.1,\y) -- (8.4,\y) -- (8.7,\y+0.2) -- (9.0,\y) -- (10.4,\y);
+    \draw[thick] (8.1,\y+0.4) -- (8.4,\y+0.4) -- (8.7,\y+0.2) -- (9.0,\y+0.4) -- (10.4,\y+0.4);
+    \draw[thick, fill=orange!60] (9.4,\y+0.3) rectangle (9.8,\y+0.5);
+    \fill (10.4,\y) circle (1.6pt); \fill (10.4,\y+0.4) circle (1.6pt);
+  }
+  \draw[thick] (8.1,1.6) -- (10.4,1.6); \fill (10.4,1.6) circle (1.6pt);
+  % legend (two rows)
+  \begin{scope}[yshift=-0.5cm, font=\scriptsize]
+    \fill[plotgrey!70!black] (0.2,0) circle (2pt); \node[anchor=west] at (0.3,0) {pompa};
+    \draw[plotgreen, thick] (2.2,0) circle (0.1); \node[anchor=west] at (2.35,0) {sorgente SFWM};
+    \draw[thick, plotred] (5.0,0) -- (5.4,0); \node[anchor=west] at (5.45,0) {signal};
+    \draw[thick, plotblue] (7.0,0) -- (7.4,0); \node[anchor=west] at (7.45,0) {idler};
+  \end{scope}
+  \begin{scope}[yshift=-0.95cm, font=\scriptsize]
+    \draw[thick] (0.1,-0.1) -- (0.3,0) -- (0.5,-0.1); \draw[thick] (0.1,0.1) -- (0.3,0) -- (0.5,0.1); \node[anchor=west] at (0.55,0) {beam splitter};
+    \draw[thick, fill=orange!60] (2.9,-0.08) rectangle (3.2,0.08); \node[anchor=west] at (3.25,0) {phase shifter};
+    \fill (5.2,0) circle (1.6pt); \node[anchor=west] at (5.3,0) {grating coupler};
+  \end{scope}
+\end{tikzpicture}

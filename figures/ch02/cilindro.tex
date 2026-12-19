@@ -1,0 +1,24 @@
+% Flux quantization: hollow superconducting cylinder threaded by a magnetic
+% flux; the integration path C runs inside the superconductor, far from the
+% surfaces. Blackboard drawing, File-Lez2-QT.txt ll. 179-199; CilindroCavo
+% section of the original notes (main.tex ll. 437-447).
+\begin{tikzpicture}[>={Stealth[length=5pt]}]
+  % outer cylinder
+  \fill[plotblue!12] (-2,0) -- (-2,3) arc (180:360:2 and 0.6) -- (2,0) arc (0:-180:2 and 0.6) -- cycle;
+  \draw[thick] (-2,0) -- (-2,3); \draw[thick] (2,0) -- (2,3);
+  \draw[thick] (2,0) arc (0:-180:2 and 0.6);
+  \draw[thick, densely dashed, plotgrey] (2,0) arc (0:180:2 and 0.6);
+  % top face: ring
+  \fill[plotblue!25, even odd rule] (0,3) ellipse (2 and 0.6) (0,3) ellipse (0.9 and 0.27);
+  \draw[thick] (0,3) ellipse (2 and 0.6);
+  \draw[thick, fill=white] (0,3) ellipse (0.9 and 0.27);
+  % path C inside the superconductor
+  \draw[plotred, thick, dashed, ->] (1.45,3) arc (0:350:1.45 and 0.43);
+  \node[annot, plotred] at (1.75,3.55) {$C$};
+  % flux through the hole
+  \foreach \x in {-0.4,0,0.4} {
+    \draw[plotblue, thick, ->] (\x,3) -- (\x,4.1);
+    \draw[plotblue, thick] (\x,-1.1) -- (\x,{-0.6*sqrt(1-(\x/2)^2)});}
+  \node[annot, plotblue, anchor=west] at (0.45,4.0) {$\vB$};
+  \node[annot] at (-2.9,1.5) {SC};
+\end{tikzpicture}

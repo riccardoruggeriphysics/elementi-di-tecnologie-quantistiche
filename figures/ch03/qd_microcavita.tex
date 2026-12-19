@@ -1,0 +1,24 @@
+% Photonic structures for quantum-dot sources. Left: micropillar with Bragg
+% mirrors above and below the dot; emission into the cavity mode (up) and
+% losses (sideways). Right: bull's eye, concentric rings around the dot
+% (top view). Redrawn schematically from Lezione3_PH.pdf, slide 15.
+\begin{tikzpicture}[>={Stealth[length=4pt]}]
+  \begin{scope}
+    \foreach \i in {0,...,9} {\fill[plotblue!35] (0,\i*0.16) rectangle (1.2,\i*0.16+0.08); \fill[plotblue!10] (0,\i*0.16+0.08) rectangle (1.2,\i*0.16+0.16);}
+    \fill[plotgrey!15] (0,1.6) rectangle (1.2,2.0);
+    \foreach \i in {0,...,6} {\fill[plotblue!35] (0,2.0+\i*0.16) rectangle (1.2,2.0+\i*0.16+0.08); \fill[plotblue!10] (0,2.0+\i*0.16+0.08) rectangle (1.2,2.0+\i*0.16+0.16);}
+    \draw (0,0) rectangle (1.2,3.12);
+    \node[circle, fill=plotred, inner sep=1.8pt] at (0.6,1.8) {};
+    \draw[->, thick, plotred] (0.6,3.2) -- (0.6,3.9) node[annot, above] {modo della cavità};
+    \draw[->, plotgrey] (1.3,1.8) -- (2.0,1.8); \draw[->, plotgrey] (-0.1,1.8) -- (-0.8,1.8);
+    \node[annot, plotgrey, anchor=north] at (2.0,1.7) {perdite};
+    \node[annot, anchor=west] at (1.3,0.7) {specchio di Bragg};
+    \node[annot, anchor=west] at (1.3,2.6) {specchio di Bragg};
+    \node[panel] at (0.6,-0.4) {micropilastro};
+  \end{scope}
+  \begin{scope}[xshift=6.2cm, yshift=1.6cm]
+    \foreach \r in {0.5,0.85,1.2,1.55} \draw[line width=4pt, plotgrey!50] (0,0) circle (\r);
+    \node[circle, fill=plotred, inner sep=1.8pt] at (0,0) {};
+    \node[panel] at (0,-2.0) {bull's eye (vista dall'alto)};
+  \end{scope}
+\end{tikzpicture}

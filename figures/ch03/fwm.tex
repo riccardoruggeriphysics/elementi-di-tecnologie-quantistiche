@@ -1,0 +1,13 @@
+% Frequencies in four-wave mixing: pumps omega_1, omega_2 and generated
+% omega_s = 2 omega_1 - omega_2, omega_as = 2 omega_2 - omega_1.
+% Lezione3_PH.pdf, slide 14 (FWM spectrum).
+\begin{tikzpicture}[>={Stealth[length=5pt]}]
+  \draw[->] (0,0) -- (7.2,0) node[annot, below] {$\omega$};
+  \foreach \x/\h/\c/\l in {1.2/1.0/plotred/{\omega_s}, 2.9/1.6/plotgreen/{\omega_1}, 4.3/1.6/plotgreen/{\omega_2}, 6.0/1.0/plotblue/{\omega_{as}}}{
+    \draw[\c, very thick, ->] (\x,0) -- (\x,\h);
+    \node[annot, anchor=north] at (\x,-0.05) {$\l$};
+  }
+  \draw[<->, plotgrey] (1.2,1.25) -- node[annot, above] {$\Delta\omega$} (2.9,1.25);
+  \draw[<->, plotgrey] (2.9,1.85) -- node[annot, above] {$\Delta\omega$} (4.3,1.85);
+  \draw[<->, plotgrey] (4.3,1.25) -- node[annot, above] {$\Delta\omega$} (6.0,1.25);
+\end{tikzpicture}

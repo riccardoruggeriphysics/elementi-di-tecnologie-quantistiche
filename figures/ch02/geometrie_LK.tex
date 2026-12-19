@@ -1,0 +1,35 @@
+% Where the supercurrent flows, for the kinetic inductance: (a) wire of
+% radius R >> lambda (cross-section), (b) thick superconductor, (c) thin film
+% of thickness d << lambda on a substrate. File-Lez2-QT.txt ll. 727-861;
+% Spessore.png of the original notes.
+\begin{tikzpicture}[>={Stealth[length=4pt]}]
+  % (a) wire
+  \begin{scope}
+    \fill[plotred!45] (0,0) circle (1.1);
+    \fill[plotblue!12] (0,0) circle (0.9);
+    \draw[thick] (0,0) circle (1.1);
+    \draw[->] (0,0) -- node[annot, above, pos=0.55] {$R$} (-0.78,0.78);
+    \draw[<->] (0.9,0) -- (1.1,0);
+    \node[annot, anchor=west] at (1.15,0) {$\lambda$};
+    \node[panel] at (0,-1.55) {(a) filo, $R\gg\lambda$};
+  \end{scope}
+  % (b) thick superconductor
+  \begin{scope}[xshift=3.3cm, yshift=-1.1cm]
+    \fill[plotblue!12] (0,0) rectangle (2.8,2.2);
+    \fill[plotred!45] (0,1.95) rectangle (2.8,2.2);
+    \draw[thick] (0,0) rectangle (2.8,2.2);
+    \draw[<->] (3.0,1.95) -- (3.0,2.2); \node[annot, anchor=west] at (3.05,2.07) {$\lambda$};
+    \node[annot] at (1.4,0.9) {$J_s=0$};
+    \node[panel] at (1.4,-0.45) {(b) superconduttore spesso};
+  \end{scope}
+  % (c) thin film
+  \begin{scope}[xshift=7.6cm, yshift=-1.1cm]
+    \fill[pattern=north east lines, pattern color=plotgrey] (0,0) rectangle (2.8,1.4);
+    \draw (0,0) rectangle (2.8,1.4);
+    \fill[plotred!45] (0,1.4) rectangle (2.8,1.62);
+    \draw[thick] (0,1.4) rectangle (2.8,1.62);
+    \draw[<->] (3.0,1.4) -- (3.0,1.62); \node[annot, anchor=west] at (3.05,1.51) {$d\ll\lambda$};
+    \node[annot, fill=white, inner sep=1pt] at (1.4,0.7) {substrato};
+    \node[panel] at (1.4,-0.45) {(c) film sottile};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,407 @@
+% ============================================================
+%  Lezione 1 — Fenomenologia della superconduttività e parametro d'ordine
+%  Fonti: input/transcripts/File-Lez1-QT.txt (lezione registrata: ripasso
+%  alla lavagna della prima lezione sulla superconduttività, non registrata);
+%  input/slides/Lezione2_SC_fenom.pdf, slide 1-14;
+%  appunti originali (input/notes/Materiali_Quantistici.zip, main.tex
+%  ll. 103-377: \subsection{Superconduttività}, fino a
+%  \subsubsection{Corrente superconduttiva delle Coppie di Cooper} inclusa).
+% ============================================================
+\lecturestart{1}{Fenomenologia della superconduttività e parametro d'ordine}{chap:lecture01}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez1-QT.txt ll. 45-146; Lezione2_SC_fenom.pdf slide 1-2, 7; appunti main.tex ll. 104-118 (\subsubsection{Caratterizzazione di un superconduttore})
+\subsection{Caratterizzazione di un superconduttore}
+\label{sec:l01-caratterizzazione}
+
+Un superconduttore è caratterizzato da due proprietà, che valgono sempre e in qualsiasi condizione:
+\begin{equation}
+  \rho = 0, \qquad B_{\text{int}} = 0,
+  \label{eq:l01-definizione}
+\end{equation}
+dove $\rho$ è la resistività e $B_{\text{int}}$ il campo magnetico all'interno del materiale. La prima a essere scoperta fu la resistività nulla (nel mercurio, con $T_c = \SI{4.15}{K}$), poi l'espulsione del campo magnetico, detta \emph{effetto Meissner}.
+
+Servono entrambe: una resistività molto bassa non basta, perché il campo magnetico nullo presuppone qualcosa che un buon conduttore non ha: un condensato di bosoni che si comporta come un'unica funzione d'onda ed è per questo in grado di espellere il campo.
+
+\paragraph{Resistività di un metallo.}
+In un metallo l'elettrone non è una particella libera ma una quasiparticella, cioè uno stato eccitato del sistema elettronico. In un cristallo perfetto e allo zero assoluto il suo moto non incontrerebbe resistenza. La resistività nasce dalle deviazioni dal perfetto ordine cristallino:
+\begin{itemize}
+  \item le \emph{impurezze e i difetti} (vacanze, atomi interstiziali): hanno una temperatura di attivazione, ma a qualsiasi temperatura il reticolo ha atomi fuori posto o mancanti;
+  \item le \emph{vibrazioni reticolari}: se il cristallo vibra, gli atomi si spostano dalle loro posizioni e la simmetria traslazionale del cristallo è rotta.
+\end{itemize}
+La rottura della simmetria traslazionale introduce processi di scattering: l'elettrone che procedeva in una certa direzione urta, cede energia e cambia direzione, il che equivale a un attrito sul suo moto. In presenza di un campo elettrico l'elettrone viene accelerato per un certo tempo, poi urta e torna allo stato di partenza, poi viene di nuovo accelerato, e così via. La durata dell'accelerazione dipende dalla purezza e dalla perfezione cristallina del materiale e dalla temperatura: più è alta la temperatura, più vibrazioni reticolari ci sono e più centri di scattering. Il contributo delle impurezze non cambia con la temperatura; abbassando la temperatura le vibrazioni diventano via via meno rilevanti e la resistività diminuisce.
+
+In un superconduttore, invece, a una certa temperatura critica $T_c$ la resistività cade a zero e rimane nulla fino allo zero assoluto (\cref{fig:l01-rhoT}). Il valore di $T_c$ definisce il superconduttore e ne determina l'importanza tecnologica.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch01/rho_T}
+  \caption{Resistività in funzione della temperatura (andamento qualitativo). In un metallo normale $\rho$ diminuisce con $T$ fino al valore residuo dovuto alle impurezze; in un superconduttore cade a zero a $T_c$.}
+  \label{fig:l01-rhoT}
+\end{figure}
+
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez1-QT.txt ll. 147-225; Lezione2_SC_fenom.pdf slide 14; appunti main.tex ll. 118-136 (\subsubsection{Caratterizzazione di un superconduttore})
+\subsubsection{Effetto isotopico}
+\label{subsec:l01-isotopico}
+
+La temperatura critica dipende dalla massa isotopica: per lo stesso materiale, cambiando isotopo cambia $T_c$. Confrontando campioni dello stesso materiale fatti di un solo isotopo si osserva
+\begin{equation}
+  \frac{\Delta T_c}{T_c} = -\frac{1}{2}\,\frac{\Delta M}{M},
+  \label{eq:l01-isotopico}
+\end{equation}
+dove $\Delta T_c$ e $\Delta M$ sono le variazioni di temperatura critica e di massa tra un isotopo e l'altro.
+
+La superconduttività è un fenomeno elettronico: ci si aspetterebbe che conti il numero atomico $Z$ degli atomi, invece conta la massa degli ioni. Fra tutti i fenomeni che avvengono nel materiale, la massa ha un effetto rilevante solo sulla frequenza dei fononi, cioè delle vibrazioni reticolari.
+
+\paragraph{Modello a palle e molle.}
+Sia $\Phi(r)$ il potenziale di interazione tra due atomi. Le forze di richiamo si ottengono dalle derivate di $\Phi$ attorno alla posizione di equilibrio: la derivata prima è nulla (altrimenti non ci sarebbe equilibrio), quindi il primo termine non nullo è quello di secondo ordine, che equivale a una costante elastica: il potenziale è del tipo $k x^2$, come quello di una molla. Il materiale si descrive allora come un insieme di masse $M$ legate da molle di costante $k$, con frequenza di vibrazione tipica
+\begin{equation}
+  \omega = \sqrt{\frac{k}{M}}.
+  \label{eq:l01-omega-molla}
+\end{equation}
+Questa \emph{approssimazione armonica} funziona abbastanza bene; non tiene conto, per esempio, della dilatazione termica (una barra di metallo scaldata si allunga, cosa che con un potenziale puramente armonico non succederebbe), per la quale servono termini anarmonici.
+
+Poiché $k_B T$ è un'energia, se l'energia in gioco nella transizione è quella dei fononi, $\hbar\omega$, ci si aspetta
+\begin{equation}
+  T_c \propto \omega \propto \frac{1}{\sqrt{M}},
+  \label{eq:l01-Tc-M}
+\end{equation}
+che riproduce la legge sperimentale \eqref{eq:l01-isotopico}: le vibrazioni reticolari giocano un ruolo fondamentale nella superconduttività.
+
+Infatti, dalla \eqref{eq:l01-Tc-M}, $\ln T_c = \text{cost} - \tfrac{1}{2}\ln M$; differenziando, $\Delta T_c/T_c = -\tfrac{1}{2}\,\Delta M/M$, che è la \eqref{eq:l01-isotopico}. Il segno meno dice che l'isotopo più pesante ha la temperatura critica più bassa.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez1-QT.txt ll. 225-313; Lezione2_SC_fenom.pdf slide 3, 5, 8; appunti main.tex ll. 138-155 (\subsubsection{Effetto Meissner-Ochsenfeld})
+\subsection{Effetto Meissner}
+\label{sec:l01-meissner}
+
+\begin{defn}[Effetto Meissner--Ochsenfeld]
+Un superconduttore portato sotto $T_c$ e immerso in un campo magnetico esterno $H$ ne espelle le linee di campo: all'interno $B=0$.
+\end{defn}
+
+Il superconduttore genera una magnetizzazione interna $M$ che cancella esattamente il campo esterno:
+\begin{equation}
+  B = H + 4\pi M = 0 \quad\Longrightarrow\quad M = -\frac{H}{4\pi}.
+  \label{eq:l01-magnetizzazione}
+\end{equation}
+In funzione del campo esterno, quindi, $-M$ cresce linearmente con $H$: un campo più grande va schermato di più. Questa capacità di schermo non cresce all'infinito ma si interrompe a un campo critico (\cref{sec:l01-tipoI}). La magnetizzazione non è dovuta, come nei magneti, a spin che si orientano: è la \emph{supercorrente} che circola nel superconduttore a generare il campo che scherma quello esterno.
+
+\paragraph{Superconduttore e conduttore perfetto.}
+Un metallo estremamente puro, senza difetti e con costanti elastiche così elevate da non avere fononi, avrebbe resistività praticamente nulla senza essere un superconduttore. Per un conduttore a resistenza nulla le equazioni di Maxwell danno $\partial B/\partial t = 0$ (\cref{subsec:l01-london}): il campo all'interno resta quello che era. La differenza con il superconduttore si vede seguendo due storie diverse (\cref{fig:l01-meissner}):
+\begin{itemize}
+  \item \emph{prima si raffredda, poi si applica il campo}: in entrambi i casi il campo resta fuori. Nel conduttore perfetto perché era nullo e non può cambiare; nel superconduttore per l'effetto Meissner;
+  \item \emph{prima si applica il campo, poi si raffredda}: il superconduttore, passando nella fase superconduttiva, espelle il campo; nel conduttore perfetto il campo rimane dentro. Se poi si spegne il campo esterno, nel superconduttore $B$ resta nullo, mentre il conduttore perfetto conserva il flusso che aveva all'interno.
+\end{itemize}
+Nel conduttore perfetto lo stato finale dipende dal percorso: $B_{\text{int}}$ non è una variabile di stato. Nel superconduttore, invece, il campo interno dipende solo dalle condizioni finali di campo esterno e temperatura:
+\begin{keyresult}
+In un superconduttore il campo magnetico interno è una variabile termodinamica, $B_{\text{int}} = B(H,T)$, determinata dal campo esterno $H$ e dalla temperatura $T$. In un metallo normale, anche a resistività nulla, questo non è vero.
+\end{keyresult}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch01/meissner}
+  \caption{Superconduttore (sopra) e metallo a resistività nulla (sotto) lungo due storie diverse: raffreddamento sotto $T_c$ e poi campo applicato (riga superiore di ciascun blocco), oppure campo applicato e poi raffreddamento (riga inferiore). Nell'ultimo passo il campo esterno viene spento. Solo nel conduttore perfetto lo stato finale dipende dalla storia.}
+  \label{fig:l01-meissner}
+\end{figure}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez1-QT.txt ll. 315-525; Lezione2_SC_fenom.pdf slide 5-6; appunti main.tex ll. 157-205 (\subsubsection{Effetto Meissner-Ochsenfeld})
+\subsubsection{Le equazioni di London}
+\label{subsec:l01-london}
+
+L'equazione di London dice come sono legati il campo magnetico e la corrente superconduttiva all'interno di un superconduttore; ne segue che l'unica soluzione non nulla per il campo è una soluzione che decade esponenzialmente all'interno del materiale, cioè l'effetto Meissner.
+
+Si parte dalle equazioni di Maxwell (in unità CGS):
+\begin{equation}
+  \nabla\times\vB = \frac{4\pi}{c}\,\vJ + \frac{1}{c}\frac{\partial\vE}{\partial t},
+  \qquad
+  \nabla\times\vE = -\frac{1}{c}\frac{\partial\vB}{\partial t}.
+  \label{eq:l01-maxwell}
+\end{equation}
+Sperimentalmente la resistività è nulla. La densità di corrente è
+\begin{equation}
+  \vJ = q\,n\,\vv,
+  \label{eq:l01-J}
+\end{equation}
+con $q$ carica, $n$ densità e $\vv$ velocità dei portatori. Per un elettrone di un metallo normale sarebbe $q=-e$; si lascia $q$ generico, perché nel superconduttore si vedrà che $q=-2e$, e il risultato non cambia.
+
+Senza scattering, un campo elettrico accelera i portatori per tutto il tempo in cui è applicato: l'accelerazione è $q\vE/m$ e la velocità cresce linearmente nel tempo, $\vv = q\vE\,t/m$ (con $t_0 = 0$). Allora
+\begin{equation}
+  \frac{\partial \vJ}{\partial t} = \frac{n q^2}{m}\,\vE.
+  \label{eq:l01-dJdt}
+\end{equation}
+Si prende il campo elettrico costante, così che il termine $\partial\vE/\partial t$ in \eqref{eq:l01-maxwell} si annulla. Dalla \eqref{eq:l01-dJdt}, $\vE = \frac{m}{nq^2}\,\partial_t\vJ$; sostituendo nella seconda delle \eqref{eq:l01-maxwell} e scambiando la derivata temporale con il rotore,
+\begin{equation}
+  \nabla\times\Bigl(\frac{m}{nq^2}\frac{\partial\vJ}{\partial t}\Bigr) + \frac{1}{c}\frac{\partial\vB}{\partial t} = 0
+  \quad\Longrightarrow\quad
+  \frac{\partial}{\partial t}\Bigl(\frac{m}{nq^2}\,\nabla\times\vJ + \frac{1}{c}\,\vB\Bigr) = 0 .
+  \label{eq:l01-perfect-conductor}
+\end{equation}
+Le equazioni di Maxwell applicate a un conduttore a resistenza nulla dicono solo che la quantità tra parentesi è \emph{costante} nel tempo: ammettono soluzioni che mantengono un campo costante all'interno del materiale, e quindi non spiegano l'effetto Meissner.
+
+L'effetto Meissner si ottiene se la quantità tra parentesi è \emph{nulla}. È ciò che fecero i fratelli London: invece della sola derivata temporale, posero uguale a zero la quantità stessa,
+\begin{equation}
+  \nabla\times\vJ + \frac{n q^2}{m c}\,\vB = 0 .
+  \label{eq:l01-london}
+\end{equation}
+Questa è l'\emph{equazione di London}. Si può ricavare minimizzando l'energia libera di Helmholtz del superconduttore in presenza di un campo magnetico (slide 6); qui si seguirà invece la strada del parametro d'ordine (\cref{sec:l01-parametro-ordine,sec:l01-corrente}), che serve poi per la giunzione Josephson, gli SQUID e l'induttanza cinetica.
+
+\paragraph{L'equazione di London implica l'effetto Meissner.}
+Dalla prima delle \eqref{eq:l01-maxwell}, con $\vE$ costante, $\vJ = \frac{c}{4\pi}\nabla\times\vB$. Sostituendo nella \eqref{eq:l01-london} (moltiplicata per $m/nq^2$),
+\begin{equation*}
+  \frac{mc}{4\pi n q^2}\,\nabla\times(\nabla\times\vB) + \frac{1}{c}\,\vB = 0 .
+\end{equation*}
+Con l'identità $\nabla\times(\nabla\times\vB) = \nabla(\nabla\cdot\vB) - \nabla^2\vB$ e $\nabla\cdot\vB = 0$ resta
+\begin{equation}
+  \nabla^2\vB = \frac{4\pi n q^2}{m c^2}\,\vB \equiv \frac{1}{\lambda^2}\,\vB ,
+  \qquad
+  \lambda = \Bigl(\frac{m c^2}{4\pi n q^2}\Bigr)^{1/2}.
+  \label{eq:l01-lambda}
+\end{equation}
+Il coefficiente ha le dimensioni dell'inverso di una lunghezza al quadrato (a sinistra c'è $B$ diviso una lunghezza al quadrato): $\lambda$ è la \emph{lunghezza di penetrazione di London}. Per un superconduttore che occupa la regione $x>0$, con un campo applicato sulla superficie, la soluzione è
+\begin{equation}
+  B(x) = B(0)\,e^{-x/\lambda} .
+  \label{eq:l01-decadimento}
+\end{equation}
+\begin{keyresult}
+Se vale l'equazione di London \eqref{eq:l01-london}, all'interno del superconduttore non possono esistere soluzioni uniformi per il campo: l'unica soluzione non nulla decade esponenzialmente su una lunghezza $\lambda$, e il campo è espulso. Più è alta la densità $n$ dei portatori superconduttivi, più $\lambda$ è piccola e più rapidamente il campo si annulla.
+\end{keyresult}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez1-QT.txt ll. 527-605; Lezione2_SC_fenom.pdf slide 8-9; appunti main.tex ll. 206-240 (\subsubsection{Superconduttori di tipo I})
+\subsection{Superconduttori di tipo I}
+\label{sec:l01-tipoI}
+
+Poiché $B_{\text{int}}$ dipende solo da $H$ e $T$, lo stato del superconduttore si rappresenta in un diagramma di fase nel piano $(T,H)$ (\cref{fig:l01-tipoI}). Il materiale è superconduttivo sotto $T_c$; applicando un campo, resta superconduttivo fino a un campo critico $H_c(T)$, che dipende dalla temperatura, oltre il quale torna metallo normale. Sperimentalmente
+\begin{equation}
+  H_c(T) = H_c(0)\Bigl[1 - \Bigl(\frac{T}{T_c}\Bigr)^2\Bigr].
+  \label{eq:l01-Hc}
+\end{equation}
+Fino a $H_c$ l'effetto Meissner è completo ($-M = H/4\pi$); a $H_c$ la magnetizzazione crolla a zero.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch01/typeI}
+  \caption{Superconduttore di tipo I. A sinistra il diagramma di fase: la curva $H_c(T)$ separa la fase superconduttiva dal metallo normale. A destra la magnetizzazione: $-M = H/4\pi$ fino al campo critico, poi zero.}
+  \label{fig:l01-tipoI}
+\end{figure}
+
+\paragraph{Energia libera.}
+Per espellere il campo magnetico da una regione di spazio bisogna compiere lavoro, legato alla presenza delle correnti superconduttive. Applicando il campo, il superconduttore lo espelle e alza la propria energia; quando il costo dell'espulsione supera il guadagno di energia ottenuto passando allo stato superconduttivo, conviene tornare metallo normale, che lascia entrare il campo. Sulla curva di transizione, per unità di volume,
+\begin{equation}
+  F_N(T) = F_S(T) + \frac{H_c(T)^2}{8\pi},
+  \label{eq:l01-energia-libera}
+\end{equation}
+dove $F$ è l'energia libera di Helmholtz e $H_c^2/8\pi$ l'energia per unità di volume necessaria a espellere il campo. Lo stato superconduttivo ha energia libera minore di quello normale.
+
+\paragraph{Entropia.}
+Dall'entropia $S = -\partial F/\partial T$,
+\begin{equation}
+  S_S - S_N = \frac{\partial}{\partial T}\bigl(F_N - F_S\bigr)
+  = \frac{\partial}{\partial T}\Bigl(\frac{H_c(T)^2}{8\pi}\Bigr)
+  = \frac{H_c(T)}{4\pi}\,\frac{dH_c(T)}{dT} < 0 .
+  \label{eq:l01-entropia}
+\end{equation}
+Misurando $H_c(T)$ si ricava, temperatura per temperatura, la differenza di entropia. Il segno è negativo perché $H_c(T)$ ha derivata negativa (non cresce mai con la temperatura): lo stato superconduttivo ha entropia minore dello stato normale alla stessa temperatura.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez1-QT.txt ll. 607-649; Lezione2_SC_fenom.pdf slide 10; appunti main.tex ll. 240-267 (\subsubsection{Superconduttori di tipo I})
+\subsubsection{Entropia e densità di stati}
+\label{subsec:l01-entropia-dos}
+
+La diminuzione di entropia è legata a ciò che succede al livello di Fermi. In un metallo normale la densità di stati elettronici cresce come $g(E)\propto\sqrt{E}$ e gli stati sono occupati fino all'energia di Fermi $E_F$ (\cref{fig:l01-dos-entropia}, a sinistra). L'entropia del gas di elettroni è
+\begin{equation}
+  S = -k_B \int g(E)\,\Bigl[f(E)\ln f(E) + \bigl(1-f(E)\bigr)\ln\bigl(1-f(E)\bigr)\Bigr]\,dE,
+  \qquad
+  f(E) = \frac{1}{e^{(E-E_F)/k_BT} + 1},
+  \label{eq:l01-entropia-FD}
+\end{equation}
+dove $f$ è la distribuzione di Fermi--Dirac: il $+1$ al denominatore (al posto del $-1$ della distribuzione di Bose--Einstein) traduce il principio di esclusione di Pauli. I due termini tra parentesi contano gli stati occupati ($f$) e quelli vuoti ($1-f$), e vengono dalla definizione dell'entropia attraverso il logaritmo delle probabilità.
+
+La funzione peso $-[f\ln f + (1-f)\ln(1-f)]$ è diversa da zero solo in un piccolo intervallo di larghezza dell'ordine di $k_BT$ attorno a $E_F$ (\cref{fig:l01-dos-entropia}, a destra): ciò che succede lontano da $E_F$ non contribuisce all'entropia. Se l'entropia diminuisce, quindi, qualcosa è successo agli stati all'energia di Fermi.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch01/dos_entropy}
+  \caption{A sinistra: densità di stati di un metallo normale, occupata fino a $E_F$. A destra: funzione peso dell'entropia \eqref{eq:l01-entropia-FD} in funzione di $E/E_F$, piccata a $E_F$ (qui $k_BT/E_F = 0.03$, valore scelto grande per rendere visibile la larghezza).}
+  \label{fig:l01-dos-entropia}
+\end{figure}
+
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez1-QT.txt ll. 651-885; Lezione2_SC_fenom.pdf slide 14; appunti main.tex ll. 268-318 (\subsubsection{Coppie di Cooper})
+\subsection{Coppie di Cooper}
+\label{sec:l01-cooper}
+
+\paragraph{Scattering elettrone--elettrone.}
+Nello spazio libero due elettroni interagiscono attraverso diverse forze (debole, forte, gravitazionale, coulombiana); per elettroni non relativistici la più rilevante è la repulsione coulombiana. Due elettroni con momenti $\vk$ e $\vk'$ entrano nella zona di interazione ed escono con momenti $\vk''$ e $\vk'''$; se il momento si conserva,
+\begin{equation}
+  \vk + \vk' = \vk'' + \vk''' .
+\end{equation}
+In un solido il momento non si conserva in modo assoluto. La conservazione del momento discende dalla simmetria per traslazioni continue dello spazio; in un solido la simmetria è solo per traslazioni discrete, imposte dalla disposizione degli atomi. Vale allora
+\begin{equation}
+  \sum \vk_{\text{in}} = \sum \vk_{\text{out}} + \vK ,
+  \label{eq:l01-momento-cristallo}
+\end{equation}
+dove $\vK$ è un vettore del reticolo reciproco: la trasformata di Fourier di un sistema periodico è anch'essa periodica, piccata in punti che formano a loro volta un reticolo, il reticolo reciproco. La conservazione totale del momento vale solo nello spazio libero.
+
+\paragraph{L'idea di Cooper.}
+L'effetto isotopico dice che le vibrazioni reticolari sono coinvolte. L'intuizione di Cooper è legare la superconduttività alla condensazione di bosoni. Si supponga di avere nel materiale dei bosoni, che possono stare tutti nello stesso stato, e che lo stato superiore sia separato da un gap $\Delta$. Per fare scattering un portatore deve cambiare momento e quindi passare su un altro stato; ma gli stati sotto sono occupati e quelli sopra sono separati dal gap: se l'energia termica non basta a superare $\Delta$, lo scattering non avviene. Il sistema conduce senza resistenza ed è stabile in temperatura.
+
+\paragraph{Interazione mediata dai fononi.}
+L'idea, sviluppata poi da Bardeen, Cooper e Schrieffer (teoria BCS), è che due elettroni nella zona di interazione si scambino un fonone, cioè un quanto di energia vibrazionale (\cref{fig:l01-fonone}). Come l'interazione coulombiana si può vedere come scambio di fotoni, qui si ha uno scambio di fononi. Tenendo conto di tutti i processi di questo tipo, al potenziale coulombiano si aggiunge un secondo potenziale, molto più debole, perché i fononi hanno energie di pochi meV, molto minori di quelle dei fotoni. Il calcolo richiede la seconda quantizzazione; il risultato è che il potenziale aggiuntivo è \emph{attrattivo}. Il potenziale di interazione totale è
+\begin{equation}
+  V(\vec{q},\omega) = \underbrace{\frac{V_q}{\varepsilon(\vec{q},\omega)}}_{\text{coulombiano}}
+  + \underbrace{\frac{2\omega_D\,\abs{M_q}^2}{\varepsilon(\vec{q},\omega)\,\bigl[\omega^2-\omega_D^2\bigr]}}_{\text{scambio di fononi}},
+  \qquad \vec{q} = \vk - \vk',
+  \label{eq:l01-potenziale}
+\end{equation}
+dove $\varepsilon(\vec{q},\omega)$ è la costante dielettrica del mezzo, $M_q$ l'elemento di matrice dell'interazione elettrone--fonone e $\omega_D$ la frequenza dei fononi. Il primo termine è positivo, cioè repulsivo.
+
+L'energia $\hbar\omega$ che compare in \eqref{eq:l01-potenziale} è la differenza tra l'energia dell'elettrone e l'energia di Fermi. Quando $\omega$ si avvicina a $\omega_D$ da sotto, il denominatore $\omega^2-\omega_D^2$ tende a zero con segno negativo e il termine fononico tende a $-\infty$ (effetti di allargamento regolarizzano la divergenza). In una regione di energie molto vicina alla frequenza fononica, quindi, la parte attrattiva vince sulla repulsione coulombiana.
+
+Quali elettroni partecipano? Nello spazio reciproco gli elettroni di un metallo occupano la sfera di Fermi. Il raggio della sfera corrisponde a energie di circa $\SI{10}{eV}$ (in media l'energia di un elettrone è $\tfrac{3}{5}E_F$), mentre $\hbar\omega_D$ vale qualche decina di meV: la condizione $\omega\simeq\omega_D$ è soddisfatta solo dagli elettroni sul bordo della sfera di Fermi. Questi si attraggono e formano coppie; con spin $\tfrac12$ ciascuno, due elettroni possono avere spin totale $0$ (singoletto) o $1$ (tripletto): le coppie di Cooper dei superconduttori ordinari sono in singoletto, lo stato di energia minore.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch01/phonon_exchange}
+  \caption{Interazione tra due elettroni per scambio di un fonone di vettore d'onda $\vec{q}$.}
+  \label{fig:l01-fonone}
+\end{figure}
+
+\paragraph{Il gap.}
+Si formano quindi stati legati che accoppiano tra loro elettroni all'energia di Fermi, e la distribuzione degli elettroni negli stati attorno a $E_F$ si deforma: gli stati all'energia di Fermi si svuotano e si accumulano ai due lati, lasciando libera una zona attorno a $E_F$: si apre un \emph{gap}, con i bordi a $E_F\pm\Delta$ (\cref{fig:l01-gap}). Proprio lì l'entropia diceva che qualcosa era successo (\cref{subsec:l01-entropia-dos}). Il gap $\Delta$ è proporzionale a $\omega_D$:
+\begin{equation}
+  \Delta = 2\hbar\omega_D\,\exp\Bigl[-\frac{2}{g(E_F)\,V}\Bigr],
+  \label{eq:l01-gap}
+\end{equation}
+con $g(E_F)$ densità di stati all'energia di Fermi e $V$ intensità dell'interazione attrattiva, mediata sulle frequenze fononiche. Sulle slide è indicato $\Delta$ tra \SI{0.1}{meV} e \SI{1}{meV}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch01/gap_dos}
+  \caption{Densità di stati attorno all'energia di Fermi: gli stati vicino a $E_F$ si svuotano e si accumulano ai bordi del gap (schema qualitativo, con $\Delta$ fortemente esagerato rispetto a $E_F$).}
+  \label{fig:l01-gap}
+\end{figure}
+
+\paragraph{Stabilità.}
+A bassa temperatura gli elettroni accoppiati in coppie di Cooper occupano gli stati al bordo inferiore del gap. Scaldando, il sistema resta superconduttivo finché l'energia termica non basta a portare gli elettroni accoppiati dall'altra parte del gap. Più è grande $\Delta$, più il superconduttore è stabile in temperatura e più è alta $T_c$. La forza dell'accoppiamento, legata alla frequenza dei fononi del materiale, allarga il gap e quindi aumenta la stabilità del superconduttore ad alta temperatura.
+
+Per fare scattering le coppie dovrebbero finire su uno stato libero, che si trova al di là del gap: uno scattering ordinario non riesce a superare $\Delta$ e il portatore prosegue nella sua traiettoria. È questo che rende il sistema superconduttivo.
+
+\begin{caveat}
+La descrizione è qualitativa. Il calcolo esatto (teoria BCS) richiede strumenti come le trasformazioni di Bogoliubov e l'algebra degli operatori di creazione e distruzione; si trova nei testi di superconduttività indicati dal docente. Maggiori dettagli si trovano nel corso di Quantum Materials della laurea magistrale.
+\end{caveat}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez1-QT.txt ll. 887-921; Lezione2_SC_fenom.pdf slide 11; appunti main.tex ll. 400-414 (\subsubsection{Superconduttori di tipo II})
+\subsection{Superconduttori di tipo II}
+\label{sec:l01-tipoII}
+
+Nei superconduttori di tipo II la temperatura di transizione a campo nullo è la stessa, ma il diagramma di fase ha una seconda regione, a campi più alti, in cui l'effetto Meissner non è completo: il campo magnetico penetra nel materiale. Non penetra in modo uniforme, ma sotto forma di \emph{filamenti}, ciascuno dei quali porta un quanto di flusso
+\begin{equation}
+  \Phi_0 = \frac{hc}{2e}.
+  \label{eq:l01-quanto-flusso}
+\end{equation}
+In uno slab di superconduttore di tipo II in un campo esterno, quindi, il campo entra a filamenti di un quanto di flusso ciascuno. Il valore di $\Phi_0$ discende dal parametro d'ordine, introdotto nella prossima sezione; il tipo II e la quantizzazione del flusso sono trattati per intero nelle \cref{sec:l02-tipoII,sec:l02-quantizzazione}.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez1-QT.txt ll. 921-989; appunti main.tex ll. 320-336 (\subsubsection{Parametro d'Ordine})
+\subsection{Il parametro d'ordine}
+\label{sec:l01-parametro-ordine}
+
+Finora si sono introdotti l'equazione di London, $\nabla^2\vB = \vB/\lambda^2$, l'effetto Meissner e la formazione di coppie di Cooper che condensano in un unico stato. Il condensato di coppie di Cooper si comporta come un unico sistema quantistico e può essere descritto da una funzione d'onda: l'intero insieme delle coppie del superconduttore si descrive con un \emph{parametro d'ordine}
+\begin{equation}
+  \psi(\vr) = \sqrt{\frac{n_s}{2}}\;e^{i\varphi(\vr)} ,
+  \qquad
+  \abs{\psi(\vr)}^2 = \frac{n_s}{2} = n_c ,
+  \label{eq:l01-parametro-ordine}
+\end{equation}
+dove $n_s$ è la densità degli elettroni superconduttivi e $n_c = n_s/2$ la densità di coppie di Cooper. Il nome viene dalle transizioni di fase: il parametro d'ordine è la grandezza che distingue le due fasi; qui è nullo nel metallo normale e diverso da zero nel superconduttore.
+
+Per una particella $\abs{\psi}^2$ dà la probabilità di trovarla in una certa posizione, cioè la distribuzione della sua densità di carica. Qui il concetto si estende a un sistema collettivo: $\abs{\psi}^2$ descrive la distribuzione di densità delle coppie di Cooper. Inoltre il sistema ha una \emph{fase ben precisa} $\varphi$: può dipendere dalla posizione o dal materiale, ma è la fase dell'intero sistema, non di ciascuna coppia.
+
+\begin{remark}
+Che $10^{20}$--$10^{22}$ particelle in un solido macroscopico siano descritte da un'unica funzione d'onda è alla base dell'idea stessa di materiale quantistico: un fenomeno emergente, che compare quando l'intero sistema si comporta in modo coordinato, al punto che esiste un'unica fase per tutto il superconduttore. Su questa coerenza di fase si basano la giunzione Josephson e gli SQUID. Uno SQUID misura la variazione della fase quando un flusso magnetico attraversa un anello superconduttivo; poiché il flusso è quantizzato, è in grado di rivelare il passaggio di un singolo quanto di flusso.
+\end{remark}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez1-QT.txt ll. 989-1163; appunti main.tex ll. 337-377 (\subsubsection{Corrente superconduttiva delle Coppie di Cooper})
+\subsection{Corrente superconduttiva ed equazione di London}
+\label{sec:l01-corrente}
+
+Si vuole mostrare che la corrente prodotta da un sistema descritto dal parametro d'ordine \eqref{eq:l01-parametro-ordine} ha la stessa dipendenza funzionale dal potenziale vettore $\vA$ prevista dall'equazione di London. Se lo stato superconduttivo si può descrivere in questo modo, la corrente che genera deve soddisfare l'equazione di London: questa è l'espressione macroscopica di una proprietà microscopica, la coerenza dell'insieme delle coppie di Cooper in tutto il sistema.
+
+\paragraph{Evoluzione del parametro d'ordine.}
+Si parte dall'equazione di Schrödinger
+\begin{equation}
+  i\hbar\,\frac{\partial\psi}{\partial t} = \hat{H}\psi ,
+  \qquad
+  \hat{H} = \frac{1}{2m}\Bigl(-i\hbar\nabla - \frac{q}{c}\vA\Bigr)^{2} ,
+  \label{eq:l01-schrodinger}
+\end{equation}
+senza potenziale di interazione con gli atomi: l'interazione con il reticolo è già contenuta nel fatto di considerare solo gli elettroni all'energia di Fermi. Resta l'effetto del campo magnetico esterno, che attraverso il potenziale vettore $\vA$ (con $\nabla\times\vA = \vB$) modifica l'operatore momento, $\hat{\vec{p}}\to -i\hbar\nabla - q\vA/c$.
+
+\paragraph{Densità di corrente.}
+La densità di corrente si ricava dall'equazione di continuità,
+\begin{equation}
+  -\nabla\cdot\vJ = \frac{\partial\rho}{\partial t} = q\,\frac{\partial\abs{\psi}^2}{\partial t} ,
+  \label{eq:l01-continuita}
+\end{equation}
+dove $q$ è la carica dei portatori. La derivata di $\abs{\psi}^2 = \psi^*\psi$ si ottiene combinando l'equazione di Schrödinger con la sua complessa coniugata, $-i\hbar\,\partial_t\psi^* = \hat{H}^*\psi^*$. Con qualche passaggio si arriva a
+\begin{equation}
+  q\,\frac{\partial\abs{\psi}^2}{\partial t}
+  = -\nabla\cdot\Bigl\{\frac{q\hbar}{2mi}\Bigl[\psi^*\Bigl(\nabla - \frac{iq}{\hbar c}\vA\Bigr)\psi
+  - \psi\Bigl(\nabla + \frac{iq}{\hbar c}\vA\Bigr)\psi^*\Bigr]\Bigr\} ,
+  \label{eq:l01-dpsi2}
+\end{equation}
+dove $\frac{1}{m}\bigl(-i\hbar\nabla - \frac{q}{c}\vA\bigr)$ è l'operatore velocità in presenza di un campo magnetico.
+
+Per ricavare la \eqref{eq:l01-dpsi2} si sviluppa il quadrato: $(-i\hbar\nabla - \tfrac{q}{c}\vA)^2\psi = -\hbar^2\nabla^2\psi + \tfrac{i\hbar q}{c}\bigl[\nabla\cdot(\vA\psi) + \vA\cdot\nabla\psi\bigr] + \tfrac{q^2A^2}{c^2}\psi$. Allora
+\begin{equation*}
+  \frac{\partial\abs{\psi}^2}{\partial t} = \frac{1}{i\hbar}\Bigl[\psi^*\hat{H}\psi - \psi\bigl(\hat{H}\psi\bigr)^*\Bigr]
+  = \frac{1}{2mi\hbar}\Bigl\{-\hbar^2\bigl(\psi^*\nabla^2\psi - \psi\nabla^2\psi^*\bigr)
+  + \frac{2i\hbar q}{c}\,\nabla\cdot\bigl(\vA\abs{\psi}^2\bigr)\Bigr\},
+\end{equation*}
+perché il termine in $A^2$ si cancella e quelli lineari in $\vA$ sommano a $\tfrac{2i\hbar q}{c}\bigl[\abs{\psi}^2\nabla\cdot\vA + \vA\cdot\nabla\abs{\psi}^2\bigr]$. Con $\psi^*\nabla^2\psi - \psi\nabla^2\psi^* = \nabla\cdot(\psi^*\nabla\psi - \psi\nabla\psi^*)$ si ottiene
+$\partial_t\abs{\psi}^2 = -\nabla\cdot\bigl[\tfrac{\hbar}{2mi}(\psi^*\nabla\psi - \psi\nabla\psi^*) - \tfrac{q}{mc}\vA\abs{\psi}^2\bigr]$, che moltiplicata per $q$ è la \eqref{eq:l01-dpsi2}. Inserendo $\psi = \sqrt{n}\,e^{i\varphi}$ si ha $\psi^*\nabla\psi - \psi\nabla\psi^* = 2in\nabla\varphi$, da cui la \eqref{eq:l01-J-fase}.
+
+Confrontando con la \eqref{eq:l01-continuita} si identifica $\vJ$ come la quantità tra parentesi graffe. Scrivendo $\psi = \sqrt{n(\vr)}\,e^{i\varphi(\vr)}$, con $n = \abs{\psi}^2$ densità dei portatori, si ottiene
+\begin{equation}
+  \vJ = q\,n(\vr)\,\frac{\hbar}{m}\Bigl(\nabla\varphi - \frac{q}{\hbar c}\,\vA\Bigr) .
+  \label{eq:l01-J-fase}
+\end{equation}
+La densità di corrente è determinata dal gradiente della fase del parametro d'ordine e dal potenziale vettore che determina il campo magnetico. La quantità
+\begin{equation}
+  \vv_s = \frac{\hbar}{m}\Bigl(\nabla\varphi - \frac{q}{\hbar c}\,\vA\Bigr)
+\end{equation}
+è la velocità con cui si muovono le coppie di Cooper.
+
+\paragraph{Confronto con l'equazione di London.}
+L'equazione di London \eqref{eq:l01-london} si scrive, con $n=n_s$ e $\vB = \nabla\times\vA$,
+\begin{equation}
+  \nabla\times\vJ + \frac{n_s q^2}{mc}\,\nabla\times\vA = 0
+  \quad\Longrightarrow\quad
+  \nabla\times\Bigl(\vJ + \frac{n_s q^2}{mc}\,\vA\Bigr) = 0 ,
+\end{equation}
+in condizioni in cui $\nabla\cdot\vJ = 0$, cioè senza accumulo di carica. Un campo vettoriale ha rotore nullo quando è il gradiente di una funzione scalare $\chi$:
+\begin{equation}
+  \vJ + \frac{n_s q^2}{mc}\,\vA = \nabla\chi .
+  \label{eq:l01-london-gradiente}
+\end{equation}
+È la stessa struttura della \eqref{eq:l01-J-fase}, che si riscrive $\vJ + \frac{n q^2}{mc}\vA = \frac{q n\hbar}{m}\nabla\varphi$: al posto del gradiente di una funzione scalare compare il gradiente della fase.
+
+Le due cose sono legate dalla \emph{trasformazione di gauge}. Aggiungendo al potenziale vettore il gradiente di una funzione scalare arbitraria $\Lambda$, il campo magnetico non cambia, perché $\nabla\times(\vA + \nabla\Lambda) = \nabla\times\vA = \vB$. Con lo stesso nome si indica il cambiamento della fase della funzione d'onda di una funzione arbitraria, che lascia invariata l'osservabile $\abs{\psi}^2$. Le due trasformazioni vanno insieme:
+\begin{equation}
+  \vA \to \vA + \nabla\Lambda ,
+  \qquad
+  \psi \to \psi\,e^{iq\Lambda/\hbar c} ,
+  \label{eq:l01-gauge}
+\end{equation}
+per cui una funzione scalare nel potenziale vettore e una fase nella funzione d'onda sono intercambiabili: la scelta $\Lambda = -\frac{\hbar c}{q}\,\varphi$ assorbe la fase del parametro d'ordine nel potenziale vettore.
+
+\begin{keyresult}
+L'equazione di London esprime in altro modo un unico concetto: l'intero stato superconduttivo è descritto da un unico parametro d'ordine, che ha la forma e le proprietà di una funzione d'onda collettiva dell'intero sistema delle coppie di Cooper, con una fase ben definita.
+\end{keyresult}

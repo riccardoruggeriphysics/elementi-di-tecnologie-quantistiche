@@ -1,0 +1,14 @@
+% Sequence for coherent spin manipulation in a double dot: plunger voltage
+% V_p and rf burst vs time; stages: spin blockade (initialization), Coulomb
+% blockade, spin manipulation, projection (read-out). Redrawn from
+% Lezione3_PH.pdf, slide 48.
+\begin{tikzpicture}[>={Stealth[length=4pt]}]
+  \draw[->] (0,0) -- (10,0) node[annot, right] {$t$}; \draw[->] (0,0) -- (0,2.4); \node[annot, anchor=east] at (-0.1,2.2) {tensione};
+  \draw[thick, plotblue] (0,0.5) -- (2.8,0.5) -- (2.8,1.8) -- (7.6,1.8) -- (7.6,0.5) -- (9.7,0.5);
+  \node[annot, plotblue, anchor=south west] at (0.1,0.5) {gate $V_p$};
+  \draw[thick, orange!70!black] (0,1.1) -- (4.8,1.1);
+  \draw[thick, orange!70!black, domain=4.8:6.2, samples=120] plot (\x,{1.1+0.22*sin(deg(18*(\x-4.8)))});
+  \draw[thick, orange!70!black] (6.2,1.1) -- (9.7,1.1); \node[annot, orange!70!black, anchor=south west] at (0.1,1.1) {rf};
+  \node[annot] at (1.4,-0.3) {inizializzazione}; \node[annot] at (5.2,-0.3) {manipolazione}; \node[annot] at (8.6,-0.3) {lettura};
+  \foreach \x/\l in {1.4/{blocco\\di spin}, 3.6/{blocco di\\Coulomb}, 5.6/{manipolazione\\dello spin}, 8.6/{proiezione}} \node[annot, align=center, anchor=south] at (\x,2.2) {\l};
+\end{tikzpicture}

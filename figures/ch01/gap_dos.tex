@@ -1,0 +1,19 @@
+% Density of states near E_F: normal metal (dashed) and superconductor, with
+% the states emptied around E_F and piled up at the two edges of the gap.
+% Blackboard sketch of File-Lez1-QT.txt ll. 813-835 and Lezione2_SC_fenom.pdf,
+% slide 10 (hand drawing). Schematic: Delta is greatly exaggerated.
+\begin{tikzpicture}
+\begin{axis}[notesplot, width=0.62\linewidth, height=4.8cm,
+  xmin=0, xmax=1.6, ymin=0, ymax=2.2,
+  xtick={0.8,1,1.2}, xticklabels={$E_F-\Delta$,$E_F$,$E_F+\Delta$},
+  ytick=\empty, xlabel={$E$}, ylabel={$g(E)$}, samples=200,
+  every axis x label/.style={at={(ticklabel* cs:1)}, anchor=north west},
+  every axis y label/.style={at={(ticklabel* cs:1)}, anchor=south east}]
+  \addplot[plotgrey, dashed, domain=0:1.58] {sqrt(x)};
+  \addplot[black, domain=0:0.7995] {min(2.1, sqrt(x)*abs(x-1)/sqrt((x-1)^2-0.04))};
+  \addplot[black, domain=1.2005:1.58] {min(2.1, sqrt(x)*abs(x-1)/sqrt((x-1)^2-0.04))};
+  \addplot[black] coordinates {(0.7995,0) (1.2005,0)};
+  \node[annot, anchor=west] at (axis cs:1.3,0.85) {metallo normale};
+  \node[annot, anchor=west] at (axis cs:1.25,1.75) {superconduttore};
+\end{axis}
+\end{tikzpicture}

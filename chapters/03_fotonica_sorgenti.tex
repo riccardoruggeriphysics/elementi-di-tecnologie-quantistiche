@@ -1,0 +1,312 @@
+% ============================================================
+%  Lezione 3 — Computer quantistici fotonici: criteri, componenti e sorgenti
+%  di singolo fotone
+%  Fonti: input/transcripts/File-Lez3-QT.txt (ll. 1-1377, letta per intero);
+%  input/slides/Lezione3_PH.pdf, slide 1-15 e 29;
+%  appunti originali (input/notes/Materiali_Quantistici.zip, main.tex
+%  ll. 623-785: \subsection{Photonic Quantum Computers}, fino a
+%  \subsubsection{Quantum Dot} inclusa).
+% ============================================================
+\lecturestart{3}{Computer quantistici fotonici: componenti e sorgenti di singolo fotone}{chap:lecture03}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez3-QT.txt ll. 1-81; Lezione3_PH.pdf slide 1-2
+\subsection{Computer quantistici fotonici}
+\label{sec:l03-intro}
+
+Un computer quantistico fotonico è fatto di beam splitter, crosser, phase shifter e rotatori della polarizzazione. Nella prima generazione erano componenti ottici discreti su un tavolo ottico; nella seconda sono integrati su un chip prodotto con tecnologie della microelettronica, ma in materiali diversi dal silicio. L'integrazione rende il computer \emph{scalabile}. I fotoni possono codificare un qubit nella polarizzazione, nel numero di fotoni (stati di Fock) o nel tempo di arrivo (\emph{time bin}).
+
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez3-QT.txt ll. 83-115; Lezione3_PH.pdf slide 3; appunti main.tex ll. 625-645 (\subsubsection{Introduzione ai Photonic QCs})
+\subsubsection{Rappresentazione dual rail}
+\label{subsec:l03-dualrail}
+
+Con due guide d'onda, ciascuna delle quali contiene o non contiene il fotone, lo stato del qubit è
+\begin{equation}
+  \ket{\psi} = c_0\ket{01} + c_1\ket{10} ,
+  \label{eq:l03-dualrail}
+\end{equation}
+dove $\ket{01}$ indica il fotone nella seconda guida e $\ket{10}$ nella prima: è la \emph{rappresentazione dual rail} (\cref{fig:l03-dualrail}). Bastano due modi che non interagiscono e che si possono sovrapporre: per esempio le polarizzazioni orizzontale ($\ket{01}$) e verticale ($\ket{10}$), le cui sovrapposizioni sono le polarizzazioni circolari ed ellittiche. Nel seguito si usano le guide d'onda; il formalismo è lo stesso.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch03/dual_rail}
+  \caption{Rappresentazione dual rail: il fotone in una di due guide d'onda o in una di due polarizzazioni ortogonali.}
+  \label{fig:l03-dualrail}
+\end{figure}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez3-QT.txt ll. 117-231; Lezione3_PH.pdf slide 4; appunti main.tex ll. 647-667 (\subsubsection{Criteri di DiVincenzo per Computer Quantistico Universale})
+\subsection{Criteri di DiVincenzo}
+\label{sec:l03-divincenzo}
+
+I sette criteri di DiVincenzo per un computer quantistico scalabile e universale (slide 4) sono:
+\begin{enumerate}
+  \item un sistema scalabile, con qubit ben caratterizzati;
+  \item l'inizializzazione dei qubit in uno stato noto con alta fedeltà;
+  \item tempi di coerenza lunghi rispetto ai tempi dei gate;
+  \item un insieme universale di gate (rotazioni di singolo qubit e gate entangling a due qubit);
+  \item la protezione dell'informazione dagli errori;
+  \item la misura dei qubit;
+  \item la conversione tra qubit stazionari e qubit ``volanti'' (\emph{flying}).
+\end{enumerate}
+Per i fotoni:
+\begin{itemize}
+  \item \emph{scalabilità}: le guide d'onda si scrivono su chip con tecnologie microelettroniche, e il qubit dual rail (fotone sì o no) è ben definito;
+  \item \emph{inizializzazione}: mettere o non mettere un fotone nella guida è in linea di principio semplice (in pratica, vedi \cref{sec:l03-sorgenti});
+  \item \emph{coerenza}: i fotoni non interagiscono quasi con nulla; in una guida d'onda isolante non interagiscono né con i fononi né con gli elettroni;
+  \item \emph{errori}: durante la propagazione i fotoni possono essere assorbiti, con perdita di segnale. Si usano materiali molto trasparenti: in silice, attorno a \SI{1.5}{\micro\meter}, la lunghezza di attenuazione ($1/e$) è di circa \SI{10}{km};
+  \item \emph{misura}: il nanowire superconduttivo ha efficienza del \SI{99}{\percent} (\cref{sec:l03-rivelatore}); i fotodiodi a valanga in silicio, più economici, del \SI{70}{\percent}, il che con molti fotoni da misurare obbliga a ripetere il calcolo moltissime volte;
+  \item \emph{qubit volanti}: soddisfatto automaticamente, i qubit sono già fotoni;
+  \item \emph{gate a due qubit}: è il punto difficile. I fotoni non interagiscono tra loro se non per interferenza: le rotazioni di singolo qubit sono facili, l'entanglement (per esempio un CNOT) no. Gli effetti non lineari dei materiali sono troppo piccoli, e si usano gate probabilistici, che richiedono molte ripetizioni e una media dei risultati.
+\end{itemize}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez3-QT.txt ll. 233-347; Lezione3_PH.pdf slide 5-6; appunti main.tex ll. 669-681 (\subsubsection{Struttura dei Photonic QCs})
+\subsection{Struttura e componenti}
+\label{sec:l03-componenti}
+
+La \cref{fig:l03-circuito} mostra un circuito integrato con una ventina di gate. Un laser di pompa genera per four-wave mixing (\cref{subsec:l03-terzo-ordine}) coppie di fotoni, \emph{signal} e \emph{idler}, che vengono separate e instradate; beam splitter e phase shifter programmabili ruotano i qubit sulla sfera di Bloch. Si parla di \emph{qudit} perché si usano stati con più di due livelli. I \emph{crosser} fanno incrociare due linee senza interazione; i \emph{grating coupler} portano la luce fuori dal chip, verso i rivelatori.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch03/circuito_chip}
+  \caption{Schema a blocchi di un circuito quantistico fotonico integrato: divisione della pompa, generazione di coppie di fotoni per four-wave mixing spontaneo (SFWM), separazione e instradamento di signal e idler (con i crosser), operazioni sui qudit con beam splitter e phase shifter, grating coupler verso i rivelatori.}
+  \label{fig:l03-circuito}
+\end{figure}
+
+I componenti di base (slide 6) sono:
+\begin{itemize}
+  \item \emph{sorgenti di singolo fotone}, probabilistiche (parametric down-conversion, \cref{subsec:l03-spdc}) o deterministiche (quantum dot, \cref{subsec:l03-qd}), in cui a ogni impulso di eccitazione corrisponde un fotone;
+  \item \emph{rivelatori di singolo fotone}: nanowire superconduttivi (niobio o niobio--titanio);
+  \item \emph{phase shifter}, che introducono una fase $\Delta$ su una sola linea ($\ket{1_L} = \ket{10}$, $\ket{0_L} = \ket{01}$) con un materiale a indice di rifrazione più alto, che rallenta il fotone;
+  \item \emph{beam splitter}, che dividono la luce in due fasci al \SI{50}{\percent} o in altre proporzioni, per esempio con una metallizzazione parziale del vetro (un filtro a una densità ottica riflette il \SI{90}{\percent} e trasmette il \SI{10}{\percent});
+  \item \emph{gate universali}, che combinati realizzano qualsiasi calcolo: il CNOT, probabilistico, e il gate di Fredkin, deterministico, basato sull'effetto Kerr (\cref{subsec:l03-terzo-ordine}); quest'ultimo non ha mai funzionato a singolo fotone, perché l'effetto Kerr è debole e dipende dall'intensità.
+\end{itemize}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez3-QT.txt ll. 349-509; Lezione3_PH.pdf slide 7; appunti main.tex ll. 683-702 (\subsubsection{Struttura dei Photonic QCs})
+\subsection{Sorgenti di singolo fotone}
+\label{sec:l03-sorgenti}
+
+Un calcolo richiede più di $10^{10}$ stati di singolo fotone, perché la computazione quantistica è probabilistica e va ripetuta molte volte. I fotoni devono arrivare uno alla volta, separati nel tempo: la luce dev'essere \emph{antibunched} (\cref{fig:l03-statistica}). Le lampade a incandescenza e a scarica emettono luce \emph{bunched}, a gruppi; la luce coerente di un laser sta nel mezzo. I tre casi si distinguono con la correlazione del secondo ordine dell'intensità,
+\begin{equation}
+  g^{(2)}(\tau) = \frac{\avg{I(t)\,I(t+\tau)}}{\avg{I(t)}\avg{I(t+\tau)}} ,
+  \label{eq:l03-g2}
+\end{equation}
+il cui valore in zero misura la probabilità di due fotoni simultanei:
+\begin{equation}
+  g^{(2)}(0) < 1 \ \text{(antibunched)}, \qquad
+  g^{(2)}(0) = 1 \ \text{(coerente)}, \qquad
+  g^{(2)}(0) > 1 \ \text{(bunched)} ,
+\end{equation}
+con $g^{(2)}(0) = 0$ per una sorgente ideale di singolo fotone.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch03/statistica_luce}
+  \caption{Tempi di arrivo dei fotoni per luce antibunched, coerente e bunched (posizioni illustrative).}
+  \label{fig:l03-statistica}
+\end{figure}
+
+I fotoni devono inoltre essere (slide 7):
+\begin{itemize}
+  \item \emph{raccolti in modo efficiente}, con la sorgente ben accoppiata al circuito, cosa che si ottiene con i cristalli fotonici (\cref{subsec:l03-cristalli});
+  \item \emph{in uno stato puro e indistinguibili}, cioè con la stessa frequenza, così da poter interferire;
+  \item \emph{compatibili con materiali a basse perdite}. Il silicio assorbe sotto circa \SI{1}{\micro\meter} ed è trasparente a 1.5--\SI{2}{\micro\meter}; per 800--\SI{900}{nm} serve un altro materiale, per esempio la silice. Nelle fibre ottiche la finestra a \SI{1.55}{\micro\meter} ha la trasparenza più alta; quella a \SI{1.3}{\micro\meter} è un po' meno trasparente ma ha dispersione minore, quindi i pacchetti d'onda restano compatti e i segnali a frequenze vicine (multiplexing) restano sincronizzati.
+\end{itemize}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez3-QT.txt ll. 509-627; Lezione3_PH.pdf slide 8; appunti main.tex ll. 704-724 (\subsubsection{Struttura dei Photonic QCs})
+\subsubsection{Misura di \texorpdfstring{$g^{(2)}$}{g(2)}: l'interferometro di Hanbury Brown e Twiss}
+\label{subsec:l03-hbt}
+
+L'interferometro di Hanbury Brown e Twiss misura la correlazione tra le intensità in due punti (\cref{fig:l03-hbt}). Un fotone su un beam splitter va al rivelatore APD1 oppure ad APD2, mai a entrambi: per un emettitore di singolo fotone i click simultanei sono nulli, mentre a ritardi diversi da zero compaiono conteggi. Un rivelatore dà lo \emph{start}, l'altro lo \emph{stop} di un contatore, e si costruisce l'istogramma dei ritardi (i ritardi si regolano con bobine di fibra o coppie di specchi).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch03/hbt}
+
+  \medskip
+  \input{figures/ch03/g2_misure}
+  \caption{Sopra: interferometro di Hanbury Brown e Twiss. Sotto: $g^{(2)}$ di una sorgente a quantum dot con eccitazione (a) continua e (b) impulsata (andamento qualitativo con i valori misurati).}
+  \label{fig:l03-hbt}
+\end{figure}
+
+La misura è più semplice con eccitazione impulsata: i picchi a ritardo diverso da zero corrispondono a fotoni di impulsi diversi e non dicono nulla; conta il picco a $\tau = 0$, con i conteggi normalizzati a $g^{(2)}(\infty) = 1$.
+
+\begin{example}
+\textbf{Sorgenti a quantum dot.} Nella \cref{fig:l03-hbt}, $g^{(2)}(0) = 0.13 \pm 0.02$ con eccitazione impulsata (circa il \SI{13}{\percent} di eventi a due fotoni) e $0.17 \pm 0.02$ con eccitazione continua. Le sorgenti migliori arrivano a $g^{(2)}(0) = 10^{-4}$.
+\end{example}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez3-QT.txt ll. 629-729, 739-757; Lezione3_PH.pdf slide 9; appunti main.tex ll. 726-733 (\subsubsection{Spontaneous parametric downconversion(SPDC)})
+\subsubsection{Spontaneous parametric down-conversion}
+\label{subsec:l03-spdc}
+
+La \emph{spontaneous parametric down-conversion} (SPDC) genera fotoni singoli di alta qualità, ma in modo \emph{probabilistico}. In un materiale non lineare la polarizzazione dipende anche dal modulo e dal quadrato del campo:
+\begin{equation}
+  \vec{P} \simeq \epsilon_0\Bigl(\chi^{(1)} + \chi^{(2)}\abs{\vE_\omega} + \chi^{(3)}\abs{\vE_\omega}^2\Bigr)\vE_\omega\cos(\omega t) .
+  \label{eq:l03-polarizzazione}
+\end{equation}
+Per effetto del termine in $\chi^{(2)}$ (la cui trattazione quantistica non è stata svolta), un fotone di pompa genera con una certa probabilità due fotoni, \emph{signal} e \emph{idler} (\cref{fig:l03-spdc}), con
+\begin{equation}
+  \omega_p = \omega_s + \omega_i ,
+  \qquad
+  \vk_p = \vk_s + \vk_i ,
+  \label{eq:l03-spdc}
+\end{equation}
+a meno di $O(1/\Delta t)$ sulle energie e $O(1/l)$ sui vettori d'onda (\emph{phase matching}). I due fotoni hanno energia minore della pompa.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch03/spdc}
+  \caption{Spontaneous parametric down-conversion: conservazione del momento e dell'energia.}
+  \label{fig:l03-spdc}
+\end{figure}
+
+Con una pompa debole la probabilità di una coppia è bassa e quella di due coppie, che va come il suo quadrato, ancora più bassa: circa il \SI{90}{\percent} degli eventi dà un singolo fotone. I casi a più fotoni si eliminano usando l'idler come trigger (\cref{subsec:l03-fpga}).
+
+\paragraph{Simmetria e $\chi^{(2)}$.}
+In un cristallo centrosimmetrico il termine del secondo ordine si annulla, il terzo no. Il silicio non ha effetti del secondo ordine; l'arseniuro di gallio, non centrosimmetrico, sì.
+
+Infatti, per inversione $\vE\to-\vE$ deve essere $\vec{P}\to-\vec{P}$; il termine $\chi^{(2)}\abs{\vE}\vE$ lo rispetta solo se $\chi^{(2)} = -\chi^{(2)} = 0$, mentre $\chi^{(3)}\abs{\vE}^2\vE$ è dispari in $\vE$.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez3-QT.txt ll. 757-833, 953-995; Lezione3_PH.pdf slide 10, 12; appunti main.tex ll. 733-735 (\subsubsection{Spontaneous parametric downconversion(SPDC)})
+\subsubsection{Niobato di litio}
+\label{subsec:l03-niobato}
+
+Il materiale non lineare tipico è il niobato di litio, LiNbO$_3$, con $\chi^{(2)}$ tra i più alti: nella cella elementare il litio è spostato rispetto al centro, e il cristallo non è centrosimmetrico. È trasparente su un ampio intervallo di lunghezze d'onda, si cresce con il metodo Czochralski e si può depositare in film sottili e scavare in guide d'onda, beam splitter e cristalli fotonici. Ha anche una non linearità del terzo ordine, che dà il four-wave mixing e l'effetto Kerr (l'indice di rifrazione dipende dall'intensità della luce).
+
+Il secondo ordine dà diversi processi (slide 12): generazione di seconda armonica (per esempio il laser verde Nd:YAG, da \SI{1064}{nm} a \SI{532}{nm}), di somma e di differenza di frequenze. Servono a ottenere frequenze a cui non si riescono a costruire laser.
+
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez3-QT.txt ll. 835-951; Lezione3_PH.pdf slide 11; appunti main.tex ll. 735-751 (\subsubsection{Spontaneous parametric downconversion(SPDC)})
+\subsubsection{Cristalli fotonici}
+\label{subsec:l03-cristalli}
+
+Una struttura periodica nell'indice di rifrazione dà ai fotoni bande permesse e proibite, come il reticolo cristallino agli elettroni, e relazioni di dispersione $\omega(\vk)$ non lineari: la luce si può guidare, rallentare e al limite fermare. Nella \cref{fig:l03-cristallo} una lastra di niobato di litio ha un reticolo di fori; la fila senza fori fa da guida d'onda, perché alla frequenza della luce le regioni laterali hanno un gap. Per la simmetria traslazionale vale il teorema di Bloch; per il campo magnetico
+\begin{equation}
+  \vec{H}(\vec{x}) = e^{i\vk\cdot\vec{x}}\,\vec{H}_{n,\vk}(\vec{x}),
+  \qquad
+  (\nabla + i\vk)\times\frac{1}{\varepsilon}\,(\nabla + i\vk)\times\vec{H}_{n,\vk}
+  = \Bigl(\frac{\omega_n(\vk)}{c}\Bigr)^{2}\vec{H}_{n,\vk} ,
+  \label{eq:l03-bloch}
+\end{equation}
+analogo dell'equazione di Schrödinger, da cui si ricavano le bande $\omega_n(\vk)$. I fori, di circa \SI{200}{nm}, devono essere confrontabili con la lunghezza d'onda nel materiale.
+
+Il reticolo è triangolare e la zona di Brillouin esagonale. Senza fori le bande sarebbero rette; i fori rompono la simmetria per traslazioni continue e le bande si piegano: dove la pendenza si annulla la velocità di gruppo è nulla e la luce si ferma. Per la polarizzazione TE c'è un intervallo di frequenze proibito, dovuto alla diffrazione e non ad assorbimento.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch03/cristallo_fotonico}
+  \caption{Cristallo fotonico: reticolo triangolare di fori (passo $a$), zona di Brillouin esagonale con i punti $\Gamma$, $M$, $K$ e bande lungo $\Gamma$--$M$--$K$--$\Gamma$ con il gap TE (forme delle bande schematiche).}
+  \label{fig:l03-cristallo}
+\end{figure}
+
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez3-QT.txt ll. 997-1099; Lezione3_PH.pdf slide 12, 14; appunti main.tex ll. 737-757 (\subsubsection{Spontaneous parametric downconversion(SPDC)})
+\subsubsection{Non linearità del terzo ordine: effetto Kerr e four-wave mixing}
+\label{subsec:l03-terzo-ordine}
+
+Nel four-wave mixing si inviano due pompe e si ottengono due fotoni, con conservazione della somma delle frequenze e dei vettori d'onda; si realizza in fibra. Al terzo ordine basta la teoria classica. Il campo totale è la somma delle due pompe,
+\begin{equation}
+  \vE_{\text{tot}}(\vr,t) = A_1(\omega_1)\,e^{i(\vk_1\cdot\vr - \omega_1 t)} + A_2(\omega_2)\,e^{i(\vk_2\cdot\vr - \omega_2 t)} ,
+  \qquad
+  \abs{\omega_2 - \omega_1} \ll \omega_0 = \frac{\omega_1 + \omega_2}{2} ,
+\end{equation}
+e la polarizzazione non lineare è $P_{\text{NL}} \simeq \tfrac34\,\epsilon_0\,\chi^{(3)}(\omega_0)\,\abs{E_{\text{tot}}}^2 E_{\text{tot}}$, cioè
+\begin{equation}
+  P_{\text{NL}} = 2n_0n_2\,\epsilon_0\Bigl[
+  \underbrace{\bigl(\abs{E_1}^2 + 2\abs{E_2}^2\bigr)E_1 + \bigl(\abs{E_2}^2 + 2\abs{E_1}^2\bigr)E_2}_{\text{effetto Kerr}}
+  + \underbrace{E_1^2E_2^* + E_1^*E_2^2}_{\text{four-wave mixing}}\Bigr] ,
+  \label{eq:l03-PNL}
+\end{equation}
+con $n_0$ e $n_2$ indice di rifrazione lineare e non lineare, $2n_0n_2 = \tfrac34\chi^{(3)}$.
+
+Infatti, con $\abs{E_1+E_2}^2 = \abs{E_1}^2 + \abs{E_2}^2 + E_1E_2^* + E_1^*E_2$, il prodotto per $E_1 + E_2$ dà otto termini: $\abs{E_1}^2E_1$, $\abs{E_2}^2E_1$, $(E_1E_2^*)E_2 = \abs{E_2}^2E_1$; $\abs{E_2}^2E_2$, $\abs{E_1}^2E_2$, $(E_1^*E_2)E_1 = \abs{E_1}^2E_2$; $E_1^2E_2^*$ e $E_1^*E_2^2$.
+
+\paragraph{Effetto Kerr.}
+I primi due termini oscillano a $\omega_1$ e $\omega_2$ con un coefficiente che dipende dalle intensità: l'indice di rifrazione visto dal campo 1 dipende dalla sua stessa intensità (effetto Kerr autoindotto) e da quella del campo 2; se la pompa 2 è molto più intensa prevale $2\abs{E_2}^2E_1$.
+
+\paragraph{Four-wave mixing.}
+Negli ultimi due termini le fasi si sommano, e compaiono le frequenze nuove (\cref{fig:l03-fwm})
+\begin{equation}
+  \omega_s = 2\omega_1 - \omega_2 ,
+  \qquad
+  \omega_{as} = 2\omega_2 - \omega_1 ,
+  \qquad
+  \omega_1 + \omega_2 = \omega_s + \omega_{as} ,
+  \qquad
+  \vk_s + \vk_{as} - \vk_1 - \vk_2 = 0 ,
+  \label{eq:l03-fwm}
+\end{equation}
+dette signal e idler, o Stokes e anti-Stokes.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch03/fwm}
+  \caption{Frequenze nel four-wave mixing: pompe $\omega_1$, $\omega_2$ e frequenze generate $\omega_s$, $\omega_{as}$, equispaziate di $\Delta\omega$.}
+  \label{fig:l03-fwm}
+\end{figure}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez3-QT.txt ll. 1101-1169; Lezione3_PH.pdf slide 13; appunti main.tex ll. 759-772 (\subsubsection{Spontaneous parametric downconversion(SPDC)})
+\subsubsection{Selezione dei fotoni singoli}
+\label{subsec:l03-fpga}
+
+Con SPDC o four-wave mixing a bassa intensità le coppie multiple restano possibili e i fotoni arrivano a tempi casuali, mentre le operazioni sui qubit vanno sincronizzate con un clock. Nello schema della \cref{fig:l03-heralding} un laser impulsato genera (o no) una coppia a ogni impulso; signal e idler hanno frequenze diverse e si separano. L'idler va a un rivelatore letto da un FPGA (\emph{field-programmable gate array}), che apre o chiude uno switch sul cammino del signal e, con linee di ritardo, rilascia i fotoni al momento giusto: ne esce un treno regolare di fotoni singoli.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch03/heralding}
+  \caption{Selezione dei fotoni singoli: l'idler, rivelato, comanda tramite un FPGA uno switch con linea di ritardo sul cammino del signal.}
+  \label{fig:l03-heralding}
+\end{figure}
+
+Queste sorgenti danno fotoni singoli, indistinguibili e ad alta fedeltà, ma con un ritmo bassissimo (bassa intensità ed elettronica lenta): ottenere $10^{10}$--$10^{11}$ fotoni richiede troppo tempo.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez3-QT.txt ll. 1171-1345; Lezione3_PH.pdf slide 15; appunti main.tex ll. 774-785 (\subsubsection{Quantum Dot})
+\subsubsection{Quantum dot}
+\label{subsec:l03-qd}
+
+Un quantum dot è una \emph{scatola per elettroni} con livelli discreti, sia in banda di conduzione sia in banda di valenza: una nano-inclusione di un materiale a gap piccolo in uno a gap grande, per esempio InAs in GaAs (\cref{fig:l03-qd}). Un laser impulsato crea una coppia elettrone--lacuna nella barriera; l'elettrone si rilassa sul livello più basso del dot, la lacuna sul più alto, e si ricombinano emettendo un fotone.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch03/qd_bande}
+  \caption{Quantum dot: elettrone e lacuna creati nella barriera si rilassano sui livelli del dot e si ricombinano emettendo un fotone (schema qualitativo).}
+  \label{fig:l03-qd}
+\end{figure}
+
+Entrano un elettrone e una lacuna, quindi esce un fotone; se entrassero due coppie, l'interazione coulombiana tra i portatori localizzati cambierebbe l'energia della seconda emissione. La ricombinazione dura circa un nanosecondo: in linea di principio si lavora al GHz e $10^{10}$ fotoni si ottengono in \SI{10}{s}; in pratica in un'ora o un'ora e mezza.
+
+\paragraph{Indistinguibilità.}
+Il dot è immerso in un materiale con fononi: durante l'attesa un fonone può cambiare leggermente l'energia dei portatori, oppure il fotone può essere emesso insieme a un fonone, e i fotoni hanno energie leggermente diverse. Per il criterio di Rayleigh due righe si distinguono solo se la loro distanza supera la larghezza di riga. Allargando la riga \emph{intrinseca}, inversamente proporzionale al tempo di vita, cioè rendendo più rapido il decadimento, le variazioni dovute ai fononi diventano trascurabili. Le sorgenti a singolo quantum dot che usano questa idea arrivano a un'indistinguibilità del \SI{95}{\percent}.
+
+\paragraph{Come accorciare il tempo di vita.}
+Per la regola d'oro di Fermi la probabilità di transizione dipende anche dalla densità degli stati finali, e lo stato finale contiene un fotone: si può cambiare il tempo di vita cambiando la densità di stati fotonici con un cristallo fotonico. Se l'emissione cade in un gap il fotone non viene emesso; se cade su un massimo della densità di stati il tempo di vita diminuisce. Si usano due strutture (\cref{fig:l03-microcavita}):
+\begin{itemize}
+  \item il \emph{bull's eye}, anelli concentrici attorno al dot che sopprimono gli stati che si propagano nel piano e lasciano solo l'emissione verticale: l'emissione è direzionale, facile da raccogliere in fibra, e la densità di stati finali aumenta;
+  \item un micropilastro con un cristallo fotonico sopra e uno sotto il dot, che localizzano la luce e sfruttano l'\emph{effetto Purcell} (\cref{sec:l04-purcell}).
+\end{itemize}
+In entrambi i casi il tempo di vita diminuisce e i fotoni diventano indistinguibili; oggi le sorgenti migliori sono a quantum dot.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch03/qd_microcavita}
+  \caption{Strutture fotoniche per sorgenti a quantum dot: micropilastro con specchi di Bragg sopra e sotto il dot, che emette nel modo della cavità; bull's eye, anelli concentrici attorno al dot.}
+  \label{fig:l03-microcavita}
+\end{figure}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez3-QT.txt ll. 1347-1371; Lezione3_PH.pdf slide 29
+\subsection{Rivelatore a nanowire superconduttivo}
+\label{sec:l03-rivelatore}
+
+Il rivelatore usato è il nanowire superconduttivo, con probabilità di rivelazione del \SI{99}{\percent} e tempo di recupero di circa \SI{20}{ns}: due fotoni distanti meno di questo tempo non si distinguono, perché il secondo arriva quando il segnale è ancora sopra la soglia di trigger. Il funzionamento è descritto nella \cref{sec:l04-nanowire}.

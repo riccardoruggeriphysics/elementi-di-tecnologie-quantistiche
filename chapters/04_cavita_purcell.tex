@@ -1,0 +1,349 @@
+% ============================================================
+%  Lezione 4 — Cavità ottiche, effetto Purcell, rivelatore a nanowire,
+%  phase shifter e materiali ENZ
+%  Fonti: input/transcripts/File-Lez4-QT.txt (ll. 1-1477, letta per intero);
+%  input/slides/Lezione3_PH.pdf, slide 14, 22-33;
+%  appunti originali (input/notes/Materiali_Quantistici.zip, main.tex
+%  ll. 786-1016: da \subsubsection{Cavità} fino ai materiali ENZ inclusi).
+% ============================================================
+\lecturestart{4}{Cavità ottiche, effetto Purcell, rivelatori e phase shifter}{chap:lecture04}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez4-QT.txt ll. 1-151; Lezione3_PH.pdf slide 14
+\subsection{Ripresa: effetto Kerr e four-wave mixing}
+\label{sec:l04-kerr}
+
+Nella polarizzazione \eqref{eq:l03-PNL} (\cref{subsec:l03-terzo-ordine}) la parte che non dipende dalla fase finisce nella permittività, quindi nell'indice di rifrazione $n\simeq\sqrt{\epsilon}$. Nei termini di Kerr $\abs{E_j}^2$ è l'intensità, proporzionale al numero di fotoni: l'indice di rifrazione dipende dal numero di fotoni che attraversano il materiale. Questi termini cambiano il vettore d'onda ma non la frequenza. Tipicamente un laser di pompa controlla l'indice di rifrazione e un laser di segnale acquista una fase, perché viene rallentato. Nei termini di four-wave mixing le fasi si sommano,
+\begin{equation}
+  E_1^2E_2^* \propto e^{i[(2\vk_1 - \vk_2)\cdot\vr - (2\omega_1 - \omega_2)t]} ,
+\end{equation}
+e nascono due campi a frequenze nuove: lo stesso materiale serve a controllare l'indice o a generare frequenze diverse.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez4-QT.txt ll. 153-339; Lezione3_PH.pdf slide 22; appunti main.tex ll. 786-815 (\subsubsection{Cavità})
+\subsection{Cavità ottiche}
+\label{sec:l04-cavita}
+
+Le cavità sono tra gli strumenti più usati con i fotoni nelle tecnologie quantistiche, per fotoni ottici (cavità di centinaia di nanometri) o microonde (cavità centimetriche). Qui interessa anche l'\emph{effetto Purcell}: la diminuzione del tempo di vita di uno stato eccitato (di un atomo, di un quantum dot) posto in una cavità.
+
+% SOURCE: File-Lez4-QT.txt ll. 175-339; Lezione3_PH.pdf slide 22; appunti main.tex ll. 786-815 (\subsubsection{Cavità})
+\subsubsection{Cavità di Fabry--Perot}
+\label{subsec:l04-fabry}
+
+La \emph{cavità di Fabry--Perot} è formata da due specchi affacciati, di riflettività $R_1$, $R_2$ (\cref{fig:l04-fabry}). Gli specchi non sono perfetti, altrimenti la luce non entrerebbe; uno dei due può esserlo, e allora la luce entra ed esce dallo stesso specchio. Sommando i contributi dei successivi rimbalzi si ottiene la trasmissione
+\begin{equation}
+  \mathcal{T} = \frac{1}{1 + (4\mathcal{F}^2/\pi^2)\sin^2(\phi/2)} ,
+  \qquad
+  \phi = \frac{4\pi n L_{\text{cav}}}{\lambda} ,
+  \qquad
+  \mathcal{F} = \frac{\pi (R_1R_2)^{1/4}}{1 - \sqrt{R_1R_2}} ,
+  \label{eq:l04-trasmissione}
+\end{equation}
+con $\phi$ sfasamento in un giro completo (cammino ottico $2nL_{\text{cav}}$) e $\mathcal{F}$ \emph{finesse}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch04/fabry_perot}
+  \caption{Cavità di Fabry--Perot e trasmissione \eqref{eq:l04-trasmissione} per $\mathcal{F} = 30$.}
+  \label{fig:l04-fabry}
+\end{figure}
+
+La trasmissione vale 1 quando $\phi = 2\pi m$, cioè quando dopo un giro la fase è un multiplo di $2\pi$ e l'interferenza è costruttiva:
+\begin{equation}
+  L_{\text{cav}} = \frac{m\lambda}{2n} .
+\end{equation}
+La cavità trasmette solo in picchi stretti, di larghezza $2\pi/\mathcal{F}$ in $\phi$. Le frequenze dei \emph{modi risonanti} e la loro larghezza sono
+\begin{equation}
+  \omega_m = m\,\frac{\pi c}{nL_{\text{cav}}} ,
+  \qquad
+  \Delta\omega = \frac{\pi c}{n\mathcal{F}L_{\text{cav}}} .
+  \label{eq:l04-modi}
+\end{equation}
+
+Infatti, con $\phi = 2nL_{\text{cav}}\,\omega/c$, $\phi = 2\pi m$ dà $\omega_m$, e la larghezza $2\pi/\mathcal{F}$ in $\phi$ corrisponde a $\Delta\omega = \frac{2\pi}{\mathcal{F}}\frac{c}{2nL_{\text{cav}}}$.
+
+In ottica classica la cavità seleziona una lunghezza d'onda precisa. Esistono anche cavità tridimensionali, per esempio con specchi sferici, che confinano la luce al centro, dove si può porre un sistema a due livelli.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez4-QT.txt ll. 341-453; Lezione3_PH.pdf slide 23; appunti main.tex ll. 816-840 (\subsubsection{Caratteristiche di una cavità})
+\subsubsection{Tempo di vita del fotone e fattore di qualità}
+\label{subsec:l04-Q}
+
+Con $R_1 = R_2 = R$, a ogni arrivo su uno specchio esce una frazione $1-R$ dei fotoni, $\Delta N = (1-R)N$, e un passaggio dura $nL_{\text{cav}}/c$:
+\begin{equation}
+  \frac{dN}{dt} = -\frac{c(1-R)}{nL_{\text{cav}}}\,N
+  \quad\Longrightarrow\quad
+  N = N_0\,e^{-t/\tau_{\text{cav}}} ,
+  \qquad
+  \tau_{\text{cav}} = \frac{nL_{\text{cav}}}{c(1-R)} .
+  \label{eq:l04-tau}
+\end{equation}
+$\tau_{\text{cav}}$ è il tempo di vita del fotone nella cavità e $\kappa = 1/\tau_{\text{cav}}$ il tasso di decadimento dei fotoni. Dalla \eqref{eq:l04-modi},
+\begin{equation}
+  \Delta\omega = (\tau_{\text{cav}})^{-1} \equiv \kappa :
+  \label{eq:l04-dw-kappa}
+\end{equation}
+come vuole il principio di indeterminazione, più breve è il tempo di vita, più larga è la risonanza.
+
+Infatti, con $\mathcal{F} = \pi\sqrt{R}/(1-R)$, $\Delta\omega = \frac{c(1-R)}{nL_{\text{cav}}\sqrt{R}} = \frac{1}{\sqrt{R}\,\tau_{\text{cav}}}$, che per $R\to1$ è la \eqref{eq:l04-dw-kappa}.
+
+La bontà della cavità è data dal \emph{fattore di qualità}
+\begin{equation}
+  Q = \frac{\omega}{\Delta\omega} :
+  \label{eq:l04-Q}
+\end{equation}
+si vogliono modi stretti e ben separati. Per il \emph{criterio di Rayleigh} due righe si distinguono solo se la loro larghezza è minore della distanza; per i modi della cavità il rapporto tra distanza e larghezza deve essere almeno 2--3, e le cavità buone hanno $Q\sim10^6$. (Il rapporto tra distanza dei modi, $\pi c/nL_{\text{cav}}$, e larghezza è la finesse; $Q = m\mathcal{F}$.)
+
+Per aumentare $Q$ si allunga $\tau_{\text{cav}}$: aumentando la riflettività (con $R=1$ dalla cavità non uscirebbe nulla), l'indice di rifrazione o la lunghezza della cavità. Quest'ultima non può superare la lunghezza di coerenza del fotone (qualche micrometro per una sorgente incoerente, qualche metro per un laser), altrimenti la fase perde significato.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez4-QT.txt ll. 455-559; Lezione3_PH.pdf slide 24; appunti main.tex ll. 841-866 (\subsubsection{Decadimento di un atomo fuori dalla cavità})
+\subsection{Emissione spontanea nel vuoto}
+\label{sec:l04-vuoto}
+
+La probabilità per unità di tempo che un sistema a due livelli decada dallo stato eccitato emettendo un fotone è, per la regola d'oro di Fermi,
+\begin{equation}
+  W = \frac{2\pi}{\hbar^2}\,\abs{M_{12}}^2\,g(\omega) .
+  \label{eq:l04-fermi}
+\end{equation}
+Il sistema ha un solo livello sopra e uno sotto, ma lo stato finale contiene un fotone: $g(\omega)$ è la densità degli stati \emph{fotonici}.
+
+L'elemento di matrice è di dipolo elettrico, $M_{12} = \avg{\vec{p}\cdot\vec{\mathcal{E}}}$, con il \emph{campo di vuoto}: ogni modo del campo quantizzato è un oscillatore con energia di punto zero $\frac12\hbar\omega$, quindi anche senza sorgenti c'è un campo che fluttua e stimola la transizione. Uguagliando l'energia del campo in un volume $V$ (due polarizzazioni) all'energia di punto zero,
+\begin{equation}
+  2\int_V \frac12\,\epsilon_0\,\mathcal{E}_{\text{vac}}^2\,dV = \frac12\,\hbar\omega
+  \quad\Longrightarrow\quad
+  \mathcal{E}_{\text{vac}} = \Bigl(\frac{\hbar\omega}{2\epsilon_0 V}\Bigr)^{1/2} ,
+  \label{eq:l04-Evac}
+\end{equation}
+e mediando sulle orientazioni del dipolo (fattore $1/3$), con $\mu_{12}$ elemento di matrice di dipolo,
+\begin{equation}
+  M_{12}^2 = \frac13\,\mu_{12}^2\,\mathcal{E}_{\text{vac}}^2 = \frac{\mu_{12}^2\,\hbar\omega}{6\epsilon_0V_0} .
+  \label{eq:l04-M12}
+\end{equation}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez4-QT.txt ll. 561-719; Lezione3_PH.pdf slide 24-25; appunti main.tex ll. 866-879 (\subsubsection{Decadimento di un atomo fuori dalla cavità})
+\subsubsection{Densità di stati fotonici}
+\label{subsec:l04-dos}
+
+In un cubo di lato $L$ il campo è una somma di onde piane $\vec{\mathcal{E}}_{\vk}\,e^{i(\vk\cdot\vr - \omega t)}$; senza sorgenti $\nabla\cdot\vec{\mathcal{E}} = 0$, quindi $\vk\cdot\vec{\mathcal{E}}_{\vk} = 0$ e ci sono due polarizzazioni. Con le \emph{condizioni di Born--von Kármán} il campo che esce da una faccia rientra identico da quella opposta, $e^{ik_xL} = 1$, e
+\begin{equation}
+  \vk = \frac{2\pi}{L}\,(n_x, n_y, n_z) , \qquad n_i \in\Z .
+\end{equation}
+Ogni $\vk$ occupa un volume $(2\pi/L)^3$ (\cref{fig:l04-dos}); contando i punti nella crosta sferica tra $k$ e $k+dk$,
+\begin{equation}
+  g^{3D}(k)\,dk = \frac{4\pi k^2\,dk}{(2\pi/L)^3} = V\,\frac{k^2}{2\pi^2}\,dk ,
+  \qquad
+  g(k) \equiv \frac{g^{3D}(k)}{V} = \frac{k^2}{2\pi^2} ,
+\end{equation}
+indipendente dalla suddivisione dello spazio. Con due polarizzazioni e $\omega = ck$,
+\begin{equation}
+  g(\omega)\,d\omega = 2\,g(k)\,dk
+  \quad\Longrightarrow\quad
+  g(\omega) = \frac{2g(k)}{d\omega/dk} = \frac{\omega^2}{\pi^2c^3} :
+  \label{eq:l04-dos}
+\end{equation}
+la densità di stati fotonici nello spazio libero cresce come $\omega^2$.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch04/dos_k}
+  \caption{Vettori d'onda permessi dalle condizioni di Born--von Kármán (piano $k_xk_y$) e crosta sferica tra $k$ e $k+dk$.}
+  \label{fig:l04-dos}
+\end{figure}
+
+Nel volume $V_0$, $g(\omega) = \omega^2V_0/(\pi^2c^3)$; con la \eqref{eq:l04-M12} nella \eqref{eq:l04-fermi} il volume si semplifica e
+\begin{equation}
+  W^{\text{free}} \equiv \frac{1}{\tau_R} = \frac{\mu_{12}^2\,\omega^3}{3\pi\epsilon_0\hbar c^3} ,
+  \label{eq:l04-Wfree}
+\end{equation}
+con $\tau_R$ tempo di vita radiativo.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez4-QT.txt ll. 721-863; Lezione3_PH.pdf slide 26-27; appunti main.tex ll. 880-930 (\subsubsection{Decadimento dell'atomo in una cavità})
+\subsection{Emissione in cavità ed effetto Purcell}
+\label{sec:l04-purcell}
+
+In una cavità di volume $V_0$ con un solo modo, la densità di stati è normalizzata a uno, $\int_0^\infty g(\omega)\,d\omega = 1$, e ha forma lorentziana attorno a $\omega_c$, con larghezza $\Delta\omega_c$ (\cref{fig:l04-dos-cavita}):
+\begin{equation}
+  g(\omega) = \frac{2}{\pi\Delta\omega_c}\,\frac{\Delta\omega_c^2}{4(\omega - \omega_c)^2 + \Delta\omega_c^2} .
+  \label{eq:l04-lorentz}
+\end{equation}
+Per una transizione a $\omega_0$ lontana dal modo la densità di stati è molto bassa; accordando cavità e sistema, $\omega_0 = \omega_c$,
+\begin{equation}
+  g(\omega_0) = \frac{2}{\pi\Delta\omega_c} = \frac{2Q}{\pi\omega_0} .
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch04/dos_cavita}
+  \caption{Densità di stati fotonici nello spazio libero ($\propto \omega^2$, tratteggiata) e in una cavità con un solo modo (lorentziana di larghezza $\Delta\omega_c$), in scale qualitative.}
+  \label{fig:l04-dos-cavita}
+\end{figure}
+
+L'elemento di matrice è lo stesso, con $V_0$ volume della cavità e il fattore di orientazione $\xi = \abs{\vec{p}\cdot\vec{\mathcal{E}}}/(\abs{\vec{p}}\,\abs{\vec{\mathcal{E}}})$ al posto della media $1/3$: $M_{12}^2 = \xi^2\mu_{12}^2\hbar\omega/(2\epsilon_0V_0)$. Quindi
+\begin{equation}
+  W^{\text{cav}} = \frac{2Q\,\mu_{12}^2}{\hbar\epsilon_0V_0}\,\xi^2\,
+  \frac{\Delta\omega_c^2}{4(\omega_0 - \omega_c)^2 + \Delta\omega_c^2} :
+  \label{eq:l04-Wcav}
+\end{equation}
+rispetto al vuoto compaiono $Q$ al numeratore e il volume della cavità al denominatore, che possono rendere la probabilità molto più grande.
+
+\paragraph{Fattore di Purcell.}
+Il rapporto tra le probabilità di transizione in cavità e nel vuoto, cioè il rapporto inverso dei tempi di vita, è
+\begin{equation}
+  F_P = \frac{W^{\text{cav}}}{W^{\text{free}}} \equiv \frac{\tau_R^{\text{free}}}{\tau_R^{\text{cav}}}
+  = \frac{3Q(\lambda/n)^3}{4\pi^2V_0}\,\xi^2\,\frac{\Delta\omega_c^2}{4(\omega_0 - \omega_c)^2 + \Delta\omega_c^2} ,
+  \qquad
+  F_P^{\text{ris}} = \frac{3Q(\lambda/n)^3}{4\pi^2V_0} ,
+  \label{eq:l04-purcell}
+\end{equation}
+dove $c/\omega = (\lambda/n)/2\pi$, con $\lambda/n$ lunghezza d'onda nella cavità; la seconda espressione vale all'esatta risonanza.
+
+Il rapporto si calcola così: $F_P = \frac{2Q\mu_{12}^2\xi^2}{\hbar\epsilon_0V_0}\,\frac{3\pi\epsilon_0\hbar c^3}{\mu_{12}^2\omega^3}\times(\text{lorentziana}) = \frac{6\pi Q\xi^2}{V_0}\bigl(\frac{c}{\omega}\bigr)^3\times(\text{lorentziana})$, e $(c/\omega)^3 = (\lambda/n)^3/8\pi^3$. Il valore in risonanza della slide 27 corrisponde a $\xi = 1$, dipolo allineato al campo.
+
+\begin{keyresult}
+In risonanza con un modo di una cavità piccola e ad alto $Q$ il sistema decade $F_P$ volte più rapidamente che nel vuoto; lontano dalla risonanza la lorentziana è circa zero e l'emissione è soppressa.
+\end{keyresult}
+
+Fuori risonanza un sistema eccitato resta eccitato a lungo. Spostando la risonanza (cambiando l'indice di rifrazione con l'effetto Kerr o scaldando) si ottiene l'emissione su richiesta: si eccita il sistema, si sposta la risonanza, la si riporta quando si vuole il fotone.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez4-QT.txt ll. 865-949; Lezione3_PH.pdf slide 28; appunti main.tex ll. 931-944 (\subsubsection{Decadimento dell'atomo in una cavità})
+\subsubsection{Un esperimento: quantum dot in un micropilastro}
+\label{subsec:l04-micropilastro}
+
+Nel micropilastro della \cref{fig:l04-micropilastro} i quantum dot stanno tra due \emph{specchi di Bragg}, cristalli fotonici unidimensionali a strati alternati di indice alto e basso: ogni interfaccia riflette un po', e con spessori scelti per l'interferenza costruttiva lo specchio riflette completamente una certa lunghezza d'onda. Lo specchio inferiore riflette il \SI{99.9}{\percent}, quello superiore meno, perché la luce deve uscire. Lateralmente la luce è confinata dal salto d'indice tra GaAs ($n\simeq3.5$) e aria, con riflettività attorno al \SI{30}{\percent}, cioè $[(3.5-1)/(3.5+1)]^2\simeq0.31$.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch04/purcell_esperimento}
+  \caption{Quantum dot in un micropilastro con specchi di Bragg (M1, M2) e decadimento della fotoluminescenza fuori risonanza ($\tau_R = \SI{1.1}{ns}$) e in risonanza con il modo ($\tau_R = \SI{0.25}{ns}$): esponenziali con i tempi misurati, non i dati.}
+  \label{fig:l04-micropilastro}
+\end{figure}
+
+La curva di decadimento si ottiene ripetendo milioni di volte la misura del tempo di emissione di un singolo fotone. Fuori risonanza $\tau_R = \SI{1.1}{ns}$, tipico dei quantum dot; in risonanza con il modo (di $Q$ non molto alto) $\tau_R = \SI{0.25}{ns}$.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez4-QT.txt ll. 951-1035; Lezione3_PH.pdf slide 28; appunti main.tex ll. 945-955 (\subsubsection{Decadimento dell'atomo in una cavità})
+\subsubsection{Indistinguibilità dei fotoni nello stato solido}
+\label{subsec:l04-indistinguibilita}
+
+Per il principio di indeterminazione, $\Delta t\,\Gamma \geq \hbar/2$: un decadimento più veloce dà una riga più larga, e per il criterio di Rayleigh due lunghezze d'onda più vicine della larghezza $\Gamma$ non si distinguono (\cref{fig:l04-rayleigh}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch04/rayleigh}
+  \caption{Due righe a distanza $\Delta E$: distinguibili se $\Gamma < \Delta E$, indistinguibili se $\Gamma > \Delta E$.}
+  \label{fig:l04-rayleigh}
+\end{figure}
+
+Un atomo isolato e fermo ha una riga di larghezza $1/\tau$. Un emettitore nello stato solido interagisce invece con:
+\begin{itemize}
+  \item le \emph{cariche}: trappole vicine catturano e rilasciano elettroni, il campo elettrico locale cambia e la riga si sposta per \emph{effetto Stark};
+  \item i \emph{fononi}: a \SI{4}{K} quelli ottici (circa \SI{36}{meV}) non sono popolati, ma restano fononi acustici di bassa energia vicino a $k = 0$, che interagiscono con i fotoni (anch'essi a $k$ piccolo): il fotone può essere emesso insieme a un fonone, e la riga si allarga.
+\end{itemize}
+Questi allargamenti non sono intrinseci e renderebbero distinguibili i fotoni. Si usano materiali il più possibile puliti, la temperatura più bassa possibile, e si allarga la riga intrinseca con l'effetto Purcell fino a renderla confrontabile con le fluttuazioni residue.
+
+\begin{keyresult}
+L'emissione spontanea dipende dall'elemento di matrice e dalla densità degli stati finali, che comprende gli stati fotonici: se non c'è uno stato disponibile per il fotone, il sistema non decade.
+\end{keyresult}
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez4-QT.txt ll. 1037-1243; Lezione3_PH.pdf slide 29; appunti main.tex ll. 956-983 (\textbf{Detector a singolo fotone})
+\subsection{Rivelatore a nanowire superconduttivo}
+\label{sec:l04-nanowire}
+
+Il rivelatore a nanowire superconduttivo (\cref{sec:l03-rivelatore}) lavora a \SI{4}{K} in un criostato, che ospita una ventina di rivelatori larghi qualche micrometro, ciascuno collegato all'esterno da una fibra ottica montata in modo da arrivare esattamente sul filo (anche le misure più semplici richiedono circa otto rivelatori in coincidenza). Il nanowire è un film di niobio--titanio depositato per sputtering e scavato per litografia in una serpentina fitta. Si usa un superconduttore di tipo II (\cref{sec:l02-tipoII}), che sostiene correnti più alte senza transire: la corrente genera un campo per autoinduttanza, e per un tipo I basterebbe una frazione di tesla. Il principio di funzionamento non è ancora compreso: ci sono due o tre teorie in competizione. Si osserva che il film depositato per sputtering funziona, uno monocristallino no.
+
+Nel \emph{modello dell'hotspot} (\cref{fig:l04-nanowire}):
+\begin{enumerate}[label=(\roman*)]
+  \item il filo lavora vicino al punto critico, con corrente di polarizzazione $I < I_c$;
+  \item il fotone viene assorbito e scalda localmente il filo;
+  \item la zona scaldata diventa normale (\emph{hotspot}); la corrente la aggira passando nel superconduttore, quindi la resistenza resta nulla, ma ai lati la densità di corrente aumenta;
+  \item la corrente supera la soglia critica e l'hotspot si allarga;
+  \item quando occupa l'intera sezione si forma una barriera resistiva e si misura un impulso di tensione;
+  \item il filo si raffredda e torna superconduttivo.
+\end{enumerate}
+Poiché si lavora vicino alla soglia, l'energia di un fotone basta per la transizione. L'altra teoria attribuisce il blocco della corrente a vortici (quanti di flusso) che partono dall'hotspot.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch04/nanowire_ciclo}
+  \caption{Rivelatore a nanowire: ciclo di rivelazione nel modello dell'hotspot, (i)--(vi), e impulso di tensione (segnale \SI{750}{mV}) che torna a zero in circa \SI{20}{ns} (andamento qualitativo).}
+  \label{fig:l04-nanowire}
+\end{figure}
+
+Il tempo di recupero, circa \SI{20}{ns} (i primi rivelatori richiedevano un microsecondo), limita il numero di misure: con \SI{25}{ns} si arriva a \SI{40}{MHz}, cento volte meno del clock di un processore. È un limite importante, perché il calcolo quantistico va ripetuto moltissime volte.
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez4-QT.txt ll. 1245-1351; Lezione3_PH.pdf slide 30-32; appunti main.tex ll. 984-1008 (\textbf{Phase shifter})
+\subsection{Phase shifter}
+\label{sec:l04-phase-shifter}
+
+Il phase shifter introduce una fase su una sola guida del qubit dual rail (\cref{fig:l04-phase}) cambiando l'indice di rifrazione, tipicamente scaldando. Un tratto di lunghezza $L$ con indice $n$ invece di $n_0$ dà il ritardo $(n-n_0)L/c_0$, cioè la fase
+\begin{equation}
+  \Delta = \frac{(n - n_0)\,\omega L}{c_0} = \frac{2\pi(n-n_0)L}{\lambda} .
+  \label{eq:l04-Delta}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch04/phase_shifter}
+  \caption{Phase shifter su un qubit dual rail.}
+  \label{fig:l04-phase}
+\end{figure}
+
+Senza fotone non c'è fase da acquisire, quindi agisce solo su $\ket{1}$:
+\begin{equation}
+  P\ket{0} = \ket{0} ,
+  \qquad
+  P\ket{1} = e^{i\Delta}\ket{1} ,
+  \qquad
+  c_0\ket{01} + c_1\ket{10} \;\longrightarrow\; c_0\,e^{-i\Delta/2}\ket{01} + c_1\,e^{i\Delta/2}\ket{10} ,
+\end{equation}
+a meno della fase globale $e^{i\Delta/2}$. È una rotazione di $\Delta$ attorno all'asse $z$ della sfera di Bloch:
+\begin{equation}
+  P = e^{-iHL/c_0} \simeq R_z(\Delta) = e^{-iZ\Delta/2} ,
+\end{equation}
+con $H\propto(n-n_0)Z$ e $\simeq$ a meno di una fase globale.
+
+\begin{tocheck}
+Sulla slide 32 è $H = (n_0 - n)Z$ e sulla slide 31 $\Delta \equiv (n - n_0)L/c_0$, che è un ritardo e non una fase (manca $\omega$, \eqref{eq:l04-Delta}). Perché $e^{-iHL/c_0} = R_z(\Delta)$ serve $H = \tfrac12\,\omega(n - n_0)Z$ (con $\hbar = 1$, $Z\ket{0}=\ket{0}$); segno e fattore della slide non sono stati verificati a lezione.
+\end{tocheck}
+
+Riscaldare con un resistore non scala (\num{10000} phase shifter richiederebbero \num{10000} coppie di fili, difficili da portare nelle guide tridimensionali). Nella \cref{fig:l04-enz-heater} il controllo arriva insieme al qubit: il qubit usa la polarizzazione TE, mentre un segnale TM viene assorbito da un riscaldatore di materiale ENZ, che scalda la guida di silicio e ne cambia l'indice per la polarizzazione TE.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch04/enz_heater}
+  \caption{Phase shifter con riscaldatore ENZ su una guida di silicio: il segnale di controllo TM, assorbito dal riscaldatore, scalda la guida e induce lo sfasamento $\Delta\phi$ sulla polarizzazione TE.}
+  \label{fig:l04-enz-heater}
+\end{figure}
+
+
+% ------------------------------------------------------------
+% SOURCE: File-Lez4-QT.txt ll. 1299-1471; Lezione3_PH.pdf slide 33; appunti main.tex ll. 1009-1016 (\textbf{Phase shifter}, materiali ENZ)
+\subsection{Materiali ENZ e modello di Drude}
+\label{sec:l04-enz}
+
+I materiali ENZ (\emph{epsilon near zero}) hanno costante dielettrica vicina a zero. Un metallo ha costante dielettrica negativa sotto la frequenza di plasma, ed è per questo che riflette nel visibile; sopra si comporta da dielettrico. Nel passaggio la costante dielettrica si annulla. Nei metalli normali questo avviene nell'ultravioletto; nell'ITO (\emph{indium tin oxide}), ossido conduttivo trasparente, attorno a 1200--\SI{1500}{nm}, a seconda della temperatura.
+
+Il modello di Drude descrive gli elettroni di conduzione come un gas classico di elettroni liberi e dà la \emph{frequenza di plasma}
+\begin{equation}
+  \omega_0^2 = \frac{q^2N}{\epsilon_0\epsilon_\infty m^*} - \frac{1}{\tau^2} ,
+  \qquad
+  \varepsilon(\omega) \approx 1 - \frac{\omega_0^2}{\omega^2} ,
+  \label{eq:l04-drude}
+\end{equation}
+con $N$ densità di elettroni, $\epsilon_\infty$ costante dielettrica ad alta frequenza, $m^*$ massa efficace e $\tau$ tempo medio tra due urti; la seconda relazione dà solo l'andamento (\cref{fig:l04-drude}). A bassa frequenza gli elettroni seguono il campo e lo schermano; sopra $\omega_0$ non ci riescono più, il campo entra e il materiale diventa dielettrico.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch04/drude}
+  \caption{Costante dielettrica di Drude, $\varepsilon(\omega) \approx 1 - \omega_0^2/\omega^2$: negativa sotto la frequenza di plasma, positiva sopra; attorno a $\omega_0$ il materiale è ENZ.}
+  \label{fig:l04-drude}
+\end{figure}
+
+Se $\varepsilon\simeq0$ anche $n\simeq0$: la lunghezza d'onda nel materiale diventa enorme e il campo è quasi statico, con fase costante. Alternando materiali con $\varepsilon>0$ e $\varepsilon<0$ si modula il passaggio del campo, e in canali ENZ la luce passa anche attraverso curve molto strette (\emph{supercoupling}). Per avere la regione ENZ alla lunghezza d'onda voluta si agisce su $N$: l'ITO è un isolante drogato, con bassa concentrazione di portatori, e quindi frequenza di plasma nel vicino infrarosso; in più è trasparente. Anche la temperatura cambia $N$ e sposta il punto in cui $\varepsilon$ si annulla.
+

@@ -1,0 +1,13 @@
+% Photon arrival times for antibunched, coherent and bunched light
+% (illustrative positions, not data). Lezione3_PH.pdf, slide 7.
+\begin{tikzpicture}
+  \foreach \row/\col/\lab/\pos in {
+      0/plotgreen/{antibunched, $g^{(2)}(0)<1$}/{0.3,0.95,1.55,2.2,2.8,3.45,4.05,4.7,5.3,5.95,6.55},
+      1/plotred/{coerente, $g^{(2)}(0)=1$}/{0.3,0.42,1.0,1.9,2.02,2.9,3.3,4.4,4.52,5.6,6.3,6.42},
+      2/plotblue/{bunched, $g^{(2)}(0)>1$}/{0.3,0.42,0.54,1.8,1.92,3.2,3.32,3.44,3.56,5.2,5.32,6.5,6.62}}{
+    \draw[->] (0,-\row*0.6) -- (7.0,-\row*0.6);
+    \foreach \x in \pos \fill[\col] (\x,-\row*0.6+0.12) circle (2.2pt);
+    \node[annot, anchor=west] at (7.15,-\row*0.6+0.06) {\lab};
+  }
+  \node[annot] at (7.0,-1.55) {$t$};
+\end{tikzpicture}

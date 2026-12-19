@@ -1,0 +1,106 @@
+% ============================================================
+%  style.tex — layout of the original notes
+% ============================================================
+
+% Margini
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Interlinea
+\onehalfspacing
+
+% Intestazione pagina
+\pagestyle{fancy}
+\fancyhead[L]{}
+\fancyfoot[C]{\thepage}
+
+% Long derivations may break across pages
+\allowdisplaybreaks[2]
+
+% ---------- Figures ----------
+% The 1.5 line spacing of the text must not stretch multi-line labels.
+\AtBeginEnvironment{tikzpicture}{\linespread{1}\selectfont}
+\AtBeginEnvironment{circuitikz}{\linespread{1}\selectfont}
+% Palette and styles of the redrawn figures.
+\definecolor{plotblue} {HTML}{2563A6}
+\definecolor{plotred}  {HTML}{B8352B}
+\definecolor{plotgreen}{HTML}{2E7D4F}
+\definecolor{plotgrey} {HTML}{8A9296}
+\pgfplotsset{
+  notesplot/.style={
+    width=0.78\linewidth, height=6cm,
+    axis lines=left,
+    axis line style={-{Stealth[length=5pt]}, thin},
+    tick style={thin, black},
+    label style={font=\small},
+    tick label style={font=\scriptsize},
+    every axis plot/.append style={line width=1pt},
+    legend style={font=\footnotesize, draw=none, fill=white, fill opacity=0.85,
+                  text opacity=1},
+    legend cell align=left,
+    samples=200,
+    clip mode=individual,
+  },
+  annot/.style={font=\footnotesize},
+}
+\tikzset{
+  annot/.style={font=\footnotesize},
+  guide/.style={densely dashed, thin, plotgrey},
+  bdot/.style={circle, fill, inner sep=0pt, minimum size=4pt},
+  level/.style={line width=1.1pt},
+  levelhi/.style={line width=1.6pt, plotred},
+  trans/.style={line width=1.1pt, -{Stealth[length=5pt]}},
+  photon/.style={plotred, line width=0.8pt, decorate,
+    decoration={snake, amplitude=1.2pt, segment length=5pt, post length=3pt}},
+  strong/.style={line width=1.8pt},
+  panel/.style={font=\small, align=center},
+}
+
+% ---------- Lecture markers ----------
+% main.tex sets \iftopicmode. By topic: the four topics are \section's and
+% the start of each lecture is marked by a thin grey rule with "Lezione N"
+% (also in the table of contents). By lecture: each lecture opens a \section.
+\newcounter{lecture}
+\renewcommand{\thelecture}{\arabic{lecture}}
+\newcommand{\lecturemarkline}[1]{%
+  \par\Needspace{6\baselineskip}\addvspace{2ex}%
+  \noindent{\color{rulegrey}\leaders\hrule height 0.4pt\hfill}%
+  \enspace{\small\scshape\color{accentsoft}#1}\par\nopagebreak[4]}
+\newcommand{\lecturetocline}[2]{%
+  \par\addvspace{0.2em}\noindent\hspace*{2.4em}%
+  {\footnotesize\scshape\color{accentsoft}#1}\hfill{\footnotesize\color{black!55}#2}\par}
+\newcommand{\lecturestart}[3]{% #1 number, #2 lecture title, #3 label
+  \iftopicmode
+    \setcounter{lecture}{#1}\addtocounter{lecture}{-1}\refstepcounter{lecture}\label{#3}%
+    \lecturemarkline{Lezione~#1}%
+    \addtocontents{toc}{\protect\lecturetocline{Lezione~#1}{\thepage}}%
+  \else
+    \section{#2}\label{#3}%
+  \fi}
+\newcommand{\lecturecontinued}[2]{%
+  \iftopicmode
+    \lecturemarkline{Lezione~#1 (continua)}%
+    \addtocontents{toc}{\protect\lecturetocline{Lezione~#1 (continua)}{\thepage}}%
+  \fi}
+
+% ---------- cleveref names ----------
+\crefname{equation}{eq.}{eqq.}
+\Crefname{equation}{Equazione}{Equazioni}
+\crefname{figure}{fig.}{figg.}
+\Crefname{figure}{Figura}{Figure}
+\crefname{section}{sez.}{sezz.}
+\Crefname{section}{Sezione}{Sezioni}
+\crefname{subsection}{sez.}{sezz.}
+\Crefname{subsection}{Sezione}{Sezioni}
+\crefname{subsubsection}{sez.}{sezz.}
+\Crefname{subsubsection}{Sezione}{Sezioni}
+\crefname{lecture}{Lezione}{Lezioni}
+\Crefname{lecture}{Lezione}{Lezioni}
+
+% "Josephson" is never hyphenated
+\hyphenation{Josephson}

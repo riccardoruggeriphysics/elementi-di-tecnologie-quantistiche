@@ -1,0 +1,28 @@
+% Quantum dots in a micropillar with Bragg mirrors M1 (bottom) and M2 (top):
+% photoluminescence decay off resonance (tau_R = 1.1 ns) and on resonance
+% with the cavity mode (tau_R = 0.25 ns). Schematic and model exponentials
+% with the lifetimes of Lezione3_PH.pdf, slide 28 (not the measured data).
+\begin{tikzpicture}[>={Stealth[length=4pt]}]
+  \begin{scope}
+    \fill[plotgrey!20] (-0.6,0) -- (1.8,0) -- (2.2,0.4) -- (-0.2,0.4) -- cycle; \draw (-0.6,0) -- (1.8,0) -- (2.2,0.4) -- (-0.2,0.4) -- cycle;
+    \node[annot] at (0.8,0.17) {substrato};
+    \foreach \i in {0,...,6} {\fill[plotblue!35] (0.3,0.4+\i*0.16) rectangle (1.3,0.48+\i*0.16); \fill[plotblue!10] (0.3,0.48+\i*0.16) rectangle (1.3,0.56+\i*0.16);}
+    \fill[plotgrey!10] (0.3,1.52) rectangle (1.3,1.84);
+    \foreach \x in {0.45,0.65,0.85,1.05,1.2} \fill[plotred] (\x,1.68) circle (1.2pt);
+    \foreach \i in {0,...,4} {\fill[plotblue!35] (0.3,1.84+\i*0.16) rectangle (1.3,1.92+\i*0.16); \fill[plotblue!10] (0.3,1.92+\i*0.16) rectangle (1.3,2.0+\i*0.16);}
+    \draw (0.3,0.4) rectangle (1.3,2.64);
+    \node[annot, anchor=west] at (1.35,1.0) {M1}; \node[annot, anchor=west] at (1.35,2.25) {M2};
+    \node[annot, anchor=east] at (0.25,1.68) {quantum dot};
+    \draw[->, thick] (-0.6,3.3) -- (0.45,2.75) node[annot, pos=0, above left] {laser di pompa};
+    \draw[photon, ->] (0.95,2.75) -- (1.4,3.5) node[annot, above right] {al rivelatore};
+  \end{scope}
+  \begin{axis}[notesplot, at={(4.3cm,0)}, width=0.5\linewidth, height=4.4cm,
+    xmin=0, xmax=2500, ymin=0, ymax=1.1, samples=200, ytick=\empty,
+    xlabel={tempo (ps)}, ylabel={intensità PL (u.a.)}]
+    \addplot[black, domain=150:2400] {exp(-(x-150)/1100)};
+    \addplot[plotred, domain=150:2400] {exp(-(x-150)/250)};
+    \addplot[black] coordinates {(0,0) (150,0) (150,1)}; 
+    \node[annot, anchor=west] at (axis cs:1000,0.72) {fuori risonanza, $\tau_R = \SI{1.1}{ns}$};
+    \draw[plotred, thin] (axis cs:320,0.5) -- (axis cs:520,0.97) node[annot, plotred, anchor=west] {in risonanza, $\tau_R = \SI{0.25}{ns}$};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+% GaAs/AlGaAs quantum dot. Left: cross-section, a ~20 nm GaAs inclusion
+% (triangular in section, conical in 3D) in an AlGaAs barrier. Centre:
+% emission spectrum of a single dot with the exciton (X), biexciton (XX)
+% and charged (T) lines. Right: biexciton-exciton cascade. Redrawn
+% schematically from Lezione3_PH.pdf, slide 17 (line positions approximate).
+\begin{tikzpicture}[>={Stealth[length=4pt]}]
+  \begin{scope}
+    \fill[plotblue!15] (0,0) rectangle (3,2.2); \draw (0,0) rectangle (3,2.2);
+    \fill[plotred!35] (0.7,0.7) -- (2.3,0.7) -- (1.5,1.6) -- cycle; \draw (0.7,0.7) -- (2.3,0.7) -- (1.5,1.6) -- cycle;
+    \node[annot] at (1.5,0.95) {GaAs}; \node[annot] at (0.5,1.9) {AlGaAs};
+    \draw[<->] (0.7,0.45) -- node[annot, below] {$\sim\SI{20}{nm}$} (2.3,0.45);
+  \end{scope}
+  \begin{axis}[notesplot, at={(3.6cm,0)}, width=0.42\linewidth, height=3.6cm,
+    xmin=775, xmax=783, ymin=0, ymax=1.2, samples=800, ytick=\empty,
+    xlabel={lunghezza d'onda (nm)}, ylabel={PL (u.a.)}]
+    \addplot[plotblue, domain=775:783] {0.75*0.04^2/((x-775.9)^2+0.04^2)+0.35*0.03^2/((x-777.45)^2+0.03^2)+0.38*0.03^2/((x-777.65)^2+0.03^2)+1.0*0.04^2/((x-778.0)^2+0.04^2)};
+    \node[annot, anchor=south] at (axis cs:775.9,0.78) {X}; \node[annot, anchor=south east] at (axis cs:777.55,0.4) {T}; \node[annot, anchor=south west] at (axis cs:778.0,1.0) {XX};
+  \end{axis}
+  \begin{scope}[xshift=10.6cm]
+    \draw[level] (0,2.0) -- (1.6,2.0) node[annot, right] {$\ket{XX}$};
+    \draw[level] (0,1.0) -- (1.6,1.0) node[annot, right] {$\ket{X}$};
+    \draw[level] (0,0) -- (1.6,0) node[annot, right] {$\ket{0}$};
+    \draw[trans, plotred] (0.5,2.0) -- (0.5,1.0); \draw[trans, plotred] (1.1,1.0) -- (1.1,0);
+    \draw[photon] (0.55,1.5) -- (0.0,1.5); \draw[photon] (1.15,0.5) -- (1.7,0.5);
+  \end{scope}
+\end{tikzpicture}

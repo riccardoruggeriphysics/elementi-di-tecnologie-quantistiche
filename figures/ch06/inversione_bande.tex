@@ -1,0 +1,16 @@
+% Interface between a topological insulator (inverted bands, "negative gap")
+% and a trivial insulator or vacuum ("positive gap"): the gap must close at
+% the interface, giving metallic interface states. Lezione1_Intro.pdf,
+% slide 19 (schematic).
+\begin{tikzpicture}
+  \fill[plotblue!8] (0,0) rectangle (3,3); \fill[plotred!6] (3,0) rectangle (6,3);
+  \draw (0,0) rectangle (6,3); \draw[densely dashed] (3,0) -- (3,3);
+  \draw[thick, plotgreen, domain=-0.6:0.6, smooth] plot ({1.5+\x},{2.0+0.9*\x*\x}) ;
+  \draw[thick, plotblue, domain=-0.6:0.6, smooth] plot ({1.5+\x},{1.0-0.9*\x*\x});
+  \draw[thick, plotblue, domain=-0.6:0.6, smooth] plot ({4.5+\x},{2.2+0.9*\x*\x});
+  \draw[thick, plotgreen, domain=-0.6:0.6, smooth] plot ({4.5+\x},{0.8-0.9*\x*\x});
+  \draw[plotred, thick, dashed] (1.5,2.0) -- (4.5,0.8); \draw[plotred, thick, dashed] (1.5,1.0) -- (4.5,2.2);
+  \node[annot, align=center] at (1.5,3.35) {isolante topologico\\(bande invertite)};
+  \node[annot, align=center] at (4.5,3.35) {isolante banale\\o vuoto};
+  \node[annot] at (3,-0.3) {interfaccia: il gap si chiude};
+\end{tikzpicture}

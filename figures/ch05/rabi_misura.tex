@@ -1,0 +1,12 @@
+% Rabi oscillations in a quantum dot: integrated PL intensity of the X and
+% XX lines vs pulse area (proportional to Omega t), with maxima at pi and
+% 3 pi, a non-zero minimum at 2 pi and damping (dephasing). Model curve
+% (1 - e^{-g A} cos A)/2, not the measured data of Lezione3_PH.pdf, slide 18.
+\begin{tikzpicture}
+\begin{axis}[notesplot, width=0.55\linewidth, height=4.2cm,
+  xmin=0, xmax=3.3*pi, ymin=0, ymax=1.15, samples=300, ytick=\empty,
+  xtick={pi,2*pi,3*pi}, xticklabels={$\pi$,$2\pi$,$3\pi$},
+  xlabel={area dell'impulso $\propto\Omega t$}, ylabel={PL integrata (u.a.)}]
+  \addplot[plotblue, domain=0:3.3*pi] {(1-exp(-0.09*x)*cos(deg(x)))/2};
+\end{axis}
+\end{tikzpicture}

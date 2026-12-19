@@ -1,0 +1,91 @@
+% ============================================================
+%  Elementi di Tecnologie Quantistiche — parte di Materiali quantistici
+%  Universita degli Studi di Milano-Bicocca — A.A. 2024/2025
+%
+%  Build:  latexmk -pdf main.tex      (settings live in .latexmkrc)
+%  Clean:  latexmk -C
+%
+%  Layout of this project:
+%    preamble/     packages, style, macros, environments
+%    frontmatter/  title page
+%    chapters/     one .tex per lecture (NN_topic.tex; NNb_*.tex, NNc_*.tex =
+%                  further parts of a lecture that spans several topics)
+%    figures/      reconstructions, one subfolder per lecture
+%    input/        transcripts, slides and the original notes (never edited)
+%    index/        source_map.md: lectures <-> transcript / slides / notes
+%    logs/         per-lecture references, uncertainties, compile report
+%    build/        all generated files land here
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+% ------------------------------------------------------------
+% LAYOUT SWITCH
+%   \topicmodetrue   book organised by topic (parts and topic chapters,
+%                    with small "Lezione N" markers where a lecture starts)
+%   \topicmodefalse  one chapter per lecture
+% The lecture files are the same in both layouts.
+\newif\iftopicmode
+\topicmodetrue
+% ------------------------------------------------------------
+
+\input{preamble/packages}
+\input{preamble/style}
+\input{preamble/macros}
+\input{preamble/environments}
+
+\begin{document}
+
+% ------------------------------------------------------------
+
+\input{frontmatter/titlepage}
+
+\input{frontmatter/premessa}
+\newpage
+
+\tableofcontents
+\newpage
+
+
+% ------------------------------------------------------------
+
+\iftopicmode
+% ============================== BY TOPIC ==============================
+% Parts follow the order of the course: superconductors, photonic quantum
+% computers, spin qubits, topological qubits. Chapters are added as the
+% lectures are revised (see index/source_map.md for the plan).
+
+\section{Superconduttività}\label{part:sc}
+
+\input{chapters/01_fenomenologia_superconduttori}
+
+\input{chapters/02_flusso_josephson_induttanza}
+
+\section{Computer quantistici fotonici}\label{part:fotonica}
+
+\input{chapters/03_fotonica_sorgenti}
+
+\input{chapters/04_cavita_purcell}
+
+\input{chapters/05_gate_fotonici}
+
+\section{Qubit di spin}\label{part:spin}
+
+\input{chapters/06_qubit_spin}
+
+\section{Qubit topologici e fermioni di Majorana}\label{part:topologici}
+
+\input{chapters/06b_qubit_topologici}
+
+\else
+% ============================= BY LECTURE =============================
+
+\input{chapters/01_fenomenologia_superconduttori}
+\input{chapters/02_flusso_josephson_induttanza}
+\input{chapters/03_fotonica_sorgenti}
+\input{chapters/04_cavita_purcell}
+\input{chapters/05_gate_fotonici}
+\input{chapters/06_qubit_spin}
+\input{chapters/06b_qubit_topologici}
+
+\fi
+
+\end{document}

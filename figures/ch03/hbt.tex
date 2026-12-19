@@ -1,0 +1,17 @@
+% Hanbury Brown-Twiss interferometer: emitter, 50:50 beam splitter, two
+% avalanche photodiodes giving start and stop to a counter.
+% Lezione3_PH.pdf, slide 8; BrownInterf.png of the original notes.
+\begin{tikzpicture}[>={Stealth[length=4pt]}]
+  \node[circle, fill=plotred, minimum size=8pt, inner sep=0pt, label={[annot]below:emettitore}] (em) at (0,0) {};
+  \draw[plotred, thick] (em) -- (3,0);
+  \draw[thick, fill=plotblue!10] (2.75,-0.25) rectangle (3.25,0.25);
+  \draw[thick] (2.75,-0.25) -- (3.25,0.25);
+  \node[annot, anchor=north] at (3,-0.3) {beam splitter};
+  \draw[plotred, thick] (3,0) -- (3,1.4); \draw[plotred, thick] (3.25,0) -- (4.3,0);
+  \draw[fill=plotblue!40] (2.85,1.4) rectangle (3.15,1.9); \node[annot, anchor=east] at (2.8,1.65) {APD1};
+  \draw[fill=plotblue!40] (4.3,-0.15) rectangle (4.8,0.15); \node[annot, anchor=north] at (4.55,-0.2) {APD2};
+  \draw[thick, rounded corners] (5.3,0.75) rectangle (6.9,2.35); \node[annot] at (6.1,2.1) {contatore};
+  \node[annot] at (6.1,1.6) {start}; \node[annot] at (6.1,1.05) {stop};
+  \draw[->] (3,1.9) -- (3,2.65) -- (4.95,2.65) -- (4.95,1.6) -- (5.3,1.6);
+  \draw[->] (4.8,0) -| (6.1,0.75);
+\end{tikzpicture}

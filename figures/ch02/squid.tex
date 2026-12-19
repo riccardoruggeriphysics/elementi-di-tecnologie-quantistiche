@@ -1,0 +1,13 @@
+% SQUID: superconducting ring interrupted by two Josephson junctions in
+% parallel, threaded by a magnetic flux. Blackboard sketch,
+% File-Lez2-QT.txt ll. 503-539.
+\begin{circuitikz}[>={Stealth[length=4pt]}]
+  \draw[thick] (0,0) -- (-1.3,0) to[barrier] (-1.3,2) -- (0,2);
+  \draw[thick] (0,0) -- (1.3,0) to[barrier] (1.3,2) -- (0,2);
+  \draw[thick, ->] (0,-0.8) -- node[annot, right] {$I$} (0,0);
+  \draw[thick, ->] (0,2) -- (0,2.8);
+  \node[annot] at (0,1) {$\Phi$};
+  \draw[plotblue] (0,1) circle (0.22);
+  \node[annot] at (-0.75,2.3) {SC 1};
+  \node[annot] at (-0.75,-0.3) {SC 2};
+\end{circuitikz}
